@@ -46,9 +46,11 @@ test.describe('approved final fixes', () => {
     const alts = await page.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => `${x.getAttribute('hreflang')} ${x.getAttribute('href')}`));
     expect(alts.some((a) => a.startsWith('ar ') && a.endsWith('/ar/collections/corner-sofas/soft-arc-corner-sofa'))).toBe(true);
     const sm = await (await request.get('/sitemap.xml')).text();
-    for (const [dup] of DUP_REDIRECTS) expect(sm).not.toContain(`/bedrooms/${dup}`);
+    // Page URLs only (<loc>); image entries (<image:loc>) may legitimately live in a design's original image folder.
+    const pageLocs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).join('\n');
+    for (const [dup] of DUP_REDIRECTS) expect(pageLocs).not.toContain(`/bedrooms/${dup}`);
     for (const [, , slug] of MOVED) expect(sm.match(new RegExp(`/collections/[^/]+/${slug}</loc>`, 'g'))?.length).toBe(2); // one per locale
-    expect(sm).not.toContain('arch-line-kids-bedroom-set');
+    expect(pageLocs).not.toContain('arch-line-kids-bedroom-set');
   });
 
   test('bedroom category lists exactly 15 distinct designs; duplicates are not discoverable', async ({ page }) => {

@@ -11,7 +11,7 @@ import { locales, type Locale } from '@/i18n/routing';
 import { href } from '@/lib/links';
 import { getPageCtx } from '@/lib/page-ctx';
 import { toProductCard } from '@/lib/product-cards';
-import { absoluteUrl, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, pageMetadata, productJsonLd } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: Locale; category: string; slug: string }> };
 
@@ -23,7 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, category, slug } = await params;
   const p = productBySlug(category, slug);
   if (!p) return {};
-  return pageMetadata({ locale, path: `collections/${category}/${slug}`, title: `${loc(p.name, locale)} (${p.code})`, description: loc(p.description, locale), noindex: p.status === 'archived' });
+  const cover = galleryFor(p, locale)[0];
+  const name = loc(p.name, locale);
+  const image = cover ? { path: cover.full, width: cover.width, height: cover.height, alt: `${name} (${p.code})` } : undefined;
+  return pageMetadata({ locale, path: `collections/${category}/${slug}`, title: `${name} (${p.code})`, description: loc(p.description, locale), noindex: p.status === 'archived', image });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -54,11 +57,12 @@ export default async function ProductPage({ params }: Props) {
   };
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(crumbs, href(locale, `collections/${cat.slug}/${p.slug}`))} />
       <JsonLd
-        data={{
-          '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-          itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...('href' in c && c.href ? { item: absoluteUrl(c.href) } : {}) })),
-        }}
+        data={productJsonLd({
+          name: product.name, description: product.desc, code: p.code, path: href(locale, `collections/${cat.slug}/${p.slug}`),
+          images: product.images.map((i) => i.full), category: product.catName, material: product.materials || undefined,
+        })}
       />
       <DetailView key={product.id} product={product} related={relatedProducts(p).map((x) => toProductCard(x, locale))} crumbs={crumbs} />
     </>

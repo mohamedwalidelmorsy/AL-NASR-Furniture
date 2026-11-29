@@ -20,6 +20,7 @@ import type { Locale } from '@/i18n/routing';
 import type { Unit, UnitKind } from '@/lib/catalog';
 import { unitLabel } from '@/lib/unit-label';
 import type { DimensionsView } from '@/lib/dimensions';
+import { track } from '@/features/analytics/track';
 
 export interface DetailProduct {
   id: string;
@@ -74,6 +75,9 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
   const first = product.images[0];
   const frameRatio = first ? Math.min(1.78, Math.max(0.8, first.width / first.height)) : 0.8;
   const pad = (k: number) => String(k).padStart(2, '0');
+
+  // Analytics: one product view per design per visit to its page (no-op without GA4 + consent).
+  useEffect(() => { track('view_item', { item_id: product.code, item_category: product.catName, locale: lang }, product.id); }, [product.id, product.code, product.catName, lang]);
 
   const openLightbox = () => { setReturnFocus(document.activeElement as HTMLElement | null); setLightbox(true); };
   const closeLightbox = () => { setLightbox(false); setTimeout(() => returnFocus?.focus?.(), 0); };

@@ -57,6 +57,11 @@ if [ "$TARGET" = production ]; then
     fi
   fi
   # Search indexing opens only with an explicit owner go-ahead at launch.
+  # GA4 is optional; when set it must be a real-looking Measurement ID (never a placeholder).
+  if [ -n "${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}" ] && ! printf '%s' "$NEXT_PUBLIC_GA_MEASUREMENT_ID" | grep -Eq '^G-[A-Z0-9]{6,12}$'; then
+    echo "error: NEXT_PUBLIC_GA_MEASUREMENT_ID must look like G-XXXXXXXXXX (or be empty to keep analytics off)." >&2
+    exit 1
+  fi
   if [ "${NEXT_PUBLIC_ALLOW_INDEXING:-false}" = "true" ] && [ "${CF_CONFIRM_INDEXING:-}" != "yes" ]; then
     echo "error: NEXT_PUBLIC_ALLOW_INDEXING=true needs CF_CONFIRM_INDEXING=yes (owner launch approval)." >&2
     exit 1

@@ -17,6 +17,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatWa } from '@/components/layout/FloatWa';
 import { ToastView } from '@/components/layout/ToastView';
+import { Analytics } from '@/features/analytics/Analytics';
+import { analyticsConfigured } from '@/features/analytics/config';
 import '../globals.css';
 
 const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-manrope', display: 'swap' });
@@ -61,6 +63,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                   <Footer ctx={ctx} />
                   <FloatWa />
                   <ToastView />
+                  {analyticsConfigured && <Analytics locale={locale} />}
                 </div>
               </ProductWaProvider>
             </InquiryProvider>

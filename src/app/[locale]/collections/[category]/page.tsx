@@ -10,7 +10,9 @@ import { locales, type Locale } from '@/i18n/routing';
 import { href } from '@/lib/links';
 import { getPageCtx } from '@/lib/page-ctx';
 import { toProductCard } from '@/lib/product-cards';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
+import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from '@/lib/seo';
+import { seoCopy } from '@/lib/seo-copy';
 
 type Props = { params: Promise<{ locale: Locale; category: string }> };
 
@@ -21,7 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, category } = await params;
   const cat = categoryBySlug(category);
   if (!cat) return {};
-  return pageMetadata({ locale, path: `collections/${cat.slug}`, title: loc(cat.name, locale), description: loc(cat.desc, locale) });
+  const s = seoCopy[locale].category;
+  const name = loc(cat.name, locale);
+  return pageMetadata({ locale, path: `collections/${cat.slug}`, title: s.title(name), description: s.description(name, productsInCategory(cat.id).length) });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -33,11 +37,20 @@ export default async function CategoryPage({ params }: Props) {
   const list = productsInCategory(cat.id);
   const related = cat.relatedCategoryId ? categoryById(cat.relatedCategoryId) : undefined;
   const styleKeys = [...new Set(list.map((p) => p.style).filter((s): s is string => !!s))];
+  const crumbs = [{ label: t.crumbs.home, href: links.home }, { label: t.nav.collections, href: links.collections }, { label: loc(cat.name, locale) }];
+  const selfPath = href(locale, `collections/${cat.slug}`);
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(crumbs, selfPath)} />
+      <JsonLd
+        data={collectionJsonLd({
+          locale, path: selfPath, name: loc(cat.name, locale), description: loc(cat.desc, locale) || undefined,
+          items: list.map((p) => { const c = categoryById(p.categoryId); return { name: loc(p.name, locale), path: href(locale, `collections/${c?.slug ?? cat.slug}/${p.slug}`) }; }),
+        })}
+      />
       <PageHeader
         t={t}
-        crumbs={[{ label: t.crumbs.home, href: links.home }, { label: t.nav.collections, href: links.collections }, { label: loc(cat.name, locale) }]}
+        crumbs={crumbs}
         pageHead={{ eyebrow: t.nav.collections, title: loc(cat.name, locale), intro: loc(cat.desc, locale) }}
       />
       <CategoryView

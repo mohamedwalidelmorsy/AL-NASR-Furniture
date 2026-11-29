@@ -1,5 +1,6 @@
 import { siteConfig } from '@/lib/site-config';
 import { migrateMergedItems, parseStoredInquiry, reinsert, upsertItem, type InquiryItem } from './storage';
+import { track } from '@/features/analytics/track';
 
 /**
  * Tiny external store for the Inquiry List, persisted in localStorage under the prototype's key
@@ -41,6 +42,7 @@ export const inquiryStore = {
     ensureLoaded();
     const exists = snapshot.items.some((i) => i.id === id);
     set(upsertItem(snapshot.items, id, qty));
+    if (!exists) track('add_to_inquiry', { item_id: id, quantity: qty }, id);
     return exists ? 'updated' : 'added';
   },
   update(id: string, patch: Partial<Omit<InquiryItem, 'id'>>) {

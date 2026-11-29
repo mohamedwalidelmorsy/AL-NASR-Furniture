@@ -56,7 +56,12 @@ test.describe('categories, product pages, galleries', () => {
     await expect(page.getByText(/Prices are quoted individually/)).toBeVisible();
     await expect(page.locator('body')).not.toContainText(/\$\s?\d|USD \d|€\s?\d/);
     await expect(page.getByRole('heading', { name: /related|more from/i }).first()).toBeVisible();
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    // Structured data: BreadcrumbList + Product (no Offer/price/rating — inquiry-based catalog).
+    const ld = await page.locator('script[type="application/ld+json"]').evaluateAll((s) => s.map((x) => JSON.parse(x.textContent ?? '{}')));
+    expect(ld.map((d) => d['@type']).sort()).toEqual(['BreadcrumbList', 'Product']);
+    const product = ld.find((d) => d['@type'] === 'Product');
+    expect(product.sku).toBe('PV-BR-01');
+    for (const k of ['offers', 'aggregateRating', 'review']) expect(product).not.toHaveProperty(k);
   });
 
   test('image gallery: main image loads, lightbox opens, traps focus, closes on Escape and restores focus', async ({ page }) => {

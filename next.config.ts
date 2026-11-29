@@ -30,8 +30,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [360, 640, 768, 1024, 1280, 1600],
-    imageSizes: [72, 112, 224, 320, 480],
+    // 9 widths × ~423 source images ≈ 3,800 unique transformations max — headroom under the Cloudflare Images Free
+    // cap of 5,000/month (above it new sizes fail with error 9422). 72 was never displayed; 1280 is covered by 1600.
+    deviceSizes: [360, 640, 768, 1024, 1600],
+    imageSizes: [112, 224, 320, 480],
   },
   async redirects() {
     return catalogRedirects([...readCatalog('products.json'), ...readCatalog('products.expansion.json')]);

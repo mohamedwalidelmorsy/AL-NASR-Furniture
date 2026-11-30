@@ -58,7 +58,7 @@ describe('Cloudflare staging and production stay isolated', () => {
     }
   });
 
-  it('staging stays locked and noindex; production is noindex until launch', () => {
+  it('staging stays locked and noindex; production indexes only its canonical host (launched 2026-11-30)', () => {
     const s = envFile('cloudflare/staging/build.env');
     expect(s.NEXT_PUBLIC_SITE_URL).toMatch(/^https:\/\/al-nasr-furniture-staging\.[a-z0-9-]+\.workers\.dev$/);
     expect(s.NEXT_PUBLIC_ALLOW_INDEXING).toBe('false');
@@ -66,9 +66,11 @@ describe('Cloudflare staging and production stay isolated', () => {
     expect(read('cloudflare/production/_headers').split('\n').filter((l) => !l.startsWith('#')).join('\n')).not.toMatch(/X-Robots-Tag/);
     const p = envFile('cloudflare/production/build.env');
     expect(p.NEXT_PUBLIC_SITE_URL).toMatch(/^https:\/\/(www\.)?alnasrfurniture\.com$/);
-    expect(p.NEXT_PUBLIC_ALLOW_INDEXING).toBe('false');
+    expect(p.NEXT_PUBLIC_ALLOW_INDEXING).toBe('true');
     // MVP launch: online RFQ stays off until Resend is configured (the form shows contact links instead).
     expect(p.NEXT_PUBLIC_RFQ_ENABLED).toBe('false');
-    expect(production.vars.ALLOW_INDEXING).toBe('false');
+    expect(production.vars.ALLOW_INDEXING).toBe('true');
+    // workers.dev and any other host stay noindex permanently (Worker gate keyed on the canonical host).
+    expect(production.vars.CANONICAL_HOST).toBe('alnasrfurniture.com');
   });
 });

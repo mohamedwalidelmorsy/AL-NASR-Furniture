@@ -34,8 +34,8 @@
   "vars": {
     "RFQ_RATE_LIMIT_MAX": "5",
     "RFQ_RATE_LIMIT_WINDOW_SECONDS": "600",
-    // Second indexing gate (Worker X-Robots-Tag). "true" only at launch, together with NEXT_PUBLIC_ALLOW_INDEXING.
-    "ALLOW_INDEXING": "false",
+    // Second indexing gate (Worker X-Robots-Tag). "true" since the 2026-11-30 launch, together with NEXT_PUBLIC_ALLOW_INDEXING.
+    "ALLOW_INDEXING": "true",
     // Only this host may ever be indexable; every other host (e.g. *.workers.dev) always gets X-Robots-Tag noindex.
     "CANONICAL_HOST": "alnasrfurniture.com"
   }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import en from '../messages/en.json';
 import ar from '../messages/ar.json';
 import { allProducts, categories, categoryById, galleryFor, productBySlug, productsInCategory } from '@/lib/catalog';
+import { touched } from './helpers/provenance';
 
 const keysOf = (o: unknown, prefix = ''): string[] =>
   Array.isArray(o) ? o.flatMap((v, i) => keysOf(v, `${prefix}[${i}]`)) :
@@ -65,8 +66,11 @@ describe('catalog', () => {
     }
   });
   it('never invents specifications', () => {
+    // Illustrative designs carry no specs, unless the owner entered them in the catalog sheet (sync provenance).
     for (const p of allProducts()) {
-      if (p.illustrative) { expect(p.pieces).toEqual([]); expect(p.materials).toBeNull(); }
+      if (!p.illustrative) continue;
+      if (!touched(p, 'pieces')) expect(p.pieces, p.id).toEqual([]);
+      if (!touched(p, 'materials')) expect(p.materials, p.id).toBeNull();
     }
   });
 });
@@ -90,6 +94,12 @@ describe('catalog import tooling', () => {
     expect(inv.activeImages).toBe(inv.files.length);
     const ids = new Set(inv.files.map((f) => f.driveFileId));
     for (const p of allProducts()) for (const loc of ['en', 'ar'] as const) for (const im of p.gallery[loc]) {
+      if (im.source.origin === 'catalog-sync') {
+        // rendered by the catalog sync from a live Drive file (size, MD5 and SHA-256 checked at download), not from the 2026-11-26 inventory
+        expect(touched(p, 'gallery'), `${p.id}/${loc}: catalog-sync image on a record without sync provenance`).toBe(true);
+        expect(im.source.sha256 ?? '', `${p.id}/${loc}`).toMatch(/^[0-9a-f]{64}$/);
+        continue;
+      }
       const st = im.source.status;
       expect(st, `${p.id}/${loc} needs a source status`).toBeTruthy();
       if (st === 'valid' || st === 'remapped') expect(ids.has(im.source.driveFileId), `${p.id}/${loc}`).toBe(true);

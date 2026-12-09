@@ -45,10 +45,11 @@ function newRow(code, over = {}) {
 }
 
 describe('round trip: the live catalog exported to the sheet reads back unchanged', () => {
-  it('79 rows, zero changes, byte-identical catalog files', () => {
+  it('one row per non-merged product (79 at launch), zero changes, byte-identical catalog files', () => {
     const catalog = fresh();
     const rows = baseRows(catalog);
-    expect(rows).toHaveLength(79);
+    expect(rows).toHaveLength([...catalog.legacy, ...catalog.expansion].filter((p) => p.status !== 'merged').length);
+    expect(rows.length).toBeGreaterThanOrEqual(79);
     const p = plan({ catalog, rows });
     expect(p.blocked).toBeNull();
     expect(p.changes).toEqual([]);

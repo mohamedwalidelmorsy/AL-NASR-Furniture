@@ -189,9 +189,11 @@ describe('image pipeline', () => {
 
 describe('catalog validation gate', () => {
   it('accepts the current catalog', () => {
-    const v = validateCatalog(root, readCatalog(root));
+    const c = readCatalog(root);
+    const v = validateCatalog(root, c);
     expect(v.errors).toEqual([]);
-    expect(v.counts.active).toBe(76);
+    expect(v.counts.active).toBe([...c.legacy, ...c.expansion].filter((p) => (p.status ?? 'active') === 'active').length);
+    expect(v.counts.active).toBeGreaterThan(0);
   });
   it('rejects missing image files, unknown categories, duplicate routes and lost launch URLs', () => {
     const c = readCatalog(root);

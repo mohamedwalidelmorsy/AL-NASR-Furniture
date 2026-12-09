@@ -15,6 +15,10 @@ export interface ImageSource {
   /** Older Drive ids of the same file, oldest first (each re-upload adds one). */
   earlierDriveFileIds?: string[];
   note?: string;
+  /** Set on images rendered by the catalog sheet sync (scripts/catalog-sync): size, MD5 and SHA-256 verified against the live Drive file at download. */
+  origin?: 'catalog-sync';
+  originalWidth?: number;
+  originalHeight?: number;
 }
 
 export interface ProductImage {

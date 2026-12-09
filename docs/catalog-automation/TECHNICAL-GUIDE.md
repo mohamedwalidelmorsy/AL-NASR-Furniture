@@ -116,6 +116,19 @@ Staging uses the test sheet + test Drive folder and the `catalog-staging` branch
   *anyone with the link* setting. **If link sharing is ever turned off, share the folder with the service account
   as Viewer**, or every run will fail (safely, nothing changes).
 
+### Credentials: owner, expiry, rotation
+
+| Credential | Where it lives | Expires | Rotation |
+|---|---|---|---|
+| Google access | Nothing stored: each run gets a 1-hour token through Workload Identity Federation | Never (no keys) | Not needed. Revoke: delete the WIF provider or disable the service account |
+| `CLOUDFLARE_API_TOKEN` | GitHub secret. Token *AL-NASR-GitHub-Actions-Workers-Deploy*, a user token of the Cloudflare account login, scoped to the AL NASR account only: Workers Scripts Edit + Account Settings Read, any IP | **2027-12-09** | Before expiry: Cloudflare → My Profile → API Tokens → ⋯ → *Roll* → *Copy*, then in a terminal `gh secret set CLOUDFLARE_API_TOKEN -R mohamedwalidelmorsy/AL-NASR-Furniture` and paste at the hidden prompt. Never paste a token into a chat, an issue or a file |
+| `STAGING_BASIC_AUTH` | GitHub secret + the developer's macOS Keychain (`al-nasr-furniture-staging`) | Never | Change the Worker secret and the GitHub secret together |
+| `GITHUB_TOKEN` | Issued by Actions per run | Per run | — |
+
+If the Cloudflare token expires or is revoked, every run that needs to deploy fails safely: the site keeps its live
+version, the failure issue opens and the sheet shows ❌. Older tokens still in the account (*Workers Builds…*, created by the
+disconnected Workers Builds integration; *AL-NASR-Furniture-Workers-Staging*, expired) are not used by this automation.
+
 ## 7. Monitoring
 
 - The sheet's **«حالة المزامنة»** tab (owner) shows the last run, result, counts and the run link.
@@ -136,7 +149,27 @@ Staging uses the test sheet + test Drive folder and the `catalog-staging` branch
 | Drive API | ~1 list call per folder per run (~55 now) |
 | GitHub scheduled runs | Best effort, may be delayed under load; minutes are free (public repo) |
 
-## 9. Changing the workbook contract
+## 9. Verification record (2026-12-09)
+
+All runs on `main` via `workflow_dispatch` unless noted. Staging used the test sheet and test Drive folder; test data was removed afterwards.
+
+| Scenario | Run | Result |
+|---|---|---|
+| Baseline staging deploy | 48364646571 | deployed, smoke 52/52 |
+| Owner rows as DRAFT (valid, missing English name, corrupt image) | 48365782840 | nothing published, no deploy; sheet shows 📝 / ❌ in Arabic |
+| READY_TO_PUBLISH: product created, invalid rows → ERROR | 48367015701 | **unit-test gate stopped it** (4 snapshot tests, fixed in f0aaac1); site untouched, sheet + issue reported it |
+| Same, after the fix | 48368152790 | created + deployed, AR/EN names, colours, 3 images, Arabic-only image in AR only; ERROR rows did not block it |
+| Edit: name, colours, category move, image replaced in Drive | 48371195852 | deployed; old URL → 308, new image by SHA, old one gone |
+| Image uploaded < 10 min ago | 48369098272, 48370171780 | whole row deferred, nothing half-published |
+| Drills: build / deploy / smoke failure | 48369098272 / 48369677446 / 48372039245 | site kept its version; smoke drill auto-rolled back to the previous Worker version |
+| UNPUBLISHED | 48373537693 | 404 in both locales, out of the sitemap (an earlier run, 48372613282, was stopped by another snapshot test, fixed in 0d3205b) |
+| ARCHIVED | 48374790850 | 200 + noindex in both locales |
+| 9 products hidden at once | 48375726160 | ⛔ stopped by the bulk gate, nothing changed |
+| Cancelled run | 48365447549 | left the lock held; recovered with `release-lock --force` |
+| Production release | 48377007178 | version 0b628379 (tag 955db45), smoke 53/53 (182 pages, indexable) |
+| Production sync with no changes | 48377666569 | ~1 min, no build, no deploy |
+
+## 10. Changing the workbook contract
 
 Add a column only at the end of the owner block *and* in `COLUMNS`, update `model.mjs`, `export-rows.mjs`, tests,
 then run `setup-sheet` (it rewrites the header) **before** merging, otherwise every run stops at the header gate.

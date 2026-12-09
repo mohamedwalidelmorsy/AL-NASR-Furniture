@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { gotoReady, INQUIRY_KEY, inquiryStorage } from './helpers';
+import { gotoReady, INQUIRY_KEY, inquiryStorage, listedCount } from './helpers';
 
 const DUP_REDIRECTS = [
   ['arc-headboard-bedroom-set', 'soft-arc-bedroom-set'],
@@ -53,10 +53,11 @@ test.describe('approved final fixes', () => {
     expect(pageLocs).not.toContain('arch-line-kids-bedroom-set');
   });
 
-  test('bedroom category lists exactly 15 distinct designs; duplicates are not discoverable', async ({ page }) => {
+  test('bedroom category lists every active design once (15 at launch); duplicates are not discoverable', async ({ page }) => {
+    const n = listedCount('bedrooms');
     await gotoReady(page, '/en/collections/bedrooms');
-    await expect(page.locator('main h2')).toHaveCount(15);
-    await expect(page.getByText('15 collections')).toBeVisible();
+    await expect(page.locator('main h2')).toHaveCount(n);
+    await expect(page.getByText(`${n} collections`)).toBeVisible();
     await page.getByLabel('Search in this category').fill('arc');
     await expect(page.locator('main h2')).toHaveCount(1);
     await gotoReady(page, '/en/collections');
@@ -75,7 +76,7 @@ test.describe('approved final fixes', () => {
       }
     }
     await gotoReady(page, '/en/collections/kids-bedrooms');
-    await expect(page.locator('main h2')).toHaveCount(14);
+    await expect(page.locator('main h2')).toHaveCount(listedCount('kids-bedrooms'));
   });
 
   test('Inquiry List with a persisted archived item (EN + AR): kept with qty/note, removable, valid items still submittable', async ({ page }) => {

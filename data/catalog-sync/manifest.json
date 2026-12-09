@@ -1,0 +1,1496 @@
+{
+  "version": 1,
+  "renditions": {
+    "pv-br-01:a15c59e9f094cef3db7bc3913da17e740dcae2cf0f5268e408da3316ca78e9af": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-01:c29a0638690c0ea604a956275a0c833fb0f8e8b59760e9e3134bebd118834463": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-01:f696cd6e83c7bb686f9a3862bf12ed505ad8d204ee98018334c87445a1771f76": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/05-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-01:f7f76da3409317fa00cc0244341b583beaff8c0d82d473974d2a35b0d8e77c79": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-01:f8e6bea0f88ad0bb2ae223757f9a2ead8347232bf6c6396a5a8cdd629bf37471": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-02:0d93d65090d721273ced0fbb272ca29b8af913919c35595c450016fc5d782b3f": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/04-detail-1400.webp",
+      "width": 389,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-02:5f3ffbef84ac918f973859072949988c675b5f1656c391c56af9405312fd81af": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/07-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/07-detail-1400.webp",
+      "width": 389,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-02:7a2ea73ed070afd6cce0649e26ef0610efae5629cc0b1d0ca82265ebf0108f20": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/03-detail-1400.webp",
+      "width": 382,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-02:88f68478bda4cffef1859d1477f7d09a4813d0c89bb8c7d17529d79c1b1181dd": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/01-cover-1400.webp",
+      "width": 1312,
+      "height": 585,
+      "legacy": true
+    },
+    "pv-br-02:c6da6e8ff0d4c89196b27b555d50b39606c21c6810e2d4c62cc1d7f933d2dac3": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/06-detail-1400.webp",
+      "width": 347,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-02:eb22dba9ce8aedf8d8593bd40f21d7ec5a30ce281f96f12f9713956c54060081": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/05-detail-1400.webp",
+      "width": 562,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-02:ef8eed22e87c6ec3893059208884e7b31cba138dac9cea2890b8d79e0b7c1464": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/02-detail-1400.webp",
+      "width": 527,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-03:267bd234086e458e4ea3deeb72a011e0ebb6291d855aa89b88e4ffaf742ea8e3": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/04-detail-1400.webp",
+      "width": 456,
+      "height": 240,
+      "legacy": true
+    },
+    "pv-br-03:5bd3e5329ace64cc87d5407c34e7195a29186c919241e08c4cac6fc0ec615772": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 493,
+      "legacy": true
+    },
+    "pv-br-03:6b8702f56cfc13e8366b7ac35c525041de6110f2a867e0c047b516d6e67b935a": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/02-detail-1400.webp",
+      "width": 418,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-03:7886dc711e88ef76e375a03189529a251ea984f1af3c1ed2c1224dbd9f5be526": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/06-detail-1400.webp",
+      "width": 299,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-03:8855c337701b6e80fdde3f2b95508937032872ddfac4ecd4268101289d043cd1": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/05-detail-1400.webp",
+      "width": 456,
+      "height": 220,
+      "legacy": true
+    },
+    "pv-br-03:be9e8e6af5e9f0a31fba4eaccc8beef5e44df0f0f27a900f464543ce09de7159": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/03-detail-1400.webp",
+      "width": 356,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-04:0360f08fbf1bf55b316907051874463710c3cde2a10fa30769435331e317d56e": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-04:4b11c56a5b2d1dffb62a3aa4ef145d9d8b2df1428492ba2ff2af9b5153fdaf5e": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-04:730d9fc1b32925278abf53e3f10cd2a5a31aa37f7df441b63b954477617ad73d": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-04:daeb7b38ac98b76c7b0a55d6b0d9b36811d5aa605bb020d9f463d0e4ccc65196": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-05:9320ea03c69a4ae9acba45eae18889646a38dae141508a31385ff1b1b05b0e8c": {
+      "card": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/05-detail-1400.webp",
+      "width": 375,
+      "height": 364,
+      "legacy": true
+    },
+    "pv-br-05:9fcb7f2d37d8f5f1fcee06600e9e2ab092c7ac946fb6575444afb61110f430ea": {
+      "card": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/02-detail-1400.webp",
+      "width": 377,
+      "height": 364,
+      "legacy": true
+    },
+    "pv-br-05:de612c331d9c95f7d0696fa2c9e1666ec1508eaf11195b906bffa87b31cf229b": {
+      "card": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/03-detail-1400.webp",
+      "width": 427,
+      "height": 364,
+      "legacy": true
+    },
+    "pv-br-05:eebd9fdba53364443a54dbfbe607f71d4c55aab1bae3342af701531fafcdb339": {
+      "card": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 600,
+      "legacy": true
+    },
+    "pv-br-05:ef1cb760244b029809f0673207cfcb01c8022e409d14304ab60c011b0f8174b0": {
+      "card": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/two-tone-panel-bedroom-set/04-detail-1400.webp",
+      "width": 351,
+      "height": 364,
+      "legacy": true
+    },
+    "pv-br-06:3d8e12f438c0f48be71a703a6553fa387cde10f3dfa30a82f3d9164f7b49b147": {
+      "card": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-06:7232bc25132f5c69a8abe4c061f2388036024e35927eecf3b37af1a2862e6aa4": {
+      "card": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-06:78ece1dcc7c6e663e7058b18163b7087df29314f0362582f384f0c9988f8d0be": {
+      "card": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-06:901182c45174edcd093d36ce6a5f716a3788c125d0445db57f3a3cdc1f52c962": {
+      "card": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/05-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-06:dba0d9615c8da1e332fd729f3d37e4dbfa16d0a1618069498b9dd6bba2611ac2": {
+      "card": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/ivory-storage-bench-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-07:0360f08fbf1bf55b316907051874463710c3cde2a10fa30769435331e317d56e": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-07:4b11c56a5b2d1dffb62a3aa4ef145d9d8b2df1428492ba2ff2af9b5153fdaf5e": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-07:730d9fc1b32925278abf53e3f10cd2a5a31aa37f7df441b63b954477617ad73d": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-07:daeb7b38ac98b76c7b0a55d6b0d9b36811d5aa605bb020d9f463d0e4ccc65196": {
+      "card": "/images/catalog/bedrooms/cream-panel-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cream-panel-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-08:0d93d65090d721273ced0fbb272ca29b8af913919c35595c450016fc5d782b3f": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/04-detail-1400.webp",
+      "width": 389,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-08:5f3ffbef84ac918f973859072949988c675b5f1656c391c56af9405312fd81af": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/07-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/07-detail-1400.webp",
+      "width": 389,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-08:7a2ea73ed070afd6cce0649e26ef0610efae5629cc0b1d0ca82265ebf0108f20": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/03-detail-1400.webp",
+      "width": 382,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-08:88f68478bda4cffef1859d1477f7d09a4813d0c89bb8c7d17529d79c1b1181dd": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/01-cover-1400.webp",
+      "width": 1312,
+      "height": 585,
+      "legacy": true
+    },
+    "pv-br-08:c6da6e8ff0d4c89196b27b555d50b39606c21c6810e2d4c62cc1d7f933d2dac3": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/06-detail-1400.webp",
+      "width": 347,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-08:eb22dba9ce8aedf8d8593bd40f21d7ec5a30ce281f96f12f9713956c54060081": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/05-detail-1400.webp",
+      "width": 562,
+      "height": 266,
+      "legacy": true
+    },
+    "pv-br-08:ef8eed22e87c6ec3893059208884e7b31cba138dac9cea2890b8d79e0b7c1464": {
+      "card": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/curved-headboard-bench-bedroom-set/02-detail-1400.webp",
+      "width": 527,
+      "height": 338,
+      "legacy": true
+    },
+    "pv-br-09:267bd234086e458e4ea3deeb72a011e0ebb6291d855aa89b88e4ffaf742ea8e3": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/04-detail-1400.webp",
+      "width": 456,
+      "height": 240,
+      "legacy": true
+    },
+    "pv-br-09:5bd3e5329ace64cc87d5407c34e7195a29186c919241e08c4cac6fc0ec615772": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 493,
+      "legacy": true
+    },
+    "pv-br-09:6b8702f56cfc13e8366b7ac35c525041de6110f2a867e0c047b516d6e67b935a": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/02-detail-1400.webp",
+      "width": 418,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-09:7886dc711e88ef76e375a03189529a251ea984f1af3c1ed2c1224dbd9f5be526": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/06-detail-1400.webp",
+      "width": 299,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-09:8855c337701b6e80fdde3f2b95508937032872ddfac4ecd4268101289d043cd1": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/05-detail-1400.webp",
+      "width": 456,
+      "height": 220,
+      "legacy": true
+    },
+    "pv-br-09:be9e8e6af5e9f0a31fba4eaccc8beef5e44df0f0f27a900f464543ce09de7159": {
+      "card": "/images/catalog/bedrooms/padded-headboard-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/padded-headboard-bedroom-set/03-detail-1400.webp",
+      "width": 356,
+      "height": 465,
+      "legacy": true
+    },
+    "pv-br-10:279a12bb0f39792a13fd386a8856bfa62cb06500dc6f41bfd19673846df80759": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/06-detail-1400.webp",
+      "width": 355,
+      "height": 409,
+      "legacy": true
+    },
+    "pv-br-10:4056681e2cdd9580733be27c44a159c0f581a943d7d7ec5ee1be6e9e16f81c71": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/07-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/07-detail-1400.webp",
+      "width": 415,
+      "height": 409,
+      "legacy": true
+    },
+    "pv-br-10:9b4bfe27c56004128e5aec807426906222286a7d209f635a262d0848125ca7fc": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/05-detail-1400.webp",
+      "width": 419,
+      "height": 409,
+      "legacy": true
+    },
+    "pv-br-10:ac6f3c688234353b798316ceef3ed7f4e2b95570edfe76fb8f4ce1317d39858a": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/01-cover-1400.webp",
+      "width": 1199,
+      "height": 516,
+      "legacy": true
+    },
+    "pv-br-10:ac8c9dd526ee4a940ff5bac0b1de3f5d93726397c0b247fe3fc3f3829bf3876a": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/04-detail-1400.webp",
+      "width": 415,
+      "height": 377,
+      "legacy": true
+    },
+    "pv-br-10:b0ca84d9633a1eb8c76ef780c32e4554bff3e87a90f4f1b5623e60a7b3d6a487": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/03-detail-1400.webp",
+      "width": 397,
+      "height": 377,
+      "legacy": true
+    },
+    "pv-br-10:fb0000dbb77cb6b1b006bd7d028c2dad32bb47079a7ee596b68c99c3749df7f0": {
+      "card": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/grey-glass-door-bedroom-set/02-detail-1400.webp",
+      "width": 377,
+      "height": 377,
+      "legacy": true
+    },
+    "pv-br-11:0cf5551a24737f9981f13782a238d194e2836cf14a792d5bed2dbffbf4e6e2fd": {
+      "card": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-11:2fe05d18cbbe4e51968dc901bbbc035a187e3150f014077bfe39fcc7d8ba011a": {
+      "card": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-11:5fafe353b17e48c8aa2b6ea34133fda0e11f710a38ae4f6860ddb7d126a0e4fd": {
+      "card": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-11:b924a7b06d143f3684c70d5a0617e61b9826a4e7396b58f1d6c7fb2d26f4fe5e": {
+      "card": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/octagon-mirror-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-12:a15c59e9f094cef3db7bc3913da17e740dcae2cf0f5268e408da3316ca78e9af": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-12:c29a0638690c0ea604a956275a0c833fb0f8e8b59760e9e3134bebd118834463": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-12:f696cd6e83c7bb686f9a3862bf12ed505ad8d204ee98018334c87445a1771f76": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/05-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-12:f7f76da3409317fa00cc0244341b583beaff8c0d82d473974d2a35b0d8e77c79": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-12:f8e6bea0f88ad0bb2ae223757f9a2ead8347232bf6c6396a5a8cdd629bf37471": {
+      "card": "/images/catalog/bedrooms/arc-headboard-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/arc-headboard-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-13:ac3b32b1e650172652fa55600bd1dcb6f3a5c06d1cc67b88a09b535000941001": {
+      "card": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/02-detail-1400.webp",
+      "width": 306,
+      "height": 507,
+      "legacy": true
+    },
+    "pv-br-13:b9ad66431512daaa43bc4a8a8380c3b43600abb74d1658c31bdc2334793071ae": {
+      "card": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/04-detail-1400.webp",
+      "width": 289,
+      "height": 509,
+      "legacy": true
+    },
+    "pv-br-13:ba2691f14edc41b54002b788734dab64f2922bbf1f23230583f1f76061b02731": {
+      "card": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 934,
+      "legacy": true
+    },
+    "pv-br-13:bba380b5af8accb300d9aef363435fbe25c88d311a715dc4d193357ed1824ae3": {
+      "card": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/cushioned-ivory-bedroom-set/03-detail-1400.webp",
+      "width": 1278,
+      "height": 1230,
+      "legacy": true
+    },
+    "pv-br-14:708080390b4cbc11221c5a84f53325e9b6e8c346d0279a32ca4cff59434b6a6e": {
+      "card": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-br-14:96e74fabaf8512cd6da3d2d107d5868cd0641cb0a19e473cd8ef318bee0700c5": {
+      "card": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-br-14:cc9296cc59f1afd0aaa7eef67fd699337e53a11af8afc1fa5da7dbb2a5ec598b": {
+      "card": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/04-detail-1400.webp",
+      "width": 289,
+      "height": 497,
+      "legacy": true
+    },
+    "pv-br-14:ea0d1fa08a5ded43c20948087e51e8bd3cfc93a7c1645d49ee0309bb8138a3dc": {
+      "card": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/slatted-wall-grey-bedroom-set/03-detail-1400.webp",
+      "width": 763,
+      "height": 507,
+      "legacy": true
+    },
+    "pv-br-15:3a077e7a409e217dc00bf9938266b4fe839dc3be04edcf65b173c7dd428ee989": {
+      "card": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-br-15:6481bbb6c5d8601e448bcacfdfcb7c37d74064e800db012394e94ab89880976e": {
+      "card": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 970,
+      "legacy": true
+    },
+    "pv-br-15:a1bd70eccef5e93016c68ea2006a1ccdff3de87999a843eda80ebcef346dd71c": {
+      "card": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-walk-in-bedroom-set/02-detail-1400.webp",
+      "width": 1199,
+      "height": 1312,
+      "legacy": true
+    },
+    "pv-br-16:d7e8a51462f7954e48b2c35505d4b054f0ffc60f349f7e9d9d4eb32fa11725f3": {
+      "card": "/images/catalog/bedrooms/rounded-walnut-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/rounded-walnut-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-16:e52709a36a3c4fb4a0e9a431600dbb2de7c5c0437bf6c235368029df55c84439": {
+      "card": "/images/catalog/bedrooms/rounded-walnut-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/rounded-walnut-bedroom-set/02-detail-1400.webp",
+      "width": 1199,
+      "height": 1312,
+      "legacy": true
+    },
+    "pv-br-17:319b43ac394b1c5933ba0b25d823df34b45fbe1ddfc4caf07ab2270a3e9530bb": {
+      "card": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/03-detail-1400.webp",
+      "width": 1190,
+      "height": 1322,
+      "legacy": true
+    },
+    "pv-br-17:42b97ae102ee7e900f9ff1dcd95816bea8dc8c98c24fc19564b84027d5ce659e": {
+      "card": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/02-detail-1400.webp",
+      "width": 1199,
+      "height": 1312,
+      "legacy": true
+    },
+    "pv-br-17:7eebc6160e7a736d9f3df4b2cf8c02b8f6d240aac818cfc3c81dd690fd19f104": {
+      "card": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/neutral-walk-in-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-br-18:162e04e9182a754ea0f2a0945ba9d31948d628ef17a0863c8ae45a43997d4de5": {
+      "card": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-18:4de236c4899f01a1ee738e854144c4d1ddcbbf249d41ac181f185645b984e102": {
+      "card": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-18:68b9b5d2651ddf2097ba6d7c5f391679bff6262295af3ce4b14285818d685316": {
+      "card": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-18:6d4366123f2252873513c878aa9c9c6a26efc0ea89629ba832ed71e04509f1b2": {
+      "card": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/classic-white-panel-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-19:8fde7125494ee8f5b4b55f882d9a64efdf065ec71cbd36406522e00a8c20cc86": {
+      "card": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-19:dcc2a7c729065b49501b5afd0ba9ebbc51213a3b20a41143f8812f43e06b949a": {
+      "card": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-br-19:e56b503b591b9360d6aaa0cb0e75dd1e1e062267d277657ae5ccb7b6512074ee": {
+      "card": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/bedrooms/walnut-gloss-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-cc-01:02653e37ea8c9d33e31570cb37cff3054428489798dd3694fd95bc7a4dcfd158": {
+      "card": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-02-640.webp",
+      "full": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-02-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-cc-01:40d35c020014e3b2991a6d25c44a21bdeae5c99302fd84592ac3d1f7776ef420": {
+      "card": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-02-640.webp",
+      "full": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-02-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-cc-02:6af0cbcc7d8240a0bdbf2387bb89d71efe449ac5c97915f9d46be0c1059a91b1": {
+      "card": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-04-640.webp",
+      "full": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-04-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-cc-02:87e90e6fede115da2010c7d54a3f74d0b26bc667b3e424112ae4362c7e609090": {
+      "card": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-04-640.webp",
+      "full": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-04-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-cc-03:04d4e79889eca74889e66ee4bce42c540e90ef163a71ab57058202158dfdd042": {
+      "card": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-05-640.webp",
+      "full": "/assets/furniture/china-cabinets/ar/img-china-dining-mixed-ar-05-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-cc-03:b5c39299f72d7f3f9b455204776fdd50f7e12b8adf923968b4dd55c35744b646": {
+      "card": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-05-640.webp",
+      "full": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-05-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-cc-04:5be49ea91c67f30f455c45b5a3f740b2f49f263562ab36c25db6311d20167f1c": {
+      "card": "/images/catalog/china-cabinets/modern-buffet-and-display-set/01-cover-640.webp",
+      "full": "/images/catalog/china-cabinets/modern-buffet-and-display-set/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-cc-04:8a3d43360d6b60c377eed219953fedd9266ee65841c25a3029456a399962dc63": {
+      "card": "/images/catalog/china-cabinets/modern-buffet-and-display-set/02-detail-640.webp",
+      "full": "/images/catalog/china-cabinets/modern-buffet-and-display-set/02-detail-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-01:c3aa372040ab3b729c12a3cabd28e860a6509341b3a6a502da89e6f4c63704b0": {
+      "card": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-06-640.webp",
+      "full": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-06-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-co-02:9e7b7e12d14a4aa7f95243aed6260ed3279959f1fa11bb1052659d4394c7e12c": {
+      "card": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-10-640.webp",
+      "full": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-10-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-co-03:5d48b75f9130f27da52b72d58150e4d7a61573a27547c8081b95f7cb66773d1b": {
+      "card": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-01-640.webp",
+      "full": "/assets/furniture/corner-sofas/ar/img-corner-sofas-ar-01-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-co-04:02b98ab652212a6eca40c2552316a3f31ee5eefaec47a4e468b87e8228bd9a0d": {
+      "card": "/images/catalog/corner-sofas/urban-l-shape-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/urban-l-shape-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-05:11f8e10bfad63b5875b540298f5491b4667d0e5c6bb08c259b695bcb4a229dcd": {
+      "card": "/images/catalog/corner-sofas/contour-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/contour-corner-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-06:b6bac22a8f755af0b3a579232842c0094531d7c4396f245bf341cfc70fcbff95": {
+      "card": "/images/catalog/corner-sofas/grande-u-shape-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/grande-u-shape-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-07:a7705ca3acc00ada66a25ed7f4273c82bb012380dcf1968839f3602ab2dbe661": {
+      "card": "/images/catalog/corner-sofas/blush-luxe-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/blush-luxe-corner-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-08:104a57e337f5dd568aaebe7469c2f4c098515617200ad9ed8d90024cdd242239": {
+      "card": "/images/catalog/corner-sofas/modular-chaise-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/modular-chaise-corner-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-co-08:a45087c204851340582dd4905e0bad14718a759cc5e70d6d0daac8913a7501d9": {
+      "card": "/images/catalog/corner-sofas/modular-chaise-corner-sofa/02-detail-640.webp",
+      "full": "/images/catalog/corner-sofas/modular-chaise-corner-sofa/02-detail-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-co-09:b42bc579ead7ea4229ce28abe4c3c306bc732c21d36d255ef3fe13753e830d3e": {
+      "card": "/images/catalog/corner-sofas/grey-storage-sofa-bed-corner/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/grey-storage-sofa-bed-corner/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-09:f2bd9aeb0fdeab446cb058701a4ae10d00a501a2890b51713856f4f4ed0b71f8": {
+      "card": "/images/catalog/corner-sofas/grey-storage-sofa-bed-corner/02-detail-640.webp",
+      "full": "/images/catalog/corner-sofas/grey-storage-sofa-bed-corner/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-10:5eb9e5f3b0b0b70dae87003f6b46bc83563c4d94f62a3ca71d64a203dfccf7ed": {
+      "card": "/images/catalog/corner-sofas/cream-modular-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/cream-modular-corner-sofa/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-11:dbd62f8a913cf82c6d4e12dd9330ecef668ed0ca4337b7049941f7efe123ebbf": {
+      "card": "/images/catalog/corner-sofas/cream-sectional-with-lounge-chair/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/cream-sectional-with-lounge-chair/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-12:b165e80a53b51424b2d7088f1143f94760029e655226adcd3820e32ac5efdb88": {
+      "card": "/images/catalog/corner-sofas/curved-chaise-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/curved-chaise-corner-sofa/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-13:d9ddc9f375f313d4aef8e307933ee18fface7f6de0f396998393cb436f8c34e1": {
+      "card": "/images/catalog/corner-sofas/walnut-beige-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/walnut-beige-corner-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-co-14:698b5fd875b2b3417243749625f030015a0d3f605fca008318f8e48f1536d418": {
+      "card": "/images/catalog/corner-sofas/olive-chaise-sectional/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/olive-chaise-sectional/01-cover-1400.webp",
+      "width": 1400,
+      "height": 717,
+      "legacy": true
+    },
+    "pv-co-15:64d2acce75c604fea594aeb2c4ada01ce9e1882e43361831825f7b39bd5831c5": {
+      "card": "/images/catalog/corner-sofas/ribbed-chaise-corner-sofa/02-detail-640.webp",
+      "full": "/images/catalog/corner-sofas/ribbed-chaise-corner-sofa/02-detail-1400.webp",
+      "width": 1400,
+      "height": 788,
+      "legacy": true
+    },
+    "pv-co-15:e3a6668929eb7c09cec265ba5e7f35fa92f195756ef7049378a5666d8d7158b7": {
+      "card": "/images/catalog/corner-sofas/ribbed-chaise-corner-sofa/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/ribbed-chaise-corner-sofa/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-co-16:872b3905cea5f7eaff70a7906603b2fe65e7770f514a66758304a0be1e044e06": {
+      "card": "/images/catalog/corner-sofas/ivory-l-shape-sectional/01-cover-640.webp",
+      "full": "/images/catalog/corner-sofas/ivory-l-shape-sectional/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-dg-01:2b2434e7f7e1b4f83f08eb9009fa9979bdbdebd016fc2b2d02ce2315d6f35e09": {
+      "card": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/01-cover-1400.webp",
+      "width": 1122,
+      "height": 908,
+      "legacy": true
+    },
+    "pv-dg-01:78475afde32b3b1a4a0d67c6605fededc630c827eb75f37f7ed4e86658875a04": {
+      "card": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/02-detail-1400.webp",
+      "width": 334,
+      "height": 491,
+      "legacy": true
+    },
+    "pv-dg-01:92ad0b77d22098ddf46c5bb66cc7d44d0447473dac8c1e6d88473d6e990d4100": {
+      "card": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/glass-door-walk-in-dressing-room/03-detail-1400.webp",
+      "width": 365,
+      "height": 491,
+      "legacy": true
+    },
+    "pv-dg-02:0874bdbdd4d3ba19f7d8856efce5bc76cff2eeed40765f8fc5b7d528a5f95214": {
+      "card": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/04-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/04-detail-1400.webp",
+      "width": 384,
+      "height": 532,
+      "legacy": true
+    },
+    "pv-dg-02:7229289ca16431ef7b729dc9fe9cba2d33178202c38eae3be58bd8e371fd075c": {
+      "card": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/02-detail-1400.webp",
+      "width": 383,
+      "height": 532,
+      "legacy": true
+    },
+    "pv-dg-02:a2245c77dbcc72037afb578ff719a994c5b8c292fcd5854f70ad9ac0f87a7bc9": {
+      "card": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/01-cover-1400.webp",
+      "width": 1122,
+      "height": 869,
+      "legacy": true
+    },
+    "pv-dg-02:d0da6196c843423496ad9e5d65aa06580b85a25c50afc27fa44eaecfdbb5b16e": {
+      "card": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/taupe-panel-dressing-room/03-detail-1400.webp",
+      "width": 349,
+      "height": 532,
+      "legacy": true
+    },
+    "pv-dg-03:451d53e537a7ce56d1bc2b59f34957474904355969d0cec9f062ab5620b01b30": {
+      "card": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/01-cover-1400.webp",
+      "width": 1122,
+      "height": 862,
+      "legacy": true
+    },
+    "pv-dg-03:848434fa297ba7805f114aef4582b398aff93dd7def631327f2212678aad37c0": {
+      "card": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/02-detail-1400.webp",
+      "width": 383,
+      "height": 539,
+      "legacy": true
+    },
+    "pv-dg-03:909808613dacdfc5a64d55ffa9e46b0b105984b234725e8a13a70b7b83499b84": {
+      "card": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/04-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/04-detail-1400.webp",
+      "width": 373,
+      "height": 539,
+      "legacy": true
+    },
+    "pv-dg-03:e4a943c78a1114751db2ed26ba172a36ee1a51a3c4a21e3c7f6ad0dbf09f8523": {
+      "card": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/corner-glass-door-dressing-room-with-vanity/03-detail-1400.webp",
+      "width": 356,
+      "height": 539,
+      "legacy": true
+    },
+    "pv-dg-04:2ef3f0cd60e6a879ef87ce21de4799f42a2bbc9c787c3f68094d5ce127157536": {
+      "card": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/02-detail-1400.webp",
+      "width": 405,
+      "height": 617,
+      "legacy": true
+    },
+    "pv-dg-04:5fb563bbfd36b1ab14c0f80409f13df8457c0c4ec0e7899c24fbe71c8a21b7cf": {
+      "card": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/03-detail-1400.webp",
+      "width": 338,
+      "height": 617,
+      "legacy": true
+    },
+    "pv-dg-04:7ed6ab1e3a6ce14a8e174bf3724afeabcba651d81dabbdd3c1ecbc54215fe673": {
+      "card": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/01-cover-1400.webp",
+      "width": 1122,
+      "height": 782,
+      "legacy": true
+    },
+    "pv-dg-04:96411a95d2a7cf3d6dd61156132087e9ebe88439665b33c590669cc3034e6a67": {
+      "card": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/04-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/white-wardrobe-wall-with-mirror-niche/04-detail-1400.webp",
+      "width": 373,
+      "height": 617,
+      "legacy": true
+    },
+    "pv-dg-05:27f2dca2ce9aa6191b3ce860617111d646714de046e8f05e02934a3079223d45": {
+      "card": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/04-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/04-detail-1400.webp",
+      "width": 374,
+      "height": 598,
+      "legacy": true
+    },
+    "pv-dg-05:bcb57c5b554c794a3275ed5698a591b1e7388f97c2a3cd3b93e87ff253e7f13e": {
+      "card": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/01-cover-1400.webp",
+      "width": 1122,
+      "height": 799,
+      "legacy": true
+    },
+    "pv-dg-05:e861260e07d556afac2388a0ced6ed58afa12f1dc879fbd65a3d61e511f87cc6": {
+      "card": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/03-detail-1400.webp",
+      "width": 299,
+      "height": 598,
+      "legacy": true
+    },
+    "pv-dg-05:fb175d7a558c83373f9450be5ca6d7e8954dcf567759db7fa95325ebf96db683": {
+      "card": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/open-interior-glass-door-dressing-unit/02-detail-1400.webp",
+      "width": 441,
+      "height": 598,
+      "legacy": true
+    },
+    "pv-dg-06:0d73a756c93291dbc2ca31c5b857fb1be7b9338ad9fb4a64170a911db9f8f3c4": {
+      "card": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/04-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/04-detail-1400.webp",
+      "width": 388,
+      "height": 604,
+      "legacy": true
+    },
+    "pv-dg-06:29cc318ff225d32bc687b9a6fb1a996886f02581902ac47c69600b512522a0a2": {
+      "card": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/02-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/02-detail-1400.webp",
+      "width": 388,
+      "height": 604,
+      "legacy": true
+    },
+    "pv-dg-06:a000ce7a4b32fac97cebc64d8287f17e012668ce79faeb3255550b3d50ae2c4d": {
+      "card": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/03-detail-640.webp",
+      "full": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/03-detail-1400.webp",
+      "width": 339,
+      "height": 604,
+      "legacy": true
+    },
+    "pv-dg-06:d7ba250222f5ccede87f20bbcb45984d7bf9a704f3f4aa16f14bdc3d37ba2ef0": {
+      "card": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/01-cover-640.webp",
+      "full": "/images/catalog/dressing-rooms/slatted-panel-dressing-unit/01-cover-1400.webp",
+      "width": 1122,
+      "height": 793,
+      "legacy": true
+    },
+    "pv-dr-01:1e6480e453be8086678653e899c4596ee741fddd8b43c4639a614a9f96515b67": {
+      "card": "/assets/furniture/dining-room-sets/en/img-china-dining-mixed-en-03-640.webp",
+      "full": "/assets/furniture/dining-room-sets/en/img-china-dining-mixed-en-03-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-dr-01:81da16e1d7b3fda79ea9105874cc02a60bd4322a6f166a2e34db555d354463f7": {
+      "card": "/assets/furniture/dining-room-sets/ar/img-china-dining-mixed-ar-03-640.webp",
+      "full": "/assets/furniture/dining-room-sets/ar/img-china-dining-mixed-ar-03-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-dr-02:43027fc188976078b9a781c310e01a45fad23045f7cf9e662e9b07d43945dee8": {
+      "card": "/assets/furniture/dining-room-sets/ar/img-china-dining-mixed-ar-07-640.webp",
+      "full": "/assets/furniture/dining-room-sets/ar/img-china-dining-mixed-ar-07-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-dr-02:9bac9a1b92e4d863e3a12c32a214b8736d24f380a2405e440fd7a4120e468d6a": {
+      "card": "/assets/furniture/dining-room-sets/en/img-china-dining-mixed-en-07-640.webp",
+      "full": "/assets/furniture/dining-room-sets/en/img-china-dining-mixed-en-07-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-kb-04:074a45b0e01f82d0b5a11cf40d86483a5588b8e76f4a956e414c6a085ee15a14": {
+      "card": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1199,
+      "height": 804,
+      "legacy": true
+    },
+    "pv-kb-04:1b744ae824f387620b1ba3326c396d31ca00690f9397bd12dcbd8c952eee2460": {
+      "card": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/02-detail-1400.webp",
+      "width": 397,
+      "height": 468,
+      "legacy": true
+    },
+    "pv-kb-04:2998a39ae4221e30c4893b387da10812d1b54d9ac770c8fb14a2ada979f84828": {
+      "card": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/03-detail-1400.webp",
+      "width": 393,
+      "height": 468,
+      "legacy": true
+    },
+    "pv-kb-04:3243469f7ce5a552f41533f2e4d43e51ed17d01bbe21914a97f883b96c7c1f8f": {
+      "card": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-headboard-kids-bedroom-set/04-detail-1400.webp",
+      "width": 397,
+      "height": 468,
+      "legacy": true
+    },
+    "pv-kb-05:0c2e5b3494bfce3b8c4843f4866bd4f06c75cc20c8019a373457be8794ac3f7b": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 526,
+      "height": 256,
+      "legacy": true
+    },
+    "pv-kb-05:2ba99de725a14b053515e73e86ef83abba5a9d28765ff2c7eee8089e2282e8ad": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/05-detail-1400.webp",
+      "width": 540,
+      "height": 175,
+      "legacy": true
+    },
+    "pv-kb-05:2e74408da4deb8e9ced56a21aab14547dec1e8feda3dc1e81e4812a3371fa7c2": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/04-detail-1400.webp",
+      "width": 462,
+      "height": 256,
+      "legacy": true
+    },
+    "pv-kb-05:4f3ac5b4e99e1f8b1df26bf02607160a382e73cae06e29e430e34122e4795ce2": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 540,
+      "height": 256,
+      "legacy": true
+    },
+    "pv-kb-05:9b6b4fe2ea5a84c2878be93a92356f8b7419998b77df46205eb62f1f78096973": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/06-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/06-detail-1400.webp",
+      "width": 526,
+      "height": 175,
+      "legacy": true
+    },
+    "pv-kb-05:c6401bf19bbe817093354fe1ced2f59efa5725b00bcb561670390769263807c0": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 533,
+      "legacy": true
+    },
+    "pv-kb-05:fa92dfd1405435862f1b5082204ca73f7e8b0d82c5920350df5bc23e19aca5bd": {
+      "card": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/07-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-wall-twin-kids-bedroom-set/07-detail-1400.webp",
+      "width": 462,
+      "height": 175,
+      "legacy": true
+    },
+    "pv-kb-06:16b4917c0b678ec5c12751320008b8d1a001156b8fe14b7a020273fc628b9cd5": {
+      "card": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-06:17cd3ebfe16a4ea91e83bad2d1c7cd02d6e8e7db69536feb29470de69549940a": {
+      "card": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/05-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-06:44817bedf5a6abe36dbdeb7313fe1138cd16d64448704ded90a342ac157d7054": {
+      "card": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-06:8f976ed39d296f3a6308fb10917eecb4d525201818918f2deb75e58d4c56e1ae": {
+      "card": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-06:a3a51658e138075941a44cf60493a81dc30ca10bce05ba5968efae25bd2c0648": {
+      "card": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/blush-arch-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-07:4710936564ea99eeba4278749088ec4b10de341ff1ba272779a39258fa1b6220": {
+      "card": "/images/catalog/kids-bedrooms/light-tone-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/light-tone-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-07:8c00a50ce1a9c7d58f65bf45eaffdf166be26a9b5fc32a30bfeb4fb9b9bc181d": {
+      "card": "/images/catalog/kids-bedrooms/light-tone-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/light-tone-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-08:a6e42cd3142ac2ddbd5f3c323c8c268ddd06e79ea9062fd262668443021055a7": {
+      "card": "/images/catalog/kids-bedrooms/study-corner-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-corner-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1086,
+      "height": 1448,
+      "legacy": true
+    },
+    "pv-kb-08:ebbab81b43a49845ed59233733a241729f87263df14cffae1910f8fd5421bb38": {
+      "card": "/images/catalog/kids-bedrooms/study-corner-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/study-corner-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-09:22a125acb92d441272cbbb52b5e7a6828e0107f95cbc070a3cedab94ceb56568": {
+      "card": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/05-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/05-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-09:a0aacb7810d7cdf2aefb3764f14cee1f907fce83a5a48371a57a99185f490e61": {
+      "card": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-09:d4c37645c6eb6beabbdd19ca309a27c36f99d08ae7b24c95fb9d52543c9344ee": {
+      "card": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-09:f086a4c5600a514681a1b10654000134d345f131a986b1885bce19f537a8df01": {
+      "card": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-09:f4c9347790fca67961c10e3f014216ec57cc090ea53781e7a09409d65af1900e": {
+      "card": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/jungle-theme-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-10:1df1623d2ace466dee7952d1b22d0c5b110bf83009c1efd1c00b822a27e88942": {
+      "card": "/images/catalog/kids-bedrooms/symmetrical-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/symmetrical-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 788,
+      "legacy": true
+    },
+    "pv-kb-10:d609ec5248e360336c848ace012d068df580bd67ac6c48e16f86bad75d5b9a67": {
+      "card": "/images/catalog/kids-bedrooms/symmetrical-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/symmetrical-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 788,
+      "legacy": true
+    },
+    "pv-kb-11:1737b53a3c84f2197a3de95bccc5e5c5adca590e29620e8b122fe5511299daf8": {
+      "card": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1044,
+      "height": 902,
+      "legacy": true
+    },
+    "pv-kb-11:4975b8a010c5d20a763fd15528703acfff49caa72d371216d396adaa05039da8": {
+      "card": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-11:7095dc79703d05da88c703987d372218f440bce2ca0d8c5549aac8e1bc90abd9": {
+      "card": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/04-detail-1400.webp",
+      "width": 430,
+      "height": 625,
+      "legacy": true
+    },
+    "pv-kb-11:73a7abda570fd07f978101fc3f074add44b95eb9c7554540e1d22b412ae8e644": {
+      "card": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/teddy-theme-kids-bedroom-set/03-detail-1400.webp",
+      "width": 692,
+      "height": 717,
+      "legacy": true
+    },
+    "pv-kb-12:38ee7a6688dd04439cec2c3367bed0eb02f0e0edb6903b1eb9184dca21ccb27d": {
+      "card": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-12:7724d2d2c5b779dc409fadf5b7932b06de204ff8e457cefe8371539c97b94547": {
+      "card": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-12:bd8081dffffbb844d0dfd5969a9ff3da5f8da4260c649df3ab3477c705ad1993": {
+      "card": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/04-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-12:dc8f21c71b3e8e227bf91d51d4435a90400bebd7b816378976ed0ff5b1e61cbb": {
+      "card": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/oak-white-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-13:3f94ed77bd647c79228e23eb019a14217c6a2a2d6188665b91b09a39674bfce6": {
+      "card": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-13:5eb1738ec21c8172dc4c1414d6dc8b0e94f9d8cc738f3645842b3d355ff5f48c": {
+      "card": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1049,
+      "legacy": true
+    },
+    "pv-kb-13:fccb4b67f815a268e13ac43f3972774292305dbafaba388f4fe193ce0752d610": {
+      "card": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/walnut-cream-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-14:47ece0f2860017fc7692072c70bf1133185448f248382d530d9f545d622e8de8": {
+      "card": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-14:84aac5b24d658fd92cdcc282e371a09a33c2144b0aedfd943f98c7ae063b2209": {
+      "card": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-14:cc1a1d6c7ce67634f598efe244fdb1ce80d230e92df42526c1fe853f6c5ce13a": {
+      "card": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 788,
+      "legacy": true
+    },
+    "pv-kb-15:102b7c37970c3eee0809fb6e39188b3c80f142eeec7a35e8c044358db376b67c": {
+      "card": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-15:8e03990cf34580c20b4291c51eda6593ab8e1a71792618d018a69f39c41a4661": {
+      "card": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1199,
+      "height": 1312,
+      "legacy": true
+    },
+    "pv-kb-15:9a30e2d0deb37762bda1569965f9989c6d82e0379f34ed5020253a330ef48f9b": {
+      "card": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-15:c60169f37ab2df5240f86a2519bbe5018bd5dfc73e63e2019c6d36cb2cd7ec95": {
+      "card": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/04-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/arched-walnut-twin-kids-bedroom-set/04-detail-1400.webp",
+      "width": 1122,
+      "height": 1402,
+      "legacy": true
+    },
+    "pv-kb-16:00dc1f1cb433af1ae51e3984444d2c1ae0f55e11945262af2b5a580c0210b965": {
+      "card": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-16:228b527579d899228d6740158d3c665a095db1e941fbf4a37c9d5b213424c09c": {
+      "card": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-16:89dba00a5c7bfaebc70805ca0d0bee5dcaa0461224c76f8f9c25cf516e1c14c2": {
+      "card": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/grey-arch-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-17:6f9e2545257e289c92f3b32d4dbfb08694f5ccf79c7fd109b6350d5bd9d6a51d": {
+      "card": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/02-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/02-detail-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-kb-17:844c6f7d8ec96a7f0d99f2ab6c7238b1ab5005b6438322a90202613c7a50655c": {
+      "card": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/03-detail-640.webp",
+      "full": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/03-detail-1400.webp",
+      "width": 1400,
+      "height": 1050,
+      "legacy": true
+    },
+    "pv-kb-17:9da8df713d7d878c10f9a3dd8af35a1c44f83e2caeca35d743fb6934d239ffff": {
+      "card": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/01-cover-640.webp",
+      "full": "/images/catalog/kids-bedrooms/scalloped-twin-kids-bedroom-set/01-cover-1400.webp",
+      "width": 1400,
+      "height": 933,
+      "legacy": true
+    },
+    "pv-lr-01:ea23aa8757088542bc5f4dc37460813e09b7a5f66fa3341dc85ce1366f08f81e": {
+      "card": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-07-640.webp",
+      "full": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-07-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-02:c4019a4625290f67ef212eb6ac223bfc20956c88b9532d24c91b64c5f7c45b5b": {
+      "card": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-08-640.webp",
+      "full": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-08-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-03:304ab82c455bd78707024437b570920e857d6386818a41f6eb3005d0b46e29b9": {
+      "card": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-10-640.webp",
+      "full": "/assets/furniture/living-room-sofas/ar/img-living-room-sofas-ar-10-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-04:8dded548714f3618435df0a8b0e12beacca0fac2b5e38c5260e838358837ce3d": {
+      "card": "/images/catalog/living-rooms/sculpted-modern-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/sculpted-modern-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-05:1d0f8270b0d60779e06f4cea3b440d970548991f94fd749dbc9ce826179bbe7f": {
+      "card": "/images/catalog/living-rooms/nordic-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/nordic-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-06:35a02ef024ecacf92103f848fd85239cfdc37623b4604e616d12305ce9f5014e": {
+      "card": "/images/catalog/living-rooms/harmony-living-room-set/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/harmony-living-room-set/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-07:e2836c78b28de765a70efefd667e734de475736b24bdd538ac795af2f4a21c0a": {
+      "card": "/images/catalog/living-rooms/sculpted-white-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/sculpted-white-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-08:b49cce3d98b74b7adc78c60e32768c8de4466fbdc05f2caced98af0784f1c052": {
+      "card": "/images/catalog/living-rooms/burnt-orange-curve-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/burnt-orange-curve-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-09:51d296f4610f3e28ca8481292f02cf823a39759a4acaba659c86b7ffa0477c1a": {
+      "card": "/images/catalog/living-rooms/classic-white-chaise/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/classic-white-chaise/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-10:1cb8280f7baa0c89e5cbe9bd13c47f4d6f73fc616458d0cb5dac3107b51178ea": {
+      "card": "/images/catalog/living-rooms/plush-curve-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/plush-curve-sofa/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-11:79411c032cff173c2f6df6f04168d5dcb94b21c97357e422ca99eec87801cdd1": {
+      "card": "/images/catalog/living-rooms/ivory-boucle-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/ivory-boucle-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-12:46825e19b87833e6b0ce8a1d26c612415be00282f9c18890e99b89000e40c2e8": {
+      "card": "/images/catalog/living-rooms/emerald-ribbed-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/emerald-ribbed-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-13:3220b46a0e9ce6a81a96efe53281e2896b986b32a2418b8ed6608a788e3ad44e": {
+      "card": "/images/catalog/living-rooms/pearl-ribbed-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/pearl-ribbed-sofa/01-cover-1400.webp",
+      "width": 1024,
+      "height": 1536,
+      "legacy": true
+    },
+    "pv-lr-13:70361746e800c6d90dacada21905e9331d34d2dba9f5dca750a93604f69c187b": {
+      "card": "/images/catalog/living-rooms/pearl-ribbed-sofa/02-detail-640.webp",
+      "full": "/images/catalog/living-rooms/pearl-ribbed-sofa/02-detail-1400.webp",
+      "width": 1400,
+      "height": 788,
+      "legacy": true
+    },
+    "pv-lr-14:2719f06bae1c27dc128cf9a4c72b5518b14e15db7c8f62836674edaeb6ef680f": {
+      "card": "/images/catalog/living-rooms/soft-curve-living-set/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/soft-curve-living-set/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-15:e7c3700558029e3e6dd86de30d943e5d5f0a8b803b40d7e19fc98e4b73368e81": {
+      "card": "/images/catalog/living-rooms/twin-curve-living-set/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/twin-curve-living-set/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-16:1c4ce7177dd036817ff1a3b984562cfd92a605e06563564bfd411b66723f57be": {
+      "card": "/images/catalog/living-rooms/elegant-beige-living-set/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/elegant-beige-living-set/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-17:9eba0fabe157191fb76b861ef326a3c722ec9bd3c892572603daa86fc6451a2e": {
+      "card": "/images/catalog/living-rooms/classic-wood-frame-living-set/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/classic-wood-frame-living-set/01-cover-1400.webp",
+      "width": 1055,
+      "height": 1491,
+      "legacy": true
+    },
+    "pv-lr-18:8340c408f9556bcdae76695f97cbc75fcdd1acebb8b7dc24eff62887cb3d5d3c": {
+      "card": "/images/catalog/living-rooms/cream-curve-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/cream-curve-sofa/01-cover-1400.webp",
+      "width": 1025,
+      "height": 1535,
+      "legacy": true
+    },
+    "pv-lr-19:24cdbc87e0949e21c7e8444155faa01d246f7d726f1954b5f5e5df953eb25015": {
+      "card": "/images/catalog/living-rooms/walnut-arm-cream-sofa/01-cover-640.webp",
+      "full": "/images/catalog/living-rooms/walnut-arm-cream-sofa/01-cover-1400.webp",
+      "width": 1122,
+      "height": 1402,
+      "legacy": true
+    }
+  }
+}

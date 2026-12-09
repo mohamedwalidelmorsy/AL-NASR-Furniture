@@ -6,7 +6,7 @@
     "categoryId": "bedrooms",
     "style": null,
     "unit": "set",
-    "sort": -993,
+    "sort": 110,
     "illustrative": true,
     "name": {
       "en": "Soft Arc Bedroom Set",
@@ -256,7 +256,7 @@
     "categoryId": "bedrooms",
     "style": null,
     "unit": "set",
-    "sort": -997,
+    "sort": 50,
     "illustrative": true,
     "name": {
       "en": "Curve Bedroom Set",
@@ -590,7 +590,7 @@
     "categoryId": "bedrooms",
     "style": null,
     "unit": "set",
-    "sort": -996,
+    "sort": 70,
     "illustrative": true,
     "name": {
       "en": "Upholstered Bedroom Set",
@@ -882,7 +882,7 @@
     "categoryId": "bedrooms",
     "style": null,
     "unit": "set",
-    "sort": -998,
+    "sort": 30,
     "illustrative": true,
     "name": {
       "en": "Luxe Bedroom Set",
@@ -1090,7 +1090,7 @@
     "categoryId": "kids-bedrooms",
     "style": null,
     "unit": "set",
-    "sort": 4,
+    "sort": 420,
     "illustrative": true,
     "name": {
       "en": "Arch Line Kids Bedroom Set",
@@ -1156,7 +1156,7 @@
     "categoryId": "kids-bedrooms",
     "style": null,
     "unit": "set",
-    "sort": 5,
+    "sort": 430,
     "illustrative": true,
     "name": {
       "en": "Butterfly Charm Kids Bedroom Set",
@@ -1222,7 +1222,7 @@
     "categoryId": "kids-bedrooms",
     "style": null,
     "unit": "set",
-    "sort": 6,
+    "sort": 440,
     "illustrative": true,
     "name": {
       "en": "Study Nook Kids Bedroom Set",
@@ -1288,7 +1288,7 @@
     "categoryId": "corner-sofas",
     "style": null,
     "unit": "piece",
-    "sort": 7,
+    "sort": 450,
     "illustrative": true,
     "name": {
       "en": "Cocoa Modular Sectional",
@@ -1351,7 +1351,7 @@
     "categoryId": "corner-sofas",
     "style": null,
     "unit": "piece",
-    "sort": 8,
+    "sort": 460,
     "illustrative": true,
     "name": {
       "en": "Minimal White Sectional",
@@ -1414,7 +1414,7 @@
     "categoryId": "living-rooms",
     "style": null,
     "unit": "piece",
-    "sort": 9,
+    "sort": 470,
     "illustrative": true,
     "name": {
       "en": "Olive Curve Sofa",
@@ -1483,7 +1483,7 @@
     "categoryId": "corner-sofas",
     "style": null,
     "unit": "piece",
-    "sort": 10,
+    "sort": 480,
     "illustrative": true,
     "name": {
       "en": "Soft Arc Corner Sofa",
@@ -1563,7 +1563,7 @@
     "categoryId": "corner-sofas",
     "style": null,
     "unit": "piece",
-    "sort": 11,
+    "sort": 490,
     "illustrative": true,
     "name": {
       "en": "Teal Line Corner Sofa",
@@ -1643,7 +1643,7 @@
     "categoryId": "corner-sofas",
     "style": null,
     "unit": "piece",
-    "sort": 12,
+    "sort": 500,
     "illustrative": true,
     "name": {
       "en": "Royal Contrast Corner Sofa",
@@ -1717,7 +1717,7 @@
     "categoryId": "china-cabinets",
     "style": null,
     "unit": "set",
-    "sort": 13,
+    "sort": 510,
     "illustrative": true,
     "name": {
       "en": "Elegant Buffet & Display Set",
@@ -1777,7 +1777,7 @@
     "categoryId": "china-cabinets",
     "style": null,
     "unit": "set",
-    "sort": 14,
+    "sort": 520,
     "illustrative": true,
     "name": {
       "en": "Mirrored Sideboard Set",
@@ -1837,7 +1837,7 @@
     "categoryId": "china-cabinets",
     "style": null,
     "unit": "set",
-    "sort": 15,
+    "sort": 530,
     "illustrative": true,
     "name": {
       "en": "Curved Display Cabinet Set",
@@ -1897,7 +1897,7 @@
     "categoryId": "dining-rooms",
     "style": null,
     "unit": "set",
-    "sort": 16,
+    "sort": 540,
     "illustrative": true,
     "name": {
       "en": "Dining Room Set",
@@ -1960,7 +1960,7 @@
     "categoryId": "dining-rooms",
     "style": null,
     "unit": "set",
-    "sort": 17,
+    "sort": 550,
     "illustrative": true,
     "name": {
       "en": "Luxury Dining Set",

@@ -186,6 +186,7 @@
     "onRequest": "Available on request",
     "cm": "cm",
     "materials": "Materials & finishes",
+    "colors": "Available colours",
     "description": "Description",
     "quantity": "Requested quantity",
     "units": {

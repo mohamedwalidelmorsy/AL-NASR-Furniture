@@ -1,0 +1,876 @@
+{
+  "createdAt": "2026-12-09",
+  "note": "Product URLs that existed when catalog automation launched. Each must keep resolving (product page, archived page, or 308 redirect) unless the owner hid it in the sheet.",
+  "urls": [
+    {
+      "id": "pv-br-01",
+      "path": "/en/collections/bedrooms/soft-arc-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-01",
+      "path": "/ar/collections/bedrooms/soft-arc-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-02",
+      "path": "/en/collections/bedrooms/curve-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-02",
+      "path": "/ar/collections/bedrooms/curve-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-03",
+      "path": "/en/collections/bedrooms/upholstered-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-03",
+      "path": "/ar/collections/bedrooms/upholstered-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-04",
+      "path": "/en/collections/bedrooms/luxe-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-04",
+      "path": "/ar/collections/bedrooms/luxe-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-01",
+      "path": "/en/collections/kids-bedrooms/arch-line-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-kb-01",
+      "path": "/ar/collections/kids-bedrooms/arch-line-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-kb-02",
+      "path": "/en/collections/kids-bedrooms/butterfly-charm-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-kb-02",
+      "path": "/ar/collections/kids-bedrooms/butterfly-charm-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-kb-03",
+      "path": "/en/collections/kids-bedrooms/study-nook-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-kb-03",
+      "path": "/ar/collections/kids-bedrooms/study-nook-kids-bedroom-set",
+      "status": "archived"
+    },
+    {
+      "id": "pv-co-01",
+      "path": "/en/collections/corner-sofas/cocoa-modular-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-01",
+      "path": "/ar/collections/corner-sofas/cocoa-modular-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-02",
+      "path": "/en/collections/corner-sofas/minimal-white-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-02",
+      "path": "/ar/collections/corner-sofas/minimal-white-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-03",
+      "path": "/en/collections/living-rooms/olive-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-03",
+      "path": "/ar/collections/living-rooms/olive-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-01",
+      "path": "/en/collections/corner-sofas/soft-arc-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-01",
+      "path": "/ar/collections/corner-sofas/soft-arc-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-02",
+      "path": "/en/collections/corner-sofas/teal-sectional-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-02",
+      "path": "/ar/collections/corner-sofas/teal-sectional-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-03",
+      "path": "/en/collections/corner-sofas/luxury-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-03",
+      "path": "/ar/collections/corner-sofas/luxury-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-01",
+      "path": "/en/collections/china-cabinets/elegant-buffet-and-display-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-01",
+      "path": "/ar/collections/china-cabinets/elegant-buffet-and-display-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-02",
+      "path": "/en/collections/china-cabinets/mirrored-sideboard-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-02",
+      "path": "/ar/collections/china-cabinets/mirrored-sideboard-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-03",
+      "path": "/en/collections/china-cabinets/curved-display-cabinet-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-03",
+      "path": "/ar/collections/china-cabinets/curved-display-cabinet-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-dr-01",
+      "path": "/en/collections/dining-rooms/dining-room-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-dr-01",
+      "path": "/ar/collections/dining-rooms/dining-room-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-dr-02",
+      "path": "/en/collections/dining-rooms/luxury-dining-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-dr-02",
+      "path": "/ar/collections/dining-rooms/luxury-dining-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-05",
+      "path": "/en/collections/bedrooms/two-tone-panel-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-05",
+      "path": "/ar/collections/bedrooms/two-tone-panel-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-06",
+      "path": "/en/collections/bedrooms/ivory-storage-bench-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-06",
+      "path": "/ar/collections/bedrooms/ivory-storage-bench-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-07",
+      "path": "/en/collections/bedrooms/cream-panel-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-07",
+      "path": "/ar/collections/bedrooms/cream-panel-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-08",
+      "path": "/en/collections/bedrooms/curved-headboard-bench-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-08",
+      "path": "/ar/collections/bedrooms/curved-headboard-bench-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-09",
+      "path": "/en/collections/bedrooms/padded-headboard-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-09",
+      "path": "/ar/collections/bedrooms/padded-headboard-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-10",
+      "path": "/en/collections/bedrooms/grey-glass-door-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-10",
+      "path": "/ar/collections/bedrooms/grey-glass-door-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-11",
+      "path": "/en/collections/bedrooms/octagon-mirror-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-11",
+      "path": "/ar/collections/bedrooms/octagon-mirror-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-12",
+      "path": "/en/collections/bedrooms/arc-headboard-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-br-12",
+      "path": "/ar/collections/bedrooms/arc-headboard-bedroom-set",
+      "status": "merged"
+    },
+    {
+      "id": "pv-kb-04",
+      "path": "/en/collections/kids-bedrooms/grey-headboard-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-04",
+      "path": "/ar/collections/kids-bedrooms/grey-headboard-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-05",
+      "path": "/en/collections/kids-bedrooms/study-wall-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-05",
+      "path": "/ar/collections/kids-bedrooms/study-wall-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-06",
+      "path": "/en/collections/kids-bedrooms/blush-arch-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-06",
+      "path": "/ar/collections/kids-bedrooms/blush-arch-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-07",
+      "path": "/en/collections/kids-bedrooms/light-tone-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-07",
+      "path": "/ar/collections/kids-bedrooms/light-tone-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-08",
+      "path": "/en/collections/kids-bedrooms/study-corner-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-08",
+      "path": "/ar/collections/kids-bedrooms/study-corner-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-09",
+      "path": "/en/collections/kids-bedrooms/jungle-theme-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-09",
+      "path": "/ar/collections/kids-bedrooms/jungle-theme-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-10",
+      "path": "/en/collections/kids-bedrooms/symmetrical-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-10",
+      "path": "/ar/collections/kids-bedrooms/symmetrical-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-11",
+      "path": "/en/collections/kids-bedrooms/teddy-theme-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-11",
+      "path": "/ar/collections/kids-bedrooms/teddy-theme-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-01",
+      "path": "/en/collections/dressing-rooms/glass-door-walk-in-dressing-room",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-01",
+      "path": "/ar/collections/dressing-rooms/glass-door-walk-in-dressing-room",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-02",
+      "path": "/en/collections/dressing-rooms/taupe-panel-dressing-room",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-02",
+      "path": "/ar/collections/dressing-rooms/taupe-panel-dressing-room",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-03",
+      "path": "/en/collections/dressing-rooms/corner-glass-door-dressing-room-with-vanity",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-03",
+      "path": "/ar/collections/dressing-rooms/corner-glass-door-dressing-room-with-vanity",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-04",
+      "path": "/en/collections/dressing-rooms/white-wardrobe-wall-with-mirror-niche",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-04",
+      "path": "/ar/collections/dressing-rooms/white-wardrobe-wall-with-mirror-niche",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-05",
+      "path": "/en/collections/dressing-rooms/open-interior-glass-door-dressing-unit",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-05",
+      "path": "/ar/collections/dressing-rooms/open-interior-glass-door-dressing-unit",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-06",
+      "path": "/en/collections/dressing-rooms/slatted-panel-dressing-unit",
+      "status": "active"
+    },
+    {
+      "id": "pv-dg-06",
+      "path": "/ar/collections/dressing-rooms/slatted-panel-dressing-unit",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-04",
+      "path": "/en/collections/corner-sofas/urban-l-shape-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-04",
+      "path": "/ar/collections/corner-sofas/urban-l-shape-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-05",
+      "path": "/en/collections/corner-sofas/contour-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-05",
+      "path": "/ar/collections/corner-sofas/contour-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-06",
+      "path": "/en/collections/corner-sofas/grande-u-shape-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-06",
+      "path": "/ar/collections/corner-sofas/grande-u-shape-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-07",
+      "path": "/en/collections/corner-sofas/blush-luxe-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-07",
+      "path": "/ar/collections/corner-sofas/blush-luxe-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-04",
+      "path": "/en/collections/living-rooms/sculpted-modern-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-04",
+      "path": "/ar/collections/living-rooms/sculpted-modern-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-05",
+      "path": "/en/collections/living-rooms/nordic-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-05",
+      "path": "/ar/collections/living-rooms/nordic-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-06",
+      "path": "/en/collections/living-rooms/harmony-living-room-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-06",
+      "path": "/ar/collections/living-rooms/harmony-living-room-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-07",
+      "path": "/en/collections/living-rooms/sculpted-white-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-07",
+      "path": "/ar/collections/living-rooms/sculpted-white-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-08",
+      "path": "/en/collections/living-rooms/burnt-orange-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-08",
+      "path": "/ar/collections/living-rooms/burnt-orange-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-09",
+      "path": "/en/collections/living-rooms/classic-white-chaise",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-09",
+      "path": "/ar/collections/living-rooms/classic-white-chaise",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-10",
+      "path": "/en/collections/living-rooms/plush-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-10",
+      "path": "/ar/collections/living-rooms/plush-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-11",
+      "path": "/en/collections/living-rooms/ivory-boucle-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-11",
+      "path": "/ar/collections/living-rooms/ivory-boucle-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-12",
+      "path": "/en/collections/living-rooms/emerald-ribbed-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-12",
+      "path": "/ar/collections/living-rooms/emerald-ribbed-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-13",
+      "path": "/en/collections/living-rooms/pearl-ribbed-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-13",
+      "path": "/ar/collections/living-rooms/pearl-ribbed-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-04",
+      "path": "/en/collections/china-cabinets/modern-buffet-and-display-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-cc-04",
+      "path": "/ar/collections/china-cabinets/modern-buffet-and-display-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-13",
+      "path": "/en/collections/bedrooms/cushioned-ivory-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-13",
+      "path": "/ar/collections/bedrooms/cushioned-ivory-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-14",
+      "path": "/en/collections/bedrooms/slatted-wall-grey-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-14",
+      "path": "/ar/collections/bedrooms/slatted-wall-grey-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-15",
+      "path": "/en/collections/bedrooms/walnut-walk-in-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-15",
+      "path": "/ar/collections/bedrooms/walnut-walk-in-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-16",
+      "path": "/en/collections/bedrooms/rounded-walnut-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-16",
+      "path": "/ar/collections/bedrooms/rounded-walnut-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-17",
+      "path": "/en/collections/bedrooms/neutral-walk-in-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-17",
+      "path": "/ar/collections/bedrooms/neutral-walk-in-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-18",
+      "path": "/en/collections/bedrooms/classic-white-panel-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-18",
+      "path": "/ar/collections/bedrooms/classic-white-panel-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-19",
+      "path": "/en/collections/bedrooms/walnut-gloss-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-br-19",
+      "path": "/ar/collections/bedrooms/walnut-gloss-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-12",
+      "path": "/en/collections/kids-bedrooms/oak-white-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-12",
+      "path": "/ar/collections/kids-bedrooms/oak-white-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-13",
+      "path": "/en/collections/kids-bedrooms/walnut-cream-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-13",
+      "path": "/ar/collections/kids-bedrooms/walnut-cream-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-14",
+      "path": "/en/collections/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-14",
+      "path": "/ar/collections/kids-bedrooms/chevron-headboard-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-15",
+      "path": "/en/collections/kids-bedrooms/arched-walnut-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-15",
+      "path": "/ar/collections/kids-bedrooms/arched-walnut-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-16",
+      "path": "/en/collections/kids-bedrooms/grey-arch-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-16",
+      "path": "/ar/collections/kids-bedrooms/grey-arch-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-17",
+      "path": "/en/collections/kids-bedrooms/scalloped-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-kb-17",
+      "path": "/ar/collections/kids-bedrooms/scalloped-twin-kids-bedroom-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-08",
+      "path": "/en/collections/corner-sofas/modular-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-08",
+      "path": "/ar/collections/corner-sofas/modular-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-09",
+      "path": "/en/collections/corner-sofas/grey-storage-sofa-bed-corner",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-09",
+      "path": "/ar/collections/corner-sofas/grey-storage-sofa-bed-corner",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-10",
+      "path": "/en/collections/corner-sofas/cream-modular-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-10",
+      "path": "/ar/collections/corner-sofas/cream-modular-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-11",
+      "path": "/en/collections/corner-sofas/cream-sectional-with-lounge-chair",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-11",
+      "path": "/ar/collections/corner-sofas/cream-sectional-with-lounge-chair",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-12",
+      "path": "/en/collections/corner-sofas/curved-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-12",
+      "path": "/ar/collections/corner-sofas/curved-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-13",
+      "path": "/en/collections/corner-sofas/walnut-beige-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-13",
+      "path": "/ar/collections/corner-sofas/walnut-beige-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-14",
+      "path": "/en/collections/corner-sofas/olive-chaise-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-14",
+      "path": "/ar/collections/corner-sofas/olive-chaise-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-15",
+      "path": "/en/collections/corner-sofas/ribbed-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-15",
+      "path": "/ar/collections/corner-sofas/ribbed-chaise-corner-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-16",
+      "path": "/en/collections/corner-sofas/ivory-l-shape-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-16",
+      "path": "/ar/collections/corner-sofas/ivory-l-shape-sectional",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-14",
+      "path": "/en/collections/living-rooms/soft-curve-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-14",
+      "path": "/ar/collections/living-rooms/soft-curve-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-15",
+      "path": "/en/collections/living-rooms/twin-curve-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-15",
+      "path": "/ar/collections/living-rooms/twin-curve-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-16",
+      "path": "/en/collections/living-rooms/elegant-beige-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-16",
+      "path": "/ar/collections/living-rooms/elegant-beige-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-17",
+      "path": "/en/collections/living-rooms/classic-wood-frame-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-17",
+      "path": "/ar/collections/living-rooms/classic-wood-frame-living-set",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-18",
+      "path": "/en/collections/living-rooms/cream-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-18",
+      "path": "/ar/collections/living-rooms/cream-curve-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-19",
+      "path": "/en/collections/living-rooms/walnut-arm-cream-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-lr-19",
+      "path": "/ar/collections/living-rooms/walnut-arm-cream-sofa",
+      "status": "active"
+    },
+    {
+      "id": "pv-co-03",
+      "path": "/en/collections/corner-sofas/olive-curve-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-co-03",
+      "path": "/ar/collections/corner-sofas/olive-curve-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-01",
+      "path": "/en/collections/living-rooms/soft-arc-corner-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-01",
+      "path": "/ar/collections/living-rooms/soft-arc-corner-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-02",
+      "path": "/en/collections/living-rooms/teal-sectional-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-02",
+      "path": "/ar/collections/living-rooms/teal-sectional-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-03",
+      "path": "/en/collections/living-rooms/luxury-corner-sofa",
+      "status": "redirect"
+    },
+    {
+      "id": "pv-lr-03",
+      "path": "/ar/collections/living-rooms/luxury-corner-sofa",
+      "status": "redirect"
+    }
+  ]
+}

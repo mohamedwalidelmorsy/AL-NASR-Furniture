@@ -1,0 +1,298 @@
+# Catalog automation: Google Sheet + Drive → catalog data → validated build → Cloudflare Workers.
+# Docs: docs/catalog-automation/TECHNICAL-GUIDE.md (Arabic owner guide: docs/catalog-automation/OWNER-GUIDE-AR.md).
+#
+# Safety model
+#  - Every run reads the sheet + Drive, validates, and changes nothing unless the owner changed something.
+#  - Invalid rows never block valid ones; an invalid edit keeps the live product as it was.
+#  - Catalog changes are committed to the target branch only after validation, lint, typecheck and unit tests.
+#  - Deploys go through the same build/guard scripts as manual deploys; a failed smoke test rolls the Worker back
+#    to the previous version. A failing commit is retried automatically at most 3 times.
+#  - A scheduled sync never ships code changes that are not live yet (deploy guard): use mode=release for that.
+#  - No secrets in the repo: Google access is keyless (Workload Identity Federation, restricted to this workflow on
+#    main), Cloudflare uses a scoped API token secret. Logs and summaries contain product codes and counts only.
+name: Catalog sync
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *' # every 15 min (GitHub may delay scheduled runs under load)
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Site to sync
+        type: choice
+        options: [production, staging]
+        default: production
+      mode:
+        description: 'sync = publish sheet changes · dry-run = validate only, change nothing · release = also deploy code changes on the branch'
+        type: choice
+        options: [sync, dry-run, release]
+        default: sync
+      allow_bulk_changes:
+        description: Allow more than max(3, 10%) products to leave the site in one run
+        type: boolean
+        default: false
+      simulate_failure:
+        description: Failure drill (staging only)
+        type: choice
+        options: [none, build, deploy, smoke]
+        default: none
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-sync-${{ inputs.target || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || vars.CATALOG_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write # commit catalog changes to the target branch
+      id-token: write # Google Workload Identity Federation
+      issues: write # failure notification issue
+      actions: write # keep the schedule enabled (60-day inactivity rule)
+    env:
+      TARGET: ${{ inputs.target || 'production' }}
+      MODE: ${{ inputs.mode || 'sync' }}
+      SIMULATE: ${{ inputs.simulate_failure || 'none' }}
+      CATALOG_SYNC_QUIET: '1'
+    steps:
+      - name: Resolve target
+        id: cfg
+        run: |
+          set -eu
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::run this workflow from main"; exit 1; fi
+          if [ "$TARGET" = production ]; then
+            [ "$SIMULATE" = none ] || { echo "::error::failure drills are staging-only"; exit 1; }
+            { echo "branch=main"; echo "worker=al-nasr-furniture"; echo "config=wrangler.production.jsonc"; echo "site=https://alnasrfurniture.com"; } >> "$GITHUB_OUTPUT"
+          else
+            { echo "branch=catalog-staging"; echo "worker=al-nasr-furniture-staging"; echo "config=wrangler.jsonc"; echo "site=https://al-nasr-furniture-staging.alnasr-staging.workers.dev"; } >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.cfg.outputs.branch }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Google auth (keyless)
+        id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/spreadsheets
+          access_token_lifetime: 3600s
+          create_credentials_file: false
+
+      - name: Plan (read sheet + Drive, compute changes)
+        id: plan
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          CATALOG_SHEET_ID: ${{ env.TARGET == 'staging' && secrets.CATALOG_SHEET_ID_STAGING || secrets.CATALOG_SHEET_ID }}
+          CATALOG_DRIVE_ROOT_IDS: ${{ env.TARGET == 'staging' && secrets.CATALOG_DRIVE_ROOT_IDS_STAGING || secrets.CATALOG_DRIVE_ROOT_IDS }}
+          SITE_URL: ${{ steps.cfg.outputs.site }}
+        run: |
+          set +e
+          node scripts/catalog-sync/cli.mjs plan ${{ env.MODE == 'dry-run' && '--dry-run' || '' }} ${{ inputs.allow_bulk_changes && '--allow-bulk' || '' }}
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = ok, 3 = blocked by a safety gate (reported to the sheet, run fails below), 4 = skipped (owner editing / locked)
+          [ $code -eq 0 ] || [ $code -eq 3 ] || [ $code -eq 4 ] || exit $code
+
+      - name: Deploy guard (what is live vs. this branch)
+        id: guard
+        if: steps.plan.outputs.code == '0'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          node scripts/catalog-sync/cli.mjs deploy-guard --worker "${{ steps.cfg.outputs.worker }}" --mode "$MODE" --target "$TARGET"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 0 ] || [ $code -eq 3 ] || exit $code
+
+      - name: Decide
+        id: decide
+        if: steps.plan.outputs.code == '0'
+        run: |
+          set -eu
+          changed='${{ steps.plan.outputs.changed }}'
+          needs='${{ steps.guard.outputs.needs_deploy }}'
+          allowed='${{ steps.guard.outputs.allowed }}'
+          head="$(git rev-parse --short HEAD)"
+          held=false
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$changed" != true ] && [ '${{ steps.plan.outputs.failed_sha }}' = "$head" ] && [ '${{ steps.plan.outputs.failed_count }}' -ge 3 ]; then held=true; fi
+          work=false
+          if [ "$allowed" = true ] && { [ "$changed" = true ] || [ "$needs" = true ] || [ "$MODE" = release ]; }; then work=true; fi
+          deploy=false
+          if [ "$work" = true ] && [ "$MODE" != dry-run ] && [ "$held" = false ]; then deploy=true; fi
+          echo "work=$work" >> "$GITHUB_OUTPUT"; echo "deploy=$deploy" >> "$GITHUB_OUTPUT"; echo "held=$held" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed needs_deploy=$needs allowed=$allowed held=$held → work=$work deploy=$deploy"
+          if [ "$held" = true ]; then echo "::warning::deploy of $head failed 3 times; automatic retries paused until a new change or a manual run"; fi
+
+      - name: Install dependencies
+        if: steps.decide.outputs.work == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Apply (render images, write catalog, validate)
+        id: apply
+        if: steps.decide.outputs.work == 'true' && steps.plan.outputs.changed == 'true'
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/catalog-sync/cli.mjs apply
+
+      - name: Lint, typecheck, unit tests
+        if: steps.decide.outputs.work == 'true'
+        run: npm run lint && npm run typecheck && npm test
+
+      - name: 'Drill: simulated build failure'
+        if: steps.decide.outputs.work == 'true' && env.SIMULATE == 'build'
+        run: echo "::error::simulated build failure (staging drill)" && exit 1
+
+      - name: Commit and push catalog changes
+        id: commit
+        if: steps.decide.outputs.work == 'true' && env.MODE != 'dry-run' && steps.apply.outputs.catalog_changed == 'true'
+        run: |
+          set -eu
+          git config user.name 'al-nasr-catalog-sync[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/catalog public/images/catalog data/catalog-sync
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          codes="$(node -e "const s=require(process.env.RUNNER_TEMP+'/catalog-sync/snapshot.json');console.log([...new Set(s.apply.changes.map(c=>c.code||c.id))].slice(0,12).join(', '))")"
+          git commit -q -m "catalog: sync from owner sheet ($codes)" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for i in 1 2 3; do
+            if git push -q origin "HEAD:${{ steps.cfg.outputs.branch }}"; then echo "pushed=true" >> "$GITHUB_OUTPUT"; break; fi
+            [ $i -eq 3 ] && { echo "::error::push rejected 3 times"; exit 1; }
+            git pull -q --rebase origin "${{ steps.cfg.outputs.branch }}"
+          done
+
+      - name: Build (OpenNext, ${{ env.TARGET }})
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          CF_CONFIRM_INDEXING: ${{ env.TARGET == 'production' && 'yes' || '' }}
+        run: |
+          set -eu
+          sh ./cloudflare/shared/build.sh "$TARGET"
+          node scripts/catalog-sync/cli.mjs validate
+          node ./cloudflare/shared/check-target.mjs "$TARGET" --clean
+
+      - name: 'Drill: simulated deploy failure'
+        if: steps.decide.outputs.deploy == 'true' && env.SIMULATE == 'deploy'
+        run: echo "::error::simulated deploy failure (staging drill)" && exit 1
+
+      - name: Deploy
+        id: deploy
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          sha="$(git rev-parse --short HEAD)"
+          npx wrangler deploy -c "${{ steps.cfg.outputs.config }}" --tag "$sha" --message "git-$sha catalog-sync run $GITHUB_RUN_ID"
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke test
+        id: smoke
+        if: steps.deploy.outputs.deployed == 'true'
+        env:
+          STAGING_AUTH: ${{ secrets.STAGING_BASIC_AUTH }}
+        run: |
+          set -eu
+          sleep 10
+          if [ "$SIMULATE" = smoke ]; then echo "::error::simulated smoke-test failure (staging drill)"; exit 1; fi
+          if [ "$TARGET" = production ]; then
+            SMOKE_MODE=production BASE_URL=https://alnasrfurniture.com EXPECT_INDEXING=true SITE_URL=https://alnasrfurniture.com node cloudflare/shared/smoke-test.mjs --json "$RUNNER_TEMP/smoke.json"
+          else
+            BASE_URL="${{ steps.cfg.outputs.site }}" node cloudflare/shared/smoke-test.mjs --json "$RUNNER_TEMP/smoke.json"
+          fi
+
+      - name: Roll back to the previous version
+        if: failure() && steps.deploy.outputs.deployed == 'true' && steps.guard.outputs.live_version != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler rollback "${{ steps.guard.outputs.live_version }}" -c "${{ steps.cfg.outputs.config }}" -m "catalog-sync run $GITHUB_RUN_ID smoke test failed" -y
+
+      - name: Report back to the sheet
+        if: always() && steps.plan.outputs.code != '' && steps.plan.outputs.code != '4' && env.MODE != 'dry-run'
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          CATALOG_SHEET_ID: ${{ env.TARGET == 'staging' && secrets.CATALOG_SHEET_ID_STAGING || secrets.CATALOG_SHEET_ID }}
+          SITE_URL: ${{ steps.cfg.outputs.site }}
+        run: |
+          set -eu
+          ok=${{ job.status == 'success' && steps.plan.outputs.code == '0' && steps.guard.outputs.code == '0' }}
+          deployed=false
+          if [ "$ok" = true ] && { [ '${{ steps.smoke.outcome }}' = success ] || [ '${{ steps.guard.outputs.needs_deploy }}' = false ]; }; then deployed=true; fi
+          result=ok; [ "$ok" = true ] || result=failed
+          detail=''
+          [ '${{ steps.guard.outputs.code }}' = 3 ] && detail='في تعديلات برمجية على الموقع لسه ما اتنشرتش — المطوّر لازم يعمل release الأول'
+          [ '${{ steps.decide.outputs.held }}' = true ] && { result=failed; detail='النشر فشل 3 مرات لنفس النسخة — المطوّر اتبلّغ'; }
+          failed_sha=''
+          if [ "$result" = failed ] && [ '${{ steps.decide.outputs.deploy }}' = true ]; then failed_sha="$(git rev-parse --short HEAD)"; fi
+          node scripts/catalog-sync/cli.mjs finalize --deployed "$deployed" --result "$result" --detail "$detail" --failed-sha "$failed_sha" \
+            || node scripts/catalog-sync/cli.mjs release-lock
+
+      - name: Fail when blocked by a safety gate or retries are paused
+        if: steps.plan.outputs.code == '3' || steps.guard.outputs.code == '3' || steps.decide.outputs.held == 'true'
+        run: echo "::error::stopped by a safety gate or paused retries — see the job summary" && exit 1
+
+      - name: Report artifact (codes and counts only)
+        if: always() && steps.plan.outputs.code != ''
+        run: |
+          f="$RUNNER_TEMP/catalog-sync/snapshot.json"
+          [ -f "$f" ] || exit 0
+          node -e "const s=require('$f');const r=(s.apply?.rows??s.plan.rows).map(x=>({row:x.rowNumber,code:x.code,outcome:x.outcome,validation:x.validation,messages:x.messages.length}));require('fs').writeFileSync(process.env.RUNNER_TEMP+'/sync-report.json',JSON.stringify({run:process.env.GITHUB_RUN_ID,target:process.env.TARGET,mode:process.env.MODE,createdAt:s.createdAt,blocked:s.plan.blocked?.reason??null,changes:(s.apply?.changes??s.plan.changes).map(c=>({code:c.code??c.id,kind:c.kind,fields:c.fields})),rows:r},null,1))"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && hashFiles(format('{0}/sync-report.json', runner.temp)) != ''
+        with:
+          name: sync-report-${{ env.TARGET }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/sync-report.json
+          retention-days: 30
+
+      - name: Keep the schedule alive
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(git log -1 --format=%ct origin/main 2>/dev/null || git log -1 --format=%ct)
+          age=$(( ($(date +%s) - last) / 86400 ))
+          if [ "$age" -ge 45 ]; then gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/catalog-sync.yml/enable" && echo "re-enabled (repo inactive $age days)"; fi
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Catalog sync failing ($TARGET)"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -z "$n" ]; then
+            gh issue create --title "$title" --body "The catalog sync failed: $url"$'\n\n'"The live site keeps its previous version. The owner sees the reason in the catalog sheet (tab: حالة المزامنة). This issue closes automatically after the next successful run." || true
+          else
+            upd=$(gh issue view "$n" --json updatedAt --jq .updatedAt)
+            if [ $(( $(date +%s) - $(date -d "$upd" +%s) )) -gt 21600 ]; then gh issue comment "$n" --body "Still failing: $url" || true; fi
+          fi
+
+      - name: Close failure issue after recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Catalog sync failing ($TARGET)"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          [ -z "$n" ] || gh issue close "$n" --comment "Recovered: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

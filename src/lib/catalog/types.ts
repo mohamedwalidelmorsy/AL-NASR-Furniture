@@ -94,6 +94,8 @@ export interface Product {
   description: Localized;
   pieces: Piece[];
   materials: Localized | null;
+  /** Available colours / finishes (optional, managed from the catalog sheet). */
+  colors?: Localized;
   /** Locale-specific image variants; each locale may have several gallery images. */
   gallery: Record<Locale, ProductImage[]>;
   /** Defaults to 'active'. `merged` = duplicate record of `mergedInto` (approved): not listed, URL redirects 308 to the continuing product, id stays resolvable for old Inquiry Lists. */
@@ -118,4 +120,6 @@ export interface Product {
   archived?: { archivedAt: string; reason: string; equivalentId: string | null };
   note?: string;
   sourceGap?: string;
+  /** Provenance: set by the catalog sheet sync on records it created or changed (data only, never rendered). */
+  sync?: { by: 'catalog-sheet'; createdAt?: string; updatedAt: string; fields: string[] };
 }

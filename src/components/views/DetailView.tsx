@@ -38,6 +38,7 @@ export interface DetailProduct {
   dimensions?: DimensionsView | null;
   pieces: { name: string; qty: number; dims: number[] | null }[];
   materials: string;
+  colors?: string;
 }
 
 /** Small source images (detail crops of 300–560 px) are never shown more than ~15 % above their native size, so they stay as crisp as the file allows instead of being stretched to fill the frame. */
@@ -112,6 +113,7 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
       ? product.pieces.map((p) => ({ name: p.name, qty: '× ' + p.qty, dims: p.dims ? p.dims.join(' × ') + ' ' + t.detail.cm : t.detail.onRequest, color: p.dims ? '#252525' : '#625C54' }))
       : [{ name: t.detail.piecesPending, qty: '—', dims: t.detail.onRequest, color: '#625C54' }],
     hasMaterials: !!product.materials, materials: product.materials,
+    hasColors: !!product.colors, colors: product.colors ?? '',
     qtyLabel: t.detail.quantity + ' (' + unitLabel(t.detail, product.unitKind ?? 'bedroom-set') + ')', qty: detailQty,
     onQty: (e: ChangeEvent<HTMLInputElement>) => setDetailQty(clampQty(e.target.value)),
     onQtyBlur: () => { if (!(parseInt(String(detailQty), 10) >= 1)) setDetailQty(1); },
@@ -229,6 +231,12 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
         <div>
           <h2 style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.materials}</h2>
           <p style={{ margin: "0", paddingTop: "14px", borderTop: "1px solid #252525", fontSize: "15px" }}>{d.materials}</p>
+        </div>
+      </>)}
+      {(d.hasColors) && (<>
+        <div data-testid="colors-block">
+          <h2 style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.colors}</h2>
+          <p style={{ margin: "0", paddingTop: "14px", borderTop: "1px solid #252525", fontSize: "15px" }}>{d.colors}</p>
         </div>
       </>)}
     </div>

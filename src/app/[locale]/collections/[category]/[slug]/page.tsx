@@ -54,6 +54,7 @@ export default async function ProductPage({ params }: Props) {
     dimensions: (() => { const dp = dimensionProfileOf(p); return dp ? buildDimensions(dp, allMessages[locale]) : null; })(),
     pieces: p.pieces.map((x) => ({ name: loc(x.name, locale), qty: x.qty, dims: x.dims })),
     materials: loc(p.materials, locale),
+    colors: loc(p.colors, locale),
   };
   return (
     <>

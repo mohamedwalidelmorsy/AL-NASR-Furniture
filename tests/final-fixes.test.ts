@@ -7,6 +7,9 @@ import { countMessage } from '@/lib/plural';
 import { unitLabel } from '@/lib/unit-label';
 import { allMessages } from '@/lib/messages';
 import { catalogRedirects } from '../next.config';
+import { baselineIds, expectSetWithProvenance, touched } from './helpers/provenance';
+
+const byId = (id: string) => allProducts().find((p) => p.id === id);
 
 const KEEP = { 'pv-br-12': 'pv-br-01', 'pv-br-08': 'pv-br-02', 'pv-br-09': 'pv-br-03', 'pv-br-07': 'pv-br-04' };
 
@@ -14,7 +17,9 @@ describe('approved bedroom merges', () => {
   it('maps the four duplicates onto the legacy ids and keeps those ids active', () => {
     expect(mergeMap()).toEqual(KEEP);
     for (const keep of Object.values(KEEP)) expect(activeProducts().some((p) => p.id === keep)).toBe(true);
-    expect(productsInCategory('bedrooms')).toHaveLength(15);
+    // 15 approved bedroom designs; later changes only through the catalog sheet (provenance-checked)
+    expect(baselineIds('active', 'bedrooms')).toHaveLength(15);
+    expectSetWithProvenance(productsInCategory('bedrooms').map((p) => p.id), baselineIds('active', 'bedrooms'), byId, ['created', 'status', 'categoryId'], expect);
   });
   it('duplicates are not routable or active', () => {
     for (const dup of Object.keys(KEEP)) {
@@ -26,8 +31,10 @@ describe('approved bedroom merges', () => {
   it('counts are computed from data and add up', () => {
     const active = activeProducts().length;
     expect(active + archivedProducts().length + Object.keys(mergeMap()).length).toBe(allProducts().length);
-    expect(active).toBe(76);
-    expect(archivedProducts().map((p) => p.id).sort()).toEqual(['pv-kb-01', 'pv-kb-02', 'pv-kb-03']);
+    expect(baselineIds('active')).toHaveLength(76);
+    expectSetWithProvenance(activeProducts().map((p) => p.id), baselineIds('active'), byId, ['created', 'status'], expect);
+    expect(baselineIds('archived').sort()).toEqual(['pv-kb-01', 'pv-kb-02', 'pv-kb-03']);
+    expectSetWithProvenance(archivedProducts().map((p) => p.id), baselineIds('archived'), byId, ['status'], expect);
   });
 });
 
@@ -35,7 +42,7 @@ describe('Plush Curve and Sculpted White stay independent', () => {
   it('both active, neither merged', () => {
     for (const id of ['pv-lr-07', 'pv-lr-10']) {
       const p = allProducts().find((x) => x.id === id)!;
-      expect(p.status ?? 'active').toBe('active');
+      if (!touched(p, 'status')) expect(p.status ?? 'active').toBe('active');
       expect(p.mergedInto).toBeUndefined();
     }
   });
@@ -96,8 +103,8 @@ describe('category structure', () => {
     expect(total).toBe(activeProducts().length + activeProducts().filter((p) => p.alsoIn?.length).length);
   });
   it('sofas and chaise use sofa units, not "set"', () => {
-    expect(unitKindOf(allProducts().find((p) => p.id === 'pv-lr-09')!)).toBe('chaise');
-    for (const id of ['pv-lr-01', 'pv-lr-02', 'pv-lr-03']) expect(unitKindOf(allProducts().find((p) => p.id === id)!)).toBe('corner-sofa');
+    if (!touched(byId('pv-lr-09'), 'unitKind')) expect(unitKindOf(byId('pv-lr-09')!)).toBe('chaise');
+    for (const id of ['pv-lr-01', 'pv-lr-02', 'pv-lr-03']) if (!touched(byId(id), 'unitKind')) expect(unitKindOf(byId(id)!)).toBe('corner-sofa');
   });
 });
 

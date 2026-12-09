@@ -7,17 +7,23 @@ import en from '../messages/en.json';
 import ar from '../messages/ar.json';
 import update from '../data/catalog-import/catalog-update-2026-11-26.json';
 import inventory from '../data/catalog-import/drive-inventory-2026-11-26.json';
+import { touched } from './helpers/provenance';
 
 describe('catalog update 2026-11-26', () => {
   const newIds = update.products.map((p) => p.id);
   it('publishes every new design in its category, with both locales', () => {
     expect(newIds).toHaveLength(28);
     for (const g of update.products) {
+      const rec = allProducts().find((x) => x.id === g.id);
+      expect(rec, g.id).toBeDefined();
+      if (touched(rec, 'status') && (rec!.status ?? 'active') !== 'active') continue; // hidden/archived by the owner via the sheet
       const p = activeProducts().find((x) => x.id === g.id);
       expect(p, g.id).toBeDefined();
-      expect(productsInCategory(g.category).map((x) => x.id)).toContain(g.id);
-      expect(p!.gallery.en).toHaveLength(g.images.length);
-      expect(p!.gallery.ar).toHaveLength(g.images.length);
+      if (!touched(p, 'categoryId')) expect(productsInCategory(g.category).map((x) => x.id)).toContain(g.id);
+      if (!touched(p, 'gallery')) {
+        expect(p!.gallery.en).toHaveLength(g.images.length);
+        expect(p!.gallery.ar).toHaveLength(g.images.length);
+      }
       expect(p!.name.en && p!.name.ar).toBeTruthy();
     }
   });
@@ -43,7 +49,11 @@ describe('catalog update 2026-11-26', () => {
       for (const im of p.gallery.en) {
         expect(fs.existsSync(path.join('public', im.full)), im.full).toBe(true);
         expect(fs.existsSync(path.join('public', im.card)), im.card).toBe(true);
-        expect(im.width).toBeLessThanOrEqual(files.get(im.source.driveFileId)!.width!);
+        // sheet-sync renditions record their own original size; the rest come from the 2026-11-26 inventory
+        const src = im.source as { origin?: string; originalWidth?: number; driveFileId: string };
+        const originalWidth = src.origin === 'catalog-sync' ? src.originalWidth : files.get(src.driveFileId)?.width;
+        expect(originalWidth, im.full).toBeTruthy();
+        expect(im.width).toBeLessThanOrEqual(originalWidth!);
       }
     }
   });

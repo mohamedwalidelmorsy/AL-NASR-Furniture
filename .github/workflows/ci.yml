@@ -1,0 +1,39 @@
+# Checks for every push to main and every pull request. Never deploys and never receives secrets
+# (deploys: cloudflare/* scripts locally, or the catalog-sync workflow with mode=release).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: node scripts/catalog-sync/cli.mjs validate
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (desktop + mobile, includes axe)
+        run: npm run test:e2e
+      - name: Cloudflare production bundle builds
+        run: CF_CONFIRM_INDEXING=yes sh ./cloudflare/shared/build.sh production

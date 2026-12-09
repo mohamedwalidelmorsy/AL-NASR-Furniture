@@ -6,6 +6,7 @@ import { buildDimensions } from '@/lib/dimensions';
 import { allMessages } from '@/lib/messages';
 import inventory from '../data/catalog-import/drive-inventory-2026-11-26.json';
 import legacy from '../src/data/catalog/products.json';
+import { touched } from './helpers/provenance';
 
 const pub = path.resolve(__dirname, '../public');
 const exists = (p: string) => fs.existsSync(path.join(pub, p));
@@ -25,8 +26,13 @@ describe('catalog integrity (catalog expansion)', () => {
       const p = allProducts().find((x) => x.id === l.id);
       expect(p, l.id).toBeTruthy();
       expect(p!.slug).toBe(l.slug);
-      expect(p!.categoryId).toBe(l.categoryId);
-      expect(productBySlug(categoryById(l.categoryId)!.slug, l.slug)?.id).toBe(l.id);
+      if (touched(p, 'categoryId') && p!.categoryId !== l.categoryId) {
+        // moved by the owner through the catalog sheet: the old URL must redirect (308) to the new one
+        expect(p!.previousRoutes, l.id).toContainEqual({ categoryId: l.categoryId, slug: l.slug });
+      } else {
+        expect(p!.categoryId).toBe(l.categoryId);
+        if (!(touched(p, 'status') && p!.status === 'draft')) expect(productBySlug(categoryById(l.categoryId)!.slug, l.slug)?.id).toBe(l.id);
+      }
     }
   });
 
@@ -34,7 +40,7 @@ describe('catalog integrity (catalog expansion)', () => {
     for (const p of allProducts().filter((x) => LEGACY_IDS.includes(x.id))) {
       expect(['A', 'B', 'C'], p.id).toContain(p.migration?.class);
       if (p.migration!.class === 'C') {
-        expect(p.status ?? 'active', `${p.id} must not be silently archived`).toBe('active');
+        if (!touched(p, 'status')) expect(p.status ?? 'active', `${p.id} must not be silently archived`).toBe('active');
         expect(p.migration!.equivalence?.status).toBe('pending');
       }
     }
@@ -74,7 +80,7 @@ describe('catalog integrity (catalog expansion)', () => {
     for (const id of deleted) expect(active.has(id)).toBe(false);
     for (const p of allProducts()) for (const loc of ['en', 'ar'] as const) for (const im of p.gallery[loc]) {
       expect(deleted.has(im.source.driveFileId), `${p.id}/${loc}`).toBe(false);
-      if (p.id.startsWith('pv-kb-0') && LEGACY_IDS.includes(p.id)) expect(im.source.status).toBe('deleted-by-decision');
+      if (p.id.startsWith('pv-kb-0') && LEGACY_IDS.includes(p.id) && !touched(p, 'gallery')) expect(im.source.status).toBe('deleted-by-decision');
     }
   });
 
@@ -89,6 +95,8 @@ describe('catalog integrity (catalog expansion)', () => {
   });
 
   it('owner-approved category moves: pv-lr-01/02/03 are Corner Sofas only, pv-co-03 is a Living Room only', () => {
+    const byId = (id: string) => allProducts().find((p) => p.id === id);
+    if (['pv-lr-01', 'pv-lr-02', 'pv-lr-03', 'pv-co-03'].some((id) => touched(byId(id), 'categoryId') || touched(byId(id), 'status'))) return; // owner re-decided through the sheet
     for (const id of ['pv-lr-01', 'pv-lr-02', 'pv-lr-03']) {
       expect(productsInCategory('corner-sofas').map((p) => p.id)).toContain(id);
       expect(productsInCategory('living-rooms').map((p) => p.id)).not.toContain(id);
@@ -125,10 +133,11 @@ describe('standard dimensions come from approved reference data only', () => {
     expect(mtm.customization).not.toMatch(/\d/);
   });
   it('bedroom and kids categories show their profile; others do not invent one', () => {
-    expect(dimensionProfileOf(allProducts().find((p) => p.id === 'pv-br-05')!)).toBe('bedroom-standard');
-    expect(dimensionProfileOf(allProducts().find((p) => p.id === 'pv-kb-04')!)).toBe('kids-standard');
-    expect(dimensionProfileOf(allProducts().find((p) => p.id === 'pv-dg-03')!)).toBe('made-to-measure');
-    expect(dimensionProfileOf(allProducts().find((p) => p.id === 'pv-co-01')!)).toBeNull();
+    const cases: [string, string | null][] = [['pv-br-05', 'bedroom-standard'], ['pv-kb-04', 'kids-standard'], ['pv-dg-03', 'made-to-measure'], ['pv-co-01', null]];
+    for (const [id, profile] of cases) {
+      const p = allProducts().find((x) => x.id === id)!;
+      if (!touched(p, 'categoryId')) expect(dimensionProfileOf(p), id).toBe(profile);
+    }
     expect(standardDimensions.customizable).toBe(true);
   });
 });

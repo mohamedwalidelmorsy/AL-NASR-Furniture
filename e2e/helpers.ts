@@ -1,4 +1,16 @@
 import { expect, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
+type Rec = { id: string; categoryId: string; status?: string; alsoIn?: string[] };
+const readCatalog = (f: string): Rec[] => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/data/catalog', f), 'utf8'));
+
+/** Active products listed in a category (incl. cross-listings), read from the catalog data — the owner's catalog sheet can change it. */
+export function listedCount(categorySlug: string): number {
+  const cats: { id: string; slug: string }[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/data/catalog/categories.json'), 'utf8'));
+  const id = cats.find((c) => c.slug === categorySlug)!.id;
+  return [...readCatalog('products.json'), ...readCatalog('products.expansion.json')].filter((p) => (p.status ?? 'active') === 'active' && (p.categoryId === id || (p.alsoIn ?? []).includes(id))).length;
+}
 
 export const PRODUCT = '/en/collections/bedrooms/soft-arc-bedroom-set';
 export const PRODUCT_AR = '/ar/collections/bedrooms/soft-arc-bedroom-set';

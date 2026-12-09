@@ -58,7 +58,7 @@ export async function renderImage({ sharp, buf, job, root }) {
   try {
     meta = await sharp(buf, { failOn: 'error', limitInputPixels: 120_000_000 }).metadata();
   } catch (e) {
-    throw new SyncError('validation', `الصورة بايظة ومش بتتفتح (${String(e.message).slice(0, 80)})`);
+    throw new SyncError('validation', 'الصورة بايظة ومش بتتفتح — ارفعها تاني أو صدّرها JPG من جديد', { decoder: String(e.message).slice(0, 120) });
   }
   const o = meta.autoOrient ?? { width: meta.width, height: meta.height };
   if (!o.width || !o.height) throw new SyncError('validation', 'الصورة بايظة (مالهاش أبعاد)');

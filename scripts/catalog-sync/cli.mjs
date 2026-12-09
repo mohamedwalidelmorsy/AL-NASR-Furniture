@@ -185,7 +185,7 @@ async function apply() {
           if (e instanceof SyncError && e.code === 'validation') {
             manifest.failures[failKey] = { message: e.message, at: snap.createdAt.slice(0, 10), code: job.code };
             failed++;
-            logger.warn('apply.image.invalid', { code: job.code, file: job.name, reason: e.message });
+            logger.warn('apply.image.invalid', { code: job.code, file: job.name, reason: e.message, ...(e.details ?? {}) });
           } else throw e;
         }
       }

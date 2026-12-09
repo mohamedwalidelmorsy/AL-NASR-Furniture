@@ -30,7 +30,10 @@ describe('approved bedroom merges', () => {
   });
   it('counts are computed from data and add up', () => {
     const active = activeProducts().length;
-    expect(active + archivedProducts().length + Object.keys(mergeMap()).length).toBe(allProducts().length);
+    // products the owner hid through the catalog sheet (status draft, 404) — only ever with sync provenance
+    const hidden = allProducts().filter((p) => p.status === 'draft');
+    for (const p of hidden) expect(touched(p, 'status'), `${p.id} is hidden without catalog-sheet provenance`).toBe(true);
+    expect(active + archivedProducts().length + hidden.length + Object.keys(mergeMap()).length).toBe(allProducts().length);
     expect(baselineIds('active')).toHaveLength(76);
     expectSetWithProvenance(activeProducts().map((p) => p.id), baselineIds('active'), byId, ['created', 'status'], expect);
     expect(baselineIds('archived').sort()).toEqual(['pv-kb-01', 'pv-kb-02', 'pv-kb-03']);

@@ -32,7 +32,7 @@ async function dispatch(token) {
   return { ok: res.ok, status: res.status, runId, detail: res.ok ? '' : text.slice(0, 300) };
 }
 
-export default {
+const worker = {
   async scheduled(controller, env) {
     const log = (level, event, extra = {}) =>
       console[level](JSON.stringify({ event, cron: controller.cron, scheduledTime: new Date(controller.scheduledTime).toISOString(), ...extra }));
@@ -57,3 +57,5 @@ export default {
     return new Response('Not found', { status: 404 });
   },
 };
+
+export default worker;

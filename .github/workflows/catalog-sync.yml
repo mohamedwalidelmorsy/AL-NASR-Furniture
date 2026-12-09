@@ -201,7 +201,7 @@ jobs:
         run: |
           set -eu
           sha="$(git rev-parse --short HEAD)"
-          npx wrangler deploy -c "${{ steps.cfg.outputs.config }}" --tag "$sha" --message "git-$sha catalog-sync run $GITHUB_RUN_ID"
+          npx wrangler deploy -c "${{ steps.cfg.outputs.config }}" --tag "$sha" --message "git-$sha-catalog-sync-run-$GITHUB_RUN_ID"
           echo "deployed=true" >> "$GITHUB_OUTPUT"
 
       - name: Smoke test
@@ -224,7 +224,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler rollback "${{ steps.guard.outputs.live_version }}" -c "${{ steps.cfg.outputs.config }}" -m "catalog-sync run $GITHUB_RUN_ID smoke test failed" -y
+        run: npx wrangler rollback "${{ steps.guard.outputs.live_version }}" -c "${{ steps.cfg.outputs.config }}" -m "catalog-sync-run-$GITHUB_RUN_ID-smoke-failed" -y
 
       - name: Report back to the sheet
         if: always() && steps.plan.outputs.code != '' && steps.plan.outputs.code != '4' && env.MODE != 'dry-run'

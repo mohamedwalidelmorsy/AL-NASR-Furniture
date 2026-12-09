@@ -1,0 +1,142 @@
+# Catalog automation — technical guide
+
+Owner-facing guide (Arabic): [OWNER-GUIDE-AR.md](OWNER-GUIDE-AR.md) · Rollback: [ROLLBACK.md](ROLLBACK.md) · Cost: [COST.md](COST.md)
+Design rationale: [../plans/catalog-automation/AL-NASR-CATALOG-AUTOMATION-PLAN.md](../plans/catalog-automation/AL-NASR-CATALOG-AUTOMATION-PLAN.md)
+
+## 1. Architecture
+
+```
+Owner ──edits──▶ Google Sheet "المنتجات"      Owner ──uploads──▶ Drive folder "الكتالوج"/…/"BR-20 …"/01.jpg
+                    │  (Sheets v4)                                   │  (Drive v3, read-only)
+                    └───────────────┬────────────────────────────────┘
+                                    ▼
+          GitHub Actions  .github/workflows/catalog-sync.yml   (cron every 15 min + manual dispatch)
+          keyless Google auth (Workload Identity Federation → service account token, 1 h)
+                                    │
+     plan ─▶ deploy guard ─▶ apply (sharp → WebP 640/1400) ─▶ validate + lint + typecheck + vitest
+                                    │
+                  commit + push to main (src/data/catalog, public/images/catalog, data/catalog-sync)
+                                    │
+     build.sh (OpenNext + route cache) ─▶ wrangler deploy --tag <sha> ─▶ smoke test ─▶ rollback on failure
+                                    │
+                    finalize: statuses, messages, URLs, dashboard → back to the sheet
+```
+
+- **Storage**: images ship as Worker static assets (`public/images/catalog/<category>/<slug>/<sha12>-{640,1400}.webp`).
+  No R2, no database, no paid services.
+- **Source of truth**: the sheet for content/lifecycle, Drive for images, git (`main`) for what is published.
+  The live site is always a build of a commit on `main` (Worker version tag = short SHA).
+
+## 2. Code map
+
+| Path | Role |
+|---|---|
+| `scripts/catalog-sync/cli.mjs` | Commands: `plan`, `apply`, `finalize`, `validate`, `setup-sheet`, `deploy-guard`, `release-lock`, `export-rows` |
+| `lib/model.mjs` | Pure planner: rows + Drive index + renditions → next catalog, per-row results, image jobs, safety gates |
+| `lib/sheet-schema.mjs` | Workbook contract (tabs, 23 columns A–W, statuses, parsers). Changing `COLUMNS` changes the contract |
+| `lib/sheet-setup.mjs`, `lib/instructions.mjs` | Idempotent workbook layout: RTL, dropdowns, checkboxes, protections, colours, instructions tab |
+| `lib/google.mjs` | Drive/Sheets REST client (no SDK), BFS Drive walk; any listing error aborts the run |
+| `lib/http.mjs` | Timeouts, retries with full-jitter backoff (cap 32 s), Retry-After, Google 403 rate-limit detection |
+| `lib/images.mjs` | Magic-byte MIME check, size/dimension limits, decode check, EXIF auto-rotate, WebP q82, no upscaling, metadata stripped, dHash, GC |
+| `lib/validate.mjs` | Catalog gate: unique ids/codes/routes, files exist, covers, redirects, launch-URL baseline, asset count < 18,000 |
+| `lib/lock.mjs` | Lease lock in the hidden `_system` tab (50 min) |
+| `lib/log.mjs` | JSON logs with secret redaction |
+| `migrate.mjs` | One-time 2026-12 migration: sort re-index ×10 (listing order verified unchanged), manifest seed, URL baseline |
+| `data/catalog-sync/manifest.json` | Renditions keyed `productId:sha256` (re-use, no churn), recorded image failures |
+| `data/catalog-sync/url-baseline.json` | Product URLs at launch; each must keep resolving unless the owner hid the product |
+| `tests/catalog-sync/*.test.mjs` | Planner, lifecycle, gates, retries, lock, Drive walk, image pipeline, validation |
+| `tests/helpers/provenance.ts` | Provenance-aware assertions: deviations from the approved catalog need `sync.fields` provenance |
+
+## 3. Identity and lifecycle
+
+- A product is identified by its **code** (`BR-20` → id `pv-br-20`, public code `PV-BR-20`). Drive file/folder ids
+  are never identity: images are keyed by SHA-256 (MD5 fallback), so re-uploads and moves cause no churn.
+- A product folder is any Drive folder under the roots whose name **starts** with a known code
+  (`BR KB DG CO LR CC DR` + number). Existing products without a code folder keep their published gallery.
+- Slugs come from the English name on creation and are then frozen. A category change adds `previousRoutes`
+  (308 redirect); moving back removes it.
+
+| Sheet status | Catalog effect |
+|---|---|
+| `DRAFT` | Validated only. On an already-active product: hidden (`status: draft`, 404) |
+| `READY_TO_PUBLISH` | Create / update / republish when valid; becomes `PUBLISHED` after a successful deploy; invalid → `ERROR` |
+| `PUBLISHED` | Edits apply automatically; an invalid edit keeps the live version (status stays `PUBLISHED`) |
+| `UNPUBLISHED` | `status: draft` (404, not listed, not in sitemap) |
+| `ARCHIVED` | `status: archived` + `archived{}` (200 archived page, noindex) |
+| `ERROR` | Set by the sync; retried automatically every run until the row is valid |
+
+Records changed by the sync carry `sync: { by: 'catalog-sheet', createdAt?, updatedAt, fields[] }`.
+
+## 4. Safety gates (any gate → nothing changes)
+
+1. Header row must match the contract exactly.
+2. The sheet must contain ≥ 90 % of known product codes (protects against deleted rows / wrong tab).
+3. More than max(3, 10 %) active products leaving the site in one run → blocked unless `allow_bulk_changes`.
+4. Drive listing must complete (no partial listings); duplicate code folders, duplicate codes, cross-product images → row errors.
+5. Quiet periods: sheet edited < 120 s ago by a human → skip run; images created/modified < 10 min ago → row deferred.
+6. Validation gate + lint + typecheck + full Vitest suite before any commit.
+7. **Deploy guard**: a scheduled/sync run deploys only if the diff between the live Worker tag and `HEAD` touches
+   catalog paths only. Code changes on `main` need `mode=release` (reviewed by the developer).
+8. Smoke test after deploy (all sitemap pages, route cache HIT, every product URL, redirects, archived pages);
+   failure → `wrangler rollback` to the previous version. A failing commit is retried at most 3 times by the schedule.
+
+## 5. Running it
+
+| Where | How |
+|---|---|
+| Scheduled (production) | Every 15 min when repo variable `CATALOG_SYNC_ENABLED=true` |
+| Manual | Actions → *Catalog sync* → Run workflow: `target` production/staging, `mode` sync/dry-run/release, `allow_bulk_changes`, `simulate_failure` (staging drills) |
+| Local dry run | `GOOGLE_IMPERSONATE_SERVICE_ACCOUNT=catalog-sync@alnasr-catalog-sync-2612.iam.gserviceaccount.com CATALOG_SHEET_ID=… CATALOG_DRIVE_ROOT_IDS=… node scripts/catalog-sync/cli.mjs plan --dry-run --out /tmp/cs` (your gcloud user needs `roles/iam.serviceAccountTokenCreator` on the SA — granted to the developer account) |
+| Repair the workbook layout | `… CATALOG_SA_EMAIL=<sa> node scripts/catalog-sync/cli.mjs setup-sheet` (idempotent; never overwrites rows) |
+| Stuck lock | `… node scripts/catalog-sync/cli.mjs release-lock --force` |
+
+Staging uses the test sheet + test Drive folder and the `catalog-staging` branch, deploys the
+`al-nasr-furniture-staging` Worker (Basic Auth, noindex), and never touches `main` or production.
+
+## 6. Configuration
+
+| Kind | Name | Value / purpose |
+|---|---|---|
+| Variable | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/1078432679696/locations/global/workloadIdentityPools/github/providers/catalog-sync` |
+| Variable | `GCP_SERVICE_ACCOUNT` | `catalog-sync@alnasr-catalog-sync-2612.iam.gserviceaccount.com` |
+| Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account id |
+| Variable | `CATALOG_SYNC_ENABLED` | `true` enables the schedule |
+| Secret | `CLOUDFLARE_API_TOKEN` | Account token: *Workers Scripts: Edit* + *Account Settings: Read* only |
+| Secret | `CATALOG_SHEET_ID`, `CATALOG_DRIVE_ROOT_IDS` | Production sheet / Drive root(s), comma-separated |
+| Secret | `CATALOG_SHEET_ID_STAGING`, `CATALOG_DRIVE_ROOT_IDS_STAGING` | Test sheet / test folder (+ production root, read-only) |
+| Secret | `STAGING_BASIC_AUTH` | `user:password` for the staging smoke test |
+
+**Google (project `alnasr-catalog-sync-2612`, no billing account linked)**
+- Service account `catalog-sync` has **no project roles**. It can read the catalog folder and edit the two
+  sheets it was shared on, nothing else. Scopes: `drive.readonly` + `spreadsheets`.
+- WIF provider condition: `repository_id == 1470304506 && ref == refs/heads/main && job_workflow_ref ==
+  mohamedwalidelmorsy/AL-NASR-Furniture/.github/workflows/catalog-sync.yml@refs/heads/main`.
+  Forks, PRs, other branches and other workflows cannot obtain a token. No JSON key exists.
+- Drive access: the catalog folder (owned by the business account) is readable via its existing
+  *anyone with the link* setting. **If link sharing is ever turned off, share the folder with the service account
+  as Viewer**, or every run will fail (safely, nothing changes).
+
+## 7. Monitoring
+
+- The sheet's **«حالة المزامنة»** tab (owner) shows the last run, result, counts and the run link.
+- A failed run opens or updates the issue *Catalog sync failing (production)*. It is closed automatically after the
+  next successful run. GitHub also e-mails the workflow's last editor about failed scheduled runs.
+- Job summary + `sync-report-*` artifact (codes, outcomes and counts only; the repo is public, so no product text,
+  Drive ids or sheet content in logs).
+- The schedule is re-enabled automatically when `main` has been inactive for ≥ 45 days (GitHub disables cron after 60).
+
+## 8. Limits and known risks
+
+| Limit | Status |
+|---|---|
+| Workers Free: 20,000 static files per version | Gate at 18,000. About 8–10 files per new product (2 renditions × images + route cache) |
+| Workers Free: 3 MiB compressed bundle | Unaffected by data size (catalog JSON is inlined; watch if the catalog grows to thousands) |
+| Cloudflare Images Free: 5,000 unique transformations / month | **Monitor** (Dashboard → Images → Transformations). Every new source image adds up to 9 widths (× 2 formats). Above the cap new sizes fail (error 9422). Mitigation if needed: fewer `deviceSizes`, or serve the pre-sized sync WebP renditions unoptimized |
+| Google Sheets API: 60 read requests/min/user | A run makes ~6 Sheets calls |
+| Drive API | ~1 list call per folder per run (~55 now) |
+| GitHub scheduled runs | Best effort, may be delayed under load; minutes are free (public repo) |
+
+## 9. Changing the workbook contract
+
+Add a column only at the end of the owner block *and* in `COLUMNS`, update `model.mjs`, `export-rows.mjs`, tests,
+then run `setup-sheet` (it rewrites the header) **before** merging, otherwise every run stops at the header gate.

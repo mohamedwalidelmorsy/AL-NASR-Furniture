@@ -1,0 +1,14 @@
+// Cron trigger for the catalog sync (see worker.mjs). Deploy:
+//   CLOUDFLARE_ACCOUNT_ID=<account id> npx wrangler deploy --config cloudflare/catalog-cron/wrangler.jsonc
+// Token (fine-grained, this repository only, Actions: write), entered at a hidden prompt:
+//   npx wrangler secret put GITHUB_DISPATCH_TOKEN --config cloudflare/catalog-cron/wrangler.jsonc
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "al-nasr-catalog-cron",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}

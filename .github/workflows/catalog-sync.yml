@@ -11,10 +11,13 @@
 #  - No secrets in the repo: Google access is keyless (Workload Identity Federation, restricted to this workflow on
 #    main), Cloudflare uses a scoped API token secret. Logs and summaries contain product codes and counts only.
 name: Catalog sync
+run-name: "Catalog sync · ${{ inputs.target || 'production' }} · ${{ inputs.mode || 'sync' }} · ${{ inputs.source || github.event_name }}"
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *' # every 15 min (GitHub may delay scheduled runs under load)
+    # Backup trigger. GitHub created no schedule event for this repository on 2026-12-09 (docs/catalog-automation/TECHNICAL-GUIDE.md, Triggers),
+    # so the primary 15-minute trigger is the Cloudflare cron Worker in cloudflare/catalog-cron (source=cloudflare-cron).
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       target:
@@ -36,6 +39,10 @@ on:
         type: choice
         options: [none, build, deploy, smoke]
         default: none
+      source:
+        description: Who started the run (leave as manual; the Cloudflare cron Worker sends cloudflare-cron)
+        type: string
+        default: manual
 
 permissions:
   contents: read
@@ -46,7 +53,8 @@ concurrency:
 
 jobs:
   sync:
-    if: github.event_name == 'workflow_dispatch' || vars.CATALOG_SYNC_ENABLED == 'true'
+    # Manual runs always run. Automatic runs (GitHub schedule or the Cloudflare cron Worker) obey the kill switch.
+    if: (github.event_name == 'workflow_dispatch' && inputs.source != 'cloudflare-cron') || vars.CATALOG_SYNC_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -269,7 +277,7 @@ jobs:
           retention-days: 30
 
       - name: Keep the schedule alive
-        if: success() && github.event_name == 'schedule'
+        if: success() && (github.event_name == 'schedule' || inputs.source == 'cloudflare-cron')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

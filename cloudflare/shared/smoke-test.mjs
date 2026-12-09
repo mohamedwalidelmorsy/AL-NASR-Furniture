@@ -27,7 +27,7 @@ const authH = AUTH ? { Authorization: `Basic ${Buffer.from(AUTH).toString('base6
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 
 const results = [];
-const record = (group, name, ok, detail = '') => { results.push({ group, name, ok, detail }); if (!ok) console.log(`FAIL [${group}] ${name} ${detail}`); };
+const record = (group, name, ok, detail = '') => { results.push({ group, name, ok, detail }); if (!ok) console.log(`FAIL [${group}] ${name} ${detail}`); else if (group === 'catalog-sync') console.log(`ok   [${group}] ${name}`); };
 const get = (p, opts = {}) => fetch(BASE + p, { redirect: 'manual', ...opts, headers: { ...authH, ...(opts.headers ?? {}) } });
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -134,6 +134,30 @@ for (const p of products) {
     record('redirects', `ar/${c}/${s} → 308`, r.status === 308 && (r.headers.get('location') ?? '').startsWith('/ar/collections/'), `${r.status} ${r.headers.get('location')}`);
   }
 }
+// 4b. Products created/changed by the catalog sheet: the deployed page shows what the sheet published
+{
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const shows = (html, s) => html.includes(s) || html.includes(esc(s)) || html.includes(esc(s).replace(/'/g, '&#x27;')) || html.includes(esc(s).replace(/'/g, '&#39;'));
+  const synced = products.filter((p) => p.sync?.by === 'catalog-sheet' && p.status !== 'merged');
+  const seen = new Set();
+  for (const p of synced) for (const l of ['en', 'ar']) {
+    const r = await get(`/${l}/collections/${catSlug(p.categoryId)}/${p.slug}`);
+    const html = r.status === 200 ? await r.text() : '';
+    const id = `${l}/${p.code ?? p.id}`;
+    if (p.status === 'draft') { record('catalog-sync', `${id} hidden → 404`, r.status === 404, `got ${r.status}`); continue; }
+    const name = p.name?.[l] ?? '';
+    record('catalog-sync', `${id} ${p.status} → 200 with its ${l} name`, r.status === 200 && name !== '' && shows(html, name), `status ${r.status}${r.status === 200 && !shows(html, name) ? ' (name missing)' : ''}`);
+    if (p.status === 'archived') { record('catalog-sync', `${id} archived page is noindex`, html.includes('noindex')); continue; }
+    if (p.colors?.[l]) record('catalog-sync', `${id} shows its colours`, shows(html, p.colors[l]));
+    for (const img of p.gallery?.[l] ?? []) for (const u of [img.card, img.full]) if (u && !seen.has(u)) {
+      seen.add(u);
+      const ir = await get(u);
+      record('catalog-sync', `image ${u.split('/').slice(-2).join('/')}`, ir.status === 200 && (ir.headers.get('content-type') ?? '').includes('webp'), `${ir.status} ${ir.headers.get('content-type')}`);
+    }
+  }
+  record('catalog-sync', `products from the catalog sheet checked (${synced.length})`, true);
+}
+
 for (const p of ['/en/does-not-exist', '/ar/collections/bedrooms/not-a-product']) {
   const r = await get(p); const h = await r.text();
   record('404', `${p} → 404 page`, r.status === 404 && h.length > 500, `got ${r.status}`);

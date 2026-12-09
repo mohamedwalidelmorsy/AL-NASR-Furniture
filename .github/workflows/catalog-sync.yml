@@ -263,7 +263,9 @@ jobs:
         if: always() && steps.report.outputs.exists == 'true'
         with:
           name: sync-report-${{ env.TARGET }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/sync-report.json
+          path: |
+            ${{ runner.temp }}/sync-report.json
+            ${{ runner.temp }}/smoke.json
           retention-days: 30
 
       - name: Keep the schedule alive

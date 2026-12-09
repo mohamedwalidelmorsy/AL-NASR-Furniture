@@ -251,14 +251,16 @@ jobs:
         run: echo "::error::stopped by a safety gate or paused retries — see the job summary" && exit 1
 
       - name: Report artifact (codes and counts only)
+        id: report
         if: always() && steps.plan.outputs.code != ''
         run: |
           f="$RUNNER_TEMP/catalog-sync/snapshot.json"
           [ -f "$f" ] || exit 0
           node -e "const s=require('$f');const r=(s.apply?.rows??s.plan.rows).map(x=>({row:x.rowNumber,code:x.code,outcome:x.outcome,validation:x.validation,messages:x.messages.length}));require('fs').writeFileSync(process.env.RUNNER_TEMP+'/sync-report.json',JSON.stringify({run:process.env.GITHUB_RUN_ID,target:process.env.TARGET,mode:process.env.MODE,createdAt:s.createdAt,blocked:s.plan.blocked?.reason??null,changes:(s.apply?.changes??s.plan.changes).map(c=>({code:c.code??c.id,kind:c.kind,fields:c.fields})),rows:r},null,1))"
+          echo "exists=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && hashFiles(format('{0}/sync-report.json', runner.temp)) != ''
+        if: always() && steps.report.outputs.exists == 'true'
         with:
           name: sync-report-${{ env.TARGET }}-${{ github.run_id }}
           path: ${{ runner.temp }}/sync-report.json

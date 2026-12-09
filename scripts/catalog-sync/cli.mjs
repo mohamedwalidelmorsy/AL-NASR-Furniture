@@ -340,7 +340,8 @@ async function deployGuard() {
   let liveSha = null;
   try { if (live.tag) liveSha = git('rev-parse', '--verify', `${live.tag}^{commit}`); } catch { liveSha = null; }
   const CATALOG = [/^src\/data\/catalog\//, /^public\/images\/catalog\//, /^data\/catalog-sync\//];
-  const NON_SITE = [/^docs\//, /\.md$/, /^tests\//, /^e2e\//, /^\.github\//, /^scripts\//, /^AL-NASR-.*\.html$/, /^\.claude\//, /^data\/catalog-sync\//];
+  // cloudflare/catalog-cron is the separate cron-trigger Worker; it is not part of the site build.
+  const NON_SITE = [/^docs\//, /\.md$/, /^tests\//, /^e2e\//, /^\.github\//, /^scripts\//, /^AL-NASR-.*\.html$/, /^\.claude\//, /^data\/catalog-sync\//, /^cloudflare\/catalog-cron\//];
   let files = null;
   if (liveSha) files = git('diff', '--name-only', liveSha, head).split('\n').filter(Boolean);
   const catalogFiles = files ? files.filter((f) => CATALOG.some((r) => r.test(f))) : null;

@@ -14,7 +14,7 @@ name: Catalog sync
 
 on:
   schedule:
-    - cron: '4,19,34,49 * * * *' # every 15 min (GitHub may delay scheduled runs under load)
+    - cron: '7,22,37,52 * * * *' # every 15 min (GitHub may delay scheduled runs under load)
   workflow_dispatch:
     inputs:
       target:

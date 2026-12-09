@@ -4,7 +4,10 @@ Fastest first. Each step is independent; none deletes data.
 
 ## 1. Stop the automation (seconds)
 - GitHub → Settings → Secrets and variables → Actions → Variables → set `CATALOG_SYNC_ENABLED` to `false`.
-  Scheduled runs then skip immediately (manual runs still work).
+  Every automatic run then skips immediately. This covers both the Cloudflare cron Worker and the GitHub schedule.
+  Manual runs still work.
+- To stop the trigger itself, use Cloudflare dashboard → Workers → `al-nasr-catalog-cron` → Settings → Triggers and
+  remove the cron. Alternatively, delete that Worker. It serves no traffic, so the site is not affected.
 - Or: Actions → *Catalog sync* → ⋯ → *Disable workflow*.
 
 The live site is not affected by stopping: it keeps serving the last deployed version.
@@ -32,10 +35,12 @@ The sheet is the source of truth, so a reverted commit alone would be re-applied
 - Google: delete the WIF provider `catalog-sync` (pool `github`, project `alnasr-catalog-sync-2612`) or disable the
   service account `catalog-sync`. Remove the service account from the two sheets in Drive → Share.
 - Cloudflare: delete the API token used by `CLOUDFLARE_API_TOKEN` (dashboard → My Profile → API Tokens).
-- GitHub: delete the repository secrets.
+- GitHub: delete the repository secrets, and delete the fine-grained token *AL-NASR-catalog-cron-dispatch*
+  (Settings → Developer settings → Fine-grained tokens).
+- Cloudflare: delete the Worker `al-nasr-catalog-cron`, which also deletes its `GITHUB_DISPATCH_TOKEN` secret.
 
 ## 5. Remove the whole feature (back to manual JSON editing)
-`CATALOG_SYNC_ENABLED=false`, delete `.github/workflows/catalog-sync.yml`. The catalog JSON, images and site code
+`CATALOG_SYNC_ENABLED=false`, delete the Worker `al-nasr-catalog-cron` and `.github/workflows/catalog-sync.yml`. The catalog JSON, images and site code
 remain valid on their own: the site never calls Google at runtime. The added `sync` / `colors` fields are optional.
 
 ## Recovery cheatsheet

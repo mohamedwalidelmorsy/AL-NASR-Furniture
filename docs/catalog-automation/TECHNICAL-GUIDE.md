@@ -10,7 +10,8 @@ Owner ──edits──▶ Google Sheet "المنتجات"      Owner ──uplo
                     │  (Sheets v4)                                   │  (Drive v3, read-only)
                     └───────────────┬────────────────────────────────┘
                                     ▼
-          GitHub Actions  .github/workflows/catalog-sync.yml   (cron every 15 min + manual dispatch)
+  Cloudflare Worker al-nasr-catalog-cron (Cron Trigger */15) ──workflow_dispatch──┐
+          GitHub Actions  .github/workflows/catalog-sync.yml   ◀┘ (+ GitHub schedule as backup, + manual dispatch)
           keyless Google auth (Workload Identity Federation → service account token, 1 h)
                                     │
      plan ─▶ deploy guard ─▶ apply (sharp → WebP 640/1400) ─▶ validate + lint + typecheck + vitest
@@ -116,6 +117,31 @@ Staging uses the test sheet + test Drive folder and the `catalog-staging` branch
   *anyone with the link* setting. **If link sharing is ever turned off, share the folder with the service account
   as Viewer**, or every run will fail (safely, nothing changes).
 
+### Triggers
+
+| Trigger | Role | `run-name` shows |
+|---|---|---|
+| Cloudflare Worker **`al-nasr-catalog-cron`** (`cloudflare/catalog-cron/`), Cron Trigger `*/15 * * * *` | **Primary.** Calls the GitHub API `workflow_dispatch` for `catalog-sync.yml` on `main` with `target=production, mode=sync, source=cloudflare-cron`. Has no HTTP route (`workers_dev` and preview URLs off) | `… · cloudflare-cron` |
+| GitHub `schedule` (`7,22,37,52 * * * *`) | Backup only | `… · schedule` |
+| Manual *Run workflow* (or `gh workflow run`) | Releases, staging tests, drills | `… · manual` |
+
+**Why the Worker exists.** On 2026-12-09 GitHub created **no** `schedule` event for this repository:
+- `catalog-sync.yml`: 0 events from 13:05 to 21:00 UTC, about 32 slots. A disable/enable at 19:38 and a cron change in `eccf076` did not help.
+- A `*/5` probe workflow (`28208e7`, removed in `7170ed7`): 0 events between 20:40 and 21:00 UTC.
+- During this window githubstatus.com was green, and `workflow_dispatch` worked.
+- Other public repositories reported the same symptom that week: community discussions 214588, 214908, 215085 and 215149.
+
+The Worker keeps the sync engine exactly as it was; it only starts it. If GitHub's scheduler recovers, both triggers fire.
+That is harmless: runs of one target are serialized by the `concurrency` group and the sheet lock, and a run with
+nothing to do ends in about a minute without building.
+
+Every automatic run (schedule or `source=cloudflare-cron`) obeys `CATALOG_SYNC_ENABLED`. A manual dispatch always runs.
+
+Deploy or redeploy the Worker from the repo root (Node ≥ 20):
+```
+CLOUDFLARE_ACCOUNT_ID=<id> npx wrangler deploy --config cloudflare/catalog-cron/wrangler.jsonc
+```
+
 ### Credentials: owner, expiry, rotation
 
 | Credential | Where it lives | Expires | Rotation |
@@ -123,6 +149,7 @@ Staging uses the test sheet + test Drive folder and the `catalog-staging` branch
 | Google access | Nothing stored: each run gets a 1-hour token through Workload Identity Federation | Never (no keys) | Not needed. Revoke: delete the WIF provider or disable the service account |
 | `CLOUDFLARE_API_TOKEN` | GitHub secret. Token *AL-NASR-GitHub-Actions-Workers-Deploy*, a user token of the Cloudflare account login, scoped to the AL NASR account only: Workers Scripts Edit + Account Settings Read, any IP | **2027-12-09** | Before expiry: Cloudflare → My Profile → API Tokens → ⋯ → *Roll* → *Copy*, then in a terminal `gh secret set CLOUDFLARE_API_TOKEN -R mohamedwalidelmorsy/AL-NASR-Furniture` and paste at the hidden prompt. Never paste a token into a chat, an issue or a file |
 | `STAGING_BASIC_AUTH` | GitHub secret + the developer's macOS Keychain (`al-nasr-furniture-staging`) | Never | Change the Worker secret and the GitHub secret together |
+| `GITHUB_DISPATCH_TOKEN` | Secret of the Cloudflare Worker `al-nasr-catalog-cron` (encrypted; only the Worker reads it). A **fine-grained** GitHub token *AL-NASR-catalog-cron-dispatch*: repository access is **AL-NASR-Furniture only**; permissions are **Actions: Read and write** and Metadata: Read-only | **2027-12-09** | Before expiry: GitHub → Settings → Developer settings → Fine-grained tokens → the token → *Regenerate*. Then run `npx wrangler secret put GITHUB_DISPATCH_TOKEN --config cloudflare/catalog-cron/wrangler.jsonc` and paste at the hidden prompt. If it expires, automatic syncs stop: the site keeps its live version, and the owner's sheet dashboard stops updating its «آخر تشغيل» time. Manual runs still work |
 | `GITHUB_TOKEN` | Issued by Actions per run | Per run | — |
 
 If the Cloudflare token expires or is revoked, every run that needs to deploy fails safely: the site keeps its live
@@ -136,7 +163,13 @@ disconnected Workers Builds integration; *AL-NASR-Furniture-Workers-Staging*, ex
   next successful run. GitHub also e-mails the workflow's last editor about failed scheduled runs.
 - Job summary + `sync-report-*` artifact (codes, outcomes and counts only; the repo is public, so no product text,
   Drive ids or sheet content in logs).
-- The schedule is re-enabled automatically when `main` has been inactive for ≥ 45 days (GitHub disables cron after 60).
+- The workflow is re-enabled automatically when `main` has been inactive for ≥ 45 days, because GitHub disables a
+  scheduled workflow after 60. This happens on scheduled runs and on cron-Worker runs. If a dispatch finds the
+  workflow disabled anyway, the Worker re-enables it and retries once.
+- **Trigger health**:
+  - The «آخر تشغيل» time in the sheet dashboard should never be more than ~30 minutes old.
+  - Cloudflare dashboard → Workers → `al-nasr-catalog-cron` shows each cron invocation, its logs (observability is on) and errors.
+  - A failed dispatch (for example, an expired token) is logged as `dispatch.failed` and marks the invocation as an error.
 
 ## 8. Limits and known risks
 
@@ -147,7 +180,8 @@ disconnected Workers Builds integration; *AL-NASR-Furniture-Workers-Staging*, ex
 | Cloudflare Images Free: 5,000 unique transformations / month | **Monitor** (Dashboard → Images → Transformations). Every new source image adds up to 9 widths (× 2 formats). Above the cap new sizes fail (error 9422). Mitigation if needed: fewer `deviceSizes`, or serve the pre-sized sync WebP renditions unoptimized |
 | Google Sheets API: 60 read requests/min/user | A run makes ~6 Sheets calls |
 | Drive API | ~1 list call per folder per run (~55 now) |
-| GitHub scheduled runs | Best effort, may be delayed under load; minutes are free (public repo) |
+| GitHub scheduled runs | Best effort. None were created for this repo on 2026-12-09, so the Cloudflare cron Worker is the primary trigger. Minutes are free (public repo) |
+| Workers Free: 5 Cron Triggers per account, 100,000 requests/day, 10 ms CPU | The trigger Worker uses 1 cron, 96 invocations/day and well under 1 ms CPU (it only waits on one GitHub API call) |
 
 ## 9. Verification record (2026-12-09)
 

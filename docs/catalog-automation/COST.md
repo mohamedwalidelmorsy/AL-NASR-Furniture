@@ -9,6 +9,7 @@
 | Google Cloud project `alnasr-catalog-sync-2612` | No billing | No billing account is linked, and none exists on the account, so nothing can be charged | `gcloud billing projects describe` → `billingEnabled: false`; `gcloud billing accounts list` → 0 |
 | Google Drive API, Sheets API, IAM Credentials, STS | Free quota | APIs without charges; usage per run ≈ 55 Drive list calls + ~8 Sheets calls | API list on the project |
 | Google Workload Identity Federation | Free | No keys, no paid features | Provider config |
+| Cloudflare Worker `al-nasr-catalog-cron` (15-minute trigger) | Workers Free | Each day it makes 96 cron invocations, each with one outbound API call. That is 1 of the 5 free Cron Triggers and far below the 100,000 requests/day | `cloudflare/catalog-cron/wrangler.jsonc`; Workers limits page, checked 2026-12-09 |
 | Cloudflare Workers + static assets | Workers Free | Images stay static assets (no R2); same plan as before | `wrangler.production.jsonc` unchanged |
 | Cloudflare Images transformations | Free, 5,000 unique/month | Same `next/image` setup as before | See risk below |
 | Google Sheet + Drive storage | Existing accounts | One sheet (~100 KB); originals are not copied in Drive | — |

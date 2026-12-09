@@ -31,8 +31,11 @@ test.describe('link & image integrity', () => {
       await gotoReady(page, p);
       // force lazy images to load
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
-      await page.waitForLoadState('networkidle');
-      const broken = await page.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src));
+      // start every lazy image, then wait until all requests finished: "still loading" (slow AVIF encode on a busy CI
+      // runner) is not "broken". A finished image with naturalWidth 0 is broken and fails the test.
+      await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => ((i as HTMLImageElement).loading = 'eager')));
+      await expect.poll(() => page.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => !i.complete).map((i) => i.currentSrc || i.src)), { message: `images still loading on ${p}`, timeout: 30_000 }).toEqual([]);
+      const broken = await page.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc || i.src));
       expect(broken, `broken images on ${p}`).toEqual([]);
     }
   });

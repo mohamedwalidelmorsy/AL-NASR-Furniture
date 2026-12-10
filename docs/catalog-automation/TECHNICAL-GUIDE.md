@@ -149,7 +149,8 @@ CLOUDFLARE_ACCOUNT_ID=<id> npx wrangler deploy --config cloudflare/catalog-cron/
 | Google access | Nothing stored: each run gets a 1-hour token through Workload Identity Federation | Never (no keys) | Not needed. Revoke: delete the WIF provider or disable the service account |
 | `CLOUDFLARE_API_TOKEN` | GitHub secret. Token *AL-NASR-GitHub-Actions-Workers-Deploy*, a user token of the Cloudflare account login, scoped to the AL NASR account only: Workers Scripts Edit + Account Settings Read, any IP | **2027-12-09** | Before expiry: Cloudflare → My Profile → API Tokens → ⋯ → *Roll* → *Copy*, then in a terminal `gh secret set CLOUDFLARE_API_TOKEN -R mohamedwalidelmorsy/AL-NASR-Furniture` and paste at the hidden prompt. Never paste a token into a chat, an issue or a file |
 | `STAGING_BASIC_AUTH` | GitHub secret + the developer's macOS Keychain (`al-nasr-furniture-staging`) | Never | Change the Worker secret and the GitHub secret together |
-| `GITHUB_DISPATCH_TOKEN` | Secret of the Cloudflare Worker `al-nasr-catalog-cron` (encrypted; only the Worker reads it). A **fine-grained** GitHub token *AL-NASR-catalog-cron-dispatch*: repository access is **AL-NASR-Furniture only**; permissions are **Actions: Read and write** and Metadata: Read-only | **2027-12-09** | Before expiry: GitHub → Settings → Developer settings → Fine-grained tokens → the token → *Regenerate*. Then run `npx wrangler secret put GITHUB_DISPATCH_TOKEN --config cloudflare/catalog-cron/wrangler.jsonc` and paste at the hidden prompt. If it expires, automatic syncs stop: the site keeps its live version, and the owner's sheet dashboard stops updating its «آخر تشغيل» time. Manual runs still work |
+| `GITHUB_DISPATCH_TOKEN` | Secret of the Cloudflare Worker `al-nasr-catalog-cron` (encrypted; only the Worker reads it). A **fine-grained** GitHub token *AL-NASR-catalog-cron-dispatch*: repository access is **AL-NASR-Furniture only**; permissions are **Actions: Read and write** and Metadata: Read-only | **2027-12-09** | Before expiry: GitHub → Settings → Developer settings → Fine-grained tokens → the token → *Regenerate*. Then run `npx wrangler secret put GITHUB_DISPATCH_TOKEN --config cloudflare/catalog-cron/wrangler.jsonc` and paste at the hidden prompt. A 403 *Resource not accessible by personal access token* in the Worker log means the token does not select this
+repository or lacks Actions: write. Fix the token's settings; editing them keeps the token value. If it expires, automatic syncs stop: the site keeps its live version, and the owner's sheet dashboard stops updating its «آخر تشغيل» time. Manual runs still work |
 | `GITHUB_TOKEN` | Issued by Actions per run | Per run | — |
 
 If the Cloudflare token expires or is revoked, every run that needs to deploy fails safely: the site keeps its live
@@ -202,6 +203,22 @@ All runs on `main` via `workflow_dispatch` unless noted. Staging used the test s
 | Cancelled run | 48365447549 | left the lock held; recovered with `release-lock --force` |
 | Production release | 48377007178 | version 0b628379 (tag 955db45), smoke 53/53 (182 pages, indexable) |
 | Production sync with no changes | 48377666569 | ~1 min, no build, no deploy |
+
+**2026-12-10: unattended triggers**
+
+| Scenario | Run | Result |
+|---|---|---|
+| First GitHub `schedule` event ever for this repo (08:59 UTC, about 20 h after the workflow reached `main`) | 48509971687 | success; closed failure issue #6 |
+| Cloudflare cron with the token missing the repository/Actions permission (11:00–11:30) | — | Worker log `dispatch.failed` 403 *Resource not accessible by personal access token*; no run, site untouched |
+| Cloudflare cron after the token fix, tick 20:00:45 (Worker log `dispatch.ok` 204) | 48634891211 | success, 49 s, no changes → no build; sheet dashboard updated |
+| Cloudflare cron, next tick 20:15:45 (`dispatch.ok` 204) | 48637865113 | success, 46 s, no changes → no build |
+| Staging end-to-end: Drive folder `BR-901 …` + `01.png`, sheet row READY_TO_PUBLISH | 48536454175 | built, deployed, smoke 200 in AR/EN; sheet → PUBLISHED, ✅, URL |
+| Same product → ARCHIVED | 48537532329 | 200 + noindex in AR/EN |
+| Cleanup: row cleared, folder trashed, `catalog-staging` reset to `main`'s tree by a normal commit (980bdc2) | 48538202466 | staging redeployed; the test URL is 404 in AR/EN |
+| Production after all of the above | — | still version 0b628379; 182/182 sitemap URLs return 200 |
+
+Runs started by the cron Worker show event `workflow_dispatch`, and `triggering_actor` shows the owner of the token. The
+name ends with `· cloudflare-cron`, and the run starts about 2 s after the cron tick.
 
 ## 10. Changing the workbook contract
 

@@ -9009,7 +9009,7 @@
     "sort": 999,
     "illustrative": true,
     "verification": "concept-render",
-    "status": "active",
+    "status": "archived",
     "name": {
       "en": "Staging Test Bedroom",
       "ar": "غرفة نوم تجريبية (اختبار staging)"
@@ -9074,10 +9074,17 @@
     "sync": {
       "by": "catalog-sheet",
       "createdAt": "2026-12-10T11:33:11Z",
-      "updatedAt": "2026-12-10T11:33:11Z",
+      "updatedAt": "2026-12-10T11:39:35Z",
       "fields": [
-        "created"
+        "archived",
+        "created",
+        "status"
       ]
+    },
+    "archived": {
+      "archivedAt": "2026-12-10",
+      "reason": "Archived by the owner in the catalog sheet",
+      "equivalentId": null
     }
   }
 ]

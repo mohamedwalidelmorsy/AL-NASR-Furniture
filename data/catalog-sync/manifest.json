@@ -617,6 +617,19 @@
       "height": 1050,
       "legacy": true
     },
+    "pv-br-901:abb138a0a21651c73b97dd2faf3bbc2ac8cbd28a22795ca799079aee7917166e": {
+      "card": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-640.webp",
+      "full": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-1400.webp",
+      "width": 800,
+      "height": 533,
+      "originalWidth": 800,
+      "originalHeight": 533,
+      "bytes": 2364,
+      "md5": "4ad5fbb45fcda30280ca4e9665757e5c",
+      "dhash": "6096696996969660",
+      "pipeline": "webp-q82-640-1400-autorotate-v1",
+      "createdAt": "2026-12-10"
+    },
     "pv-cc-01:02653e37ea8c9d33e31570cb37cff3054428489798dd3694fd95bc7a4dcfd158": {
       "card": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-02-640.webp",
       "full": "/assets/furniture/china-cabinets/en/img-china-dining-mixed-en-02-1400.webp",
@@ -1492,5 +1505,6 @@
       "height": 1402,
       "legacy": true
     }
-  }
+  },
+  "failures": {}
 }

@@ -8998,5 +8998,86 @@
       ]
     },
     "unitKind": "sofa"
+  },
+  {
+    "id": "pv-br-901",
+    "slug": "staging-test-bedroom",
+    "code": "PV-BR-901",
+    "categoryId": "bedrooms",
+    "style": null,
+    "unit": "set",
+    "sort": 999,
+    "illustrative": true,
+    "verification": "concept-render",
+    "status": "active",
+    "name": {
+      "en": "Staging Test Bedroom",
+      "ar": "غرفة نوم تجريبية (اختبار staging)"
+    },
+    "description": {
+      "en": "Staging-only test product; removed after the test. Illustrative design — final pieces, materials, finishes and dimensions are confirmed during quotation.",
+      "ar": "منتج اختبار على staging فقط، هيتمسح بعد الاختبار. تصميم توضيحي — تُؤكَّد القطع والخامات والتشطيبات والمقاسات النهائية عند إعداد عرض السعر."
+    },
+    "pieces": [],
+    "materials": null,
+    "gallery": {
+      "en": [
+        {
+          "card": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-640.webp",
+          "full": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-1400.webp",
+          "width": 800,
+          "height": 533,
+          "role": "cover",
+          "alt": {
+            "en": "Full view",
+            "ar": "منظر كامل"
+          },
+          "source": {
+            "driveFileId": "137PAw31XwMhVafSIY33-5GG6NKbby86D",
+            "locale": "en",
+            "drivePath": "BR-901 غرفة نوم تجريبية (staging test only)",
+            "originalFilename": "01.png",
+            "sha256": "abb138a0a21651c73b97dd2faf3bbc2ac8cbd28a22795ca799079aee7917166e",
+            "status": "valid",
+            "origin": "catalog-sync",
+            "originalWidth": 800,
+            "originalHeight": 533
+          }
+        }
+      ],
+      "ar": [
+        {
+          "card": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-640.webp",
+          "full": "/images/catalog/bedrooms/staging-test-bedroom/abb138a0a216-1400.webp",
+          "width": 800,
+          "height": 533,
+          "role": "cover",
+          "alt": {
+            "en": "Full view",
+            "ar": "منظر كامل"
+          },
+          "source": {
+            "driveFileId": "137PAw31XwMhVafSIY33-5GG6NKbby86D",
+            "locale": "ar",
+            "drivePath": "BR-901 غرفة نوم تجريبية (staging test only)",
+            "originalFilename": "01.png",
+            "sha256": "abb138a0a21651c73b97dd2faf3bbc2ac8cbd28a22795ca799079aee7917166e",
+            "status": "valid",
+            "origin": "catalog-sync",
+            "originalWidth": 800,
+            "originalHeight": 533
+          }
+        }
+      ]
+    },
+    "unitKind": "bedroom-set",
+    "sync": {
+      "by": "catalog-sheet",
+      "createdAt": "2026-12-10T11:33:11Z",
+      "updatedAt": "2026-12-10T11:33:11Z",
+      "fields": [
+        "created"
+      ]
+    }
   }
 ]

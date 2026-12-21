@@ -34,11 +34,11 @@ export function robotsFor(noindex?: boolean): Metadata['robots'] {
 
 /** Per-page metadata: localized title/description, self-canonical, reciprocal AR/EN hreflang + x-default, OG/Twitter. */
 export function pageMetadata(opts: {
-  locale: Locale; path?: string; title: string; description?: string; noindex?: boolean; image?: SeoImage;
+  locale: Locale; path?: string; title: string; description?: string; noindex?: boolean; image?: SeoImage; brandFirst?: boolean;
 }): Metadata {
   const { locale, path = '', title, noindex } = opts;
   const brand = siteConfig.brand[locale];
-  const full = `${title} — ${brand}`;
+  const full = opts.brandFirst ? `${brand} — ${title}` : `${title} — ${brand}`;
   const description = clampDescription(opts.description);
   const tail = path ? `/${path}` : '';
   const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, absoluteUrl(`/${l}${tail}`)]));
@@ -51,7 +51,7 @@ export function pageMetadata(opts: {
     description,
     alternates: { canonical: url, languages },
     openGraph: {
-      title: full, description, url, siteName: brand, type: 'website', images,
+      title: full, description, url, siteName: siteConfig.brand.en, type: 'website', images,
       locale: locale === 'ar' ? 'ar_EG' : 'en_US', alternateLocale: locale === 'ar' ? 'en_US' : 'ar_EG',
     },
     twitter: { card: 'summary_large_image', title: full, description, images: images.map((i) => i.url) },
@@ -65,7 +65,7 @@ const inLanguage = (l: Locale) => (l === 'ar' ? 'ar' : 'en');
 
 /** schema.org Organization; contact details come from siteConfig (omitted when not configured). No address, logo,
  * ratings or certifications are emitted because none are verified. */
-export function organizationJsonLd(locale: Locale) {
+export function organizationJsonLd() {
   const phones = siteConfig.phoneNumbers.map((n) => `+${n}`);
   const point = (contactType: string, email: string | null) => ({
     '@type': 'ContactPoint', contactType, availableLanguage: ['English', 'Arabic'],
@@ -74,7 +74,7 @@ export function organizationJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID(),
     name: siteConfig.brand.en, alternateName: [siteConfig.brand.ar, siteConfig.legalEntity.en, siteConfig.legalEntity.ar],
-    url: absoluteUrl(`/${locale}`),
+    url: absoluteUrl('/'),
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
     ...(phones.length ? { telephone: phones } : {}),
     ...(phones.length || siteConfig.email || siteConfig.exportEmail
@@ -84,11 +84,11 @@ export function organizationJsonLd(locale: Locale) {
 }
 
 /** schema.org WebSite (home page only). No SearchAction: the site has no search results page. */
-export function websiteJsonLd(locale: Locale) {
+export function websiteJsonLd() {
   return {
     '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID(),
-    name: siteConfig.brand[locale], alternateName: siteConfig.brand[locale === 'ar' ? 'en' : 'ar'],
-    url: absoluteUrl(`/${locale}`), inLanguage: ['en', 'ar'], publisher: { '@id': ORG_ID() },
+    name: siteConfig.brand.en, alternateName: siteConfig.brand.ar,
+    url: absoluteUrl('/'), inLanguage: ['en', 'ar'], publisher: { '@id': ORG_ID() },
   };
 }
 

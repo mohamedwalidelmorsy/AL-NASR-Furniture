@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const s = seoCopy[locale].home;
-  return pageMetadata({ locale, title: s.title, description: s.description });
+  return pageMetadata({ locale, title: s.title, description: s.description, brandFirst: true });
 }
 
 export default async function HomePage({ params }: Props) {
@@ -20,8 +20,8 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
-      <JsonLd data={organizationJsonLd(locale)} />
-      <JsonLd data={websiteJsonLd(locale)} />
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <Home ctx={getPageCtx(locale)} />
     </>
   );

@@ -39,7 +39,7 @@ describe('official contact information (2026-11-26)', () => {
       ['+20 120 188 3456', 'tel:+201201883456', 'https://wa.me/201201883456?text=Hello'],
     ]);
     const ld = organizationJsonLd() as Record<string, unknown>;
-    expect(ld.url).toBe('https://alnasrfurniture.com/en');
+    expect(ld.url).toBe('https://alnasrfurniture.com/'); // one Organization identity for AR and EN
     expect(ld.email).toBe('contact@alnasrfurniture.com');
     expect(ld.telephone).toEqual(['+201070051752', '+201201883456']);
     expect((ld.contactPoint as { email: string }[]).map((c) => c.email)).toEqual(['contact@alnasrfurniture.com', 'export@alnasrfurniture.com']);

@@ -38,7 +38,7 @@ describe('official contact information (2026-11-26)', () => {
       ['+20 107 005 1752', 'tel:+201070051752', 'https://wa.me/201070051752?text=Hello'],
       ['+20 120 188 3456', 'tel:+201201883456', 'https://wa.me/201201883456?text=Hello'],
     ]);
-    const ld = organizationJsonLd('en') as Record<string, unknown>;
+    const ld = organizationJsonLd() as Record<string, unknown>;
     expect(ld.url).toBe('https://alnasrfurniture.com/en');
     expect(ld.email).toBe('contact@alnasrfurniture.com');
     expect(ld.telephone).toEqual(['+201070051752', '+201201883456']);
@@ -48,7 +48,7 @@ describe('official contact information (2026-11-26)', () => {
   it('omits contact data from JSON-LD when nothing is configured', async () => {
     vi.stubEnv('NEXT_PUBLIC_PHONE_NUMBERS', ''); vi.stubEnv('NEXT_PUBLIC_GENERAL_EMAIL', ''); vi.stubEnv('NEXT_PUBLIC_EXPORT_EMAIL', '');
     const { organizationJsonLd } = await import('@/lib/seo');
-    const ld = organizationJsonLd('ar') as Record<string, unknown>;
+    const ld = organizationJsonLd() as Record<string, unknown>;
     expect(ld.contactPoint).toBeUndefined();
     expect(ld.email).toBeUndefined();
   });

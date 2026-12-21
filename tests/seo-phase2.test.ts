@@ -45,6 +45,26 @@ describe('pageMetadata (indexing ON build)', () => {
   });
 });
 
+describe('brand discovery', () => {
+  it('puts the localized brand first on home pages while keeping URL signals unchanged', async () => {
+    const { pageMetadata } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE, NEXT_PUBLIC_ALLOW_INDEXING: 'true' }, () => import('@/lib/seo'));
+    const en = pageMetadata({ locale: 'en', title: 'Egyptian Furniture Supplier & Exporter', brandFirst: true });
+    const ar = pageMetadata({ locale: 'ar', title: 'مورد ومصدّر الأثاث المصري بالجملة', brandFirst: true });
+    expect(en.title).toEqual({ absolute: 'AL NASR FURNITURE — Egyptian Furniture Supplier & Exporter' });
+    expect(ar.title).toEqual({ absolute: 'النصر للأثاث — مورد ومصدّر الأثاث المصري بالجملة' });
+    expect(en.alternates?.canonical).toBe(`${SITE}/en`);
+    expect(ar.alternates?.canonical).toBe(`${SITE}/ar`);
+    expect(ar.openGraph?.siteName).toBe('AL NASR FURNITURE');
+    expect(pageMetadata({ locale: 'en', path: 'about', title: 'About' }).title).toEqual({ absolute: 'About — AL NASR FURNITURE' });
+  });
+  it('uses one domain-level identity for both languages', async () => {
+    const { organizationJsonLd, websiteJsonLd } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE }, () => import('@/lib/seo'));
+    const org = organizationJsonLd();
+    expect(org).toMatchObject({ '@id': `${SITE}/#organization`, url: `${SITE}/`, name: 'AL NASR FURNITURE' });
+    expect(websiteJsonLd()).toMatchObject({ '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'AL NASR FURNITURE', alternateName: 'النصر للأثاث', publisher: { '@id': org['@id'] } });
+  });
+});
+
 describe('robots.txt', () => {
   it('blocks everything until indexing is approved', async () => {
     const { default: robots } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE, NEXT_PUBLIC_ALLOW_INDEXING: 'false' }, () => import('@/app/robots'));
@@ -87,7 +107,7 @@ describe('structured data', () => {
   });
   it('Organization emits no unverified address, logo, rating or certification', async () => {
     const { organizationJsonLd } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE }, () => import('@/lib/seo'));
-    const o = organizationJsonLd('en');
+    const o = organizationJsonLd();
     for (const k of ['address', 'logo', 'aggregateRating', 'award', 'hasCredential', 'numberOfEmployees', 'foundingDate']) expect(o).not.toHaveProperty(k);
   });
   it('BreadcrumbList gives the last crumb the page URL', async () => {

@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/routing';
  * Search-result copy (<title> / meta description only). Visible page text is unchanged and lives in messages/*.json.
  * Wording follows the site's own business description: an Egyptian furniture supplier and exporter that coordinates
  * production through a manufacturing network in Egypt. It does not claim an own factory, certifications, capacity,
- * prices or export statistics. Brand suffix "— AL NASR FURNITURE" / "— النصر للأثاث" is added by pageMetadata().
+ * prices or export statistics. pageMetadata() adds the brand (first on home pages, last on other pages).
  */
 export const seoCopy: Record<Locale, {
   home: { title: string; description: string };
@@ -14,7 +14,7 @@ export const seoCopy: Record<Locale, {
   en: {
     home: {
       title: 'Egyptian Furniture Supplier & Exporter',
-      description: 'Wholesale Egyptian furniture for importers, distributors and showrooms: bedroom sets, kids’ rooms, sofas and dining — produced and exported from Egypt.',
+      description: 'AL NASR FURNITURE supplies Egyptian bedroom sets, kids’ rooms, sofas and dining furniture wholesale to importers, distributors and showrooms.',
     },
     collections: {
       title: 'Wholesale Furniture Collections',
@@ -28,7 +28,7 @@ export const seoCopy: Record<Locale, {
   ar: {
     home: {
       title: 'مورد ومصدّر الأثاث المصري بالجملة',
-      description: 'أثاث مصري بالجملة للمستوردين والموزعين ومعارض الأثاث: غرف نوم وغرف أطفال وكنب وأطقم سفرة — يُصنَّع ويُصدَّر من مصر.',
+      description: 'النصر للأثاث: توريد وتصدير أثاث مصري بالجملة للمستوردين وتجار الأثاث والمعارض، من غرف النوم والأطفال إلى الكنب وغرف السفرة.',
     },
     collections: {
       title: 'مجموعات الأثاث المصري بالجملة',

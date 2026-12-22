@@ -929,7 +929,7 @@
       },
       {
         "title": "Service providers",
-        "body": "The website is hosted on Cloudflare, which processes technical data such as your IP address to deliver and protect it. WhatsApp and email providers handle your messages under their own terms. The website does not currently use advertising or analytics cookies."
+        "body": "The website is hosted on Cloudflare, which processes technical data such as your IP address to deliver and protect it. WhatsApp and email providers handle your messages under their own terms. Cloudflare Web Analytics measures page visits and loading speed without cookies. The website does not currently use advertising or analytics cookies."
       },
       {
         "title": "Access and deletion",

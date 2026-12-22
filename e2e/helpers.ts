@@ -23,8 +23,11 @@ export async function gotoReady(page: Page, url: string) {
 export const inquiryStorage = (page: Page) =>
   page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]') as { id: string; qty: number; note: string }[], INQUIRY_KEY);
 
-/** Visible language switch (header on desktop, footer on mobile). */
-export const langSwitch = (page: Page) => page.locator('[data-testid="lang-switch"]:visible').first();
+/** Switches language from the header selector (the same control on every screen size). */
+export async function switchLanguage(page: Page) {
+  await page.locator('header [data-testid="lang-menu"]').click();
+  await page.locator('header [data-testid="lang-switch"]').click();
+}
 
 export async function expectNoHorizontalScroll(page: Page) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -6,10 +6,10 @@ import { absoluteUrl } from '@/lib/seo';
 /**
  * Canonical, indexable URLs only (production origin from NEXT_PUBLIC_SITE_URL): one entry per locale, each with
  * reciprocal en/ar alternates and x-default (= English, matching the pages' hreflang). Excluded on purpose:
- * /{locale}/inquiry (noindex utility page), archived and merged products, /api/*, and any staging/workers.dev host.
+ * /{locale}/inquiry and /{locale}/privacy (noindex), archived and merged products, /api/*, and any staging/workers.dev host.
  * Product entries list their gallery images (image sitemap extension) so the furniture photos can be discovered.
  */
-const STATIC = ['', 'collections', 'about', 'sourcing-export', 'shipping-payment', 'custom-manufacturing', 'contact', 'privacy'];
+const STATIC = ['', 'collections', 'about', 'sourcing-export', 'shipping-payment', 'custom-manufacturing', 'contact'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (p: string, images?: (l: (typeof locales)[number]) => string[]) =>

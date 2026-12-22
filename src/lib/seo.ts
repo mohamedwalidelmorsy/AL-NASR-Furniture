@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { locales, type Locale } from '@/i18n/routing';
+import { LOCALE_META, locales, type Locale } from '@/i18n/routing';
 import { siteConfig } from '@/lib/site-config';
 
 export const absoluteUrl = (path: string) => `${siteConfig.siteUrl}${path}`;
 
 /** Social sharing image (1200×630 JPEG crop of the approved homepage hero). */
-export const DEFAULT_OG_IMAGE = { path: '/og/alnasr-furniture-1200x630.jpg', width: 1200, height: 630 } as const;
+export const DEFAULT_OG_IMAGE = { path: '/og/alnasr-furniture-brand-1200x630.jpg', width: 1200, height: 630 } as const;
 const DEFAULT_OG_ALT: Record<Locale, string> = {
   en: 'AL NASR FURNITURE — Egyptian furniture for wholesale and export',
   ar: 'النصر للأثاث — أثاث مصري للجملة والتصدير',
@@ -52,7 +52,7 @@ export function pageMetadata(opts: {
     alternates: { canonical: url, languages },
     openGraph: {
       title: full, description, url, siteName: siteConfig.brand.en, type: 'website', images,
-      locale: locale === 'ar' ? 'ar_EG' : 'en_US', alternateLocale: locale === 'ar' ? 'en_US' : 'ar_EG',
+      locale: LOCALE_META[locale].ogLocale, alternateLocale: locales.filter((l) => l !== locale).map((l) => LOCALE_META[l].ogLocale),
     },
     twitter: { card: 'summary_large_image', title: full, description, images: images.map((i) => i.url) },
     robots: robotsFor(noindex),
@@ -63,8 +63,8 @@ const ORG_ID = () => absoluteUrl('/#organization');
 const SITE_ID = () => absoluteUrl('/#website');
 const inLanguage = (l: Locale) => (l === 'ar' ? 'ar' : 'en');
 
-/** schema.org Organization; contact details come from siteConfig (omitted when not configured). No address, logo,
- * ratings or certifications are emitted because none are verified. */
+/** schema.org Organization; contact details come from siteConfig (omitted when not configured). The address is the
+ * registered head office and the logo is the company monogram. No ratings or certifications are emitted. */
 export function organizationJsonLd() {
   const phones = siteConfig.phoneNumbers.map((n) => `+${n}`);
   const point = (contactType: string, email: string | null) => ({
@@ -75,6 +75,9 @@ export function organizationJsonLd() {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID(),
     name: siteConfig.brand.en, alternateName: [siteConfig.brand.ar, siteConfig.legalEntity.en, siteConfig.legalEntity.ar],
     url: absoluteUrl('/'),
+    legalName: siteConfig.legalEntity.en,
+    logo: absoluteUrl('/icon-192.png'),
+    address: { '@type': 'PostalAddress', streetAddress: '4 Ahmed Abu Mansour St, Kafr Essam', addressLocality: 'Tanta', addressRegion: 'Gharbia', addressCountry: 'EG' },
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
     ...(phones.length ? { telephone: phones } : {}),
     ...(phones.length || siteConfig.email || siteConfig.exportEmail

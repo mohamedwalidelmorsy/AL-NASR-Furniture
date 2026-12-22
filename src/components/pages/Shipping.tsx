@@ -80,8 +80,6 @@ export function Shipping({ ctx }: { ctx: PageCtx }) {
           <li style={{ padding: "28px 24px", border: "1px solid #C9C1B5", borderRadius: "10px", background: "#FAF9F6", display: "flex", flexDirection: "column", gap: "10px" }}>
             <h3 style={{ margin: "0", fontSize: "20px", lineHeight: "1.4", fontWeight: "600" }}>{ct.name}</h3>
             {(ct.alt) && (<><span dir="ltr" lang="en" style={{ alignSelf: "flex-start", font: "500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace", color: "#4F4943" }}>{ct.alt}</span></>)}
-            <span dir="ltr" style={{ alignSelf: "flex-start", marginTop: "8px", fontSize: "44px", fontWeight: "600", letterSpacing: "-.02em", lineHeight: "1" }}>{ct.range}</span>
-            <span style={{ fontSize: "13px", color: "#4F4943" }}>{t.ship.contUnit}</span>
             <p style={{ margin: "6px 0 0", paddingTop: "14px", borderTop: "1px solid #D8D2C9", fontSize: "15px", color: "#4F4943" }}>{ct.body}</p>
           </li>
         </Fragment>))}

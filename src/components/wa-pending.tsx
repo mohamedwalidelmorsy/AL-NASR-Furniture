@@ -7,7 +7,7 @@ import { useToast } from '@/components/toast-provider';
 export function WaPending({ children, style, className, ...aria }: { children: ReactNode; style?: CSSProperties; className?: string; 'aria-label'?: string }) {
   const { show } = useToast();
   return (
-    <button type="button" onClick={() => show('waPending')} style={style} className={className} {...aria}>
+    <button type="button" onClick={() => show('waMissing')} style={style} className={className} {...aria}>
       {children}
     </button>
   );

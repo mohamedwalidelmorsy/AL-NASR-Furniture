@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/routing';
 import { allMessages } from '@/lib/messages';
 import { href } from '@/lib/links';
+import { modelNumber } from '@/lib/model-number';
 import { categoryById, galleryFor, loc, styles, activeProducts, unitKindOf, type Product, type Unit, type UnitKind } from '@/lib/catalog';
 
 /** Serializable, locale-resolved product summary for client components. */
@@ -40,10 +41,10 @@ export function toProductCard(p: Product, lang: Locale): ProductCard {
   return {
     box, fit, chip: custom ? t.detail.customSizes : '',
     id: p.id, slug: p.slug, href: href(lang, `collections/${c.slug}/${p.slug}`),
-    name: loc(p.name, lang), code: p.code, cat: loc(c.name, lang), catSlug: c.slug,
+    name: loc(p.name, lang), code: modelNumber(p), cat: loc(c.name, lang), catSlug: c.slug,
     style: p.style ? loc(styles[p.style], lang) : t.illustrative, unit: p.unit, unitKind: unitKindOf(p),
     img: im?.card ?? '', w: im?.width, h: im?.height, alt: `${loc(p.name, lang)} — ${t.illustrativeAlt}`,
-    search: [p.name.en, p.name.ar, p.code, c.name.en, c.name.ar].join('\u0001').toLowerCase(),
+    search: [p.name.en, p.name.ar, p.code, modelNumber(p), c.name.en, c.name.ar].join('\u0001').toLowerCase(),
   };
 }
 

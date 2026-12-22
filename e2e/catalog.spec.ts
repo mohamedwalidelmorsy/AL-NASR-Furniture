@@ -52,7 +52,9 @@ test.describe('categories, product pages, galleries', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Soft Arc Bedroom Set');
     await expect(page.getByText('PV-BR-01').first()).toBeVisible();
     await expect(page.getByText(/Illustrative design — this catalog image is AI-generated/)).toBeVisible();
-    await expect(page.getByText('Set contents to be confirmed')).toBeVisible(); // pieces never invented
+    // No confirmed piece list for this product: no table and no placeholder, only the general materials line.
+    await expect(page.getByRole('table')).toHaveCount(0);
+    await expect(page.getByTestId('materials-block')).toContainText('red beech');
     await expect(page.getByText(/Prices are quoted individually/)).toBeVisible();
     await expect(page.locator('body')).not.toContainText(/\$\s?\d|USD \d|€\s?\d/);
     await expect(page.getByRole('heading', { name: /related|more from/i }).first()).toBeVisible();
@@ -87,6 +89,6 @@ test.describe('categories, product pages, galleries', () => {
   test('WhatsApp control is honest while no number is configured', async ({ page }) => {
     await gotoReady(page, PRODUCT);
     await page.getByRole('button', { name: /Ask on WhatsApp/ }).first().click();
-    await expect(page.getByText('WhatsApp number is pending configuration.')).toBeVisible();
+    await expect(page.getByText('WhatsApp is not available yet.')).toBeVisible();
   });
 });

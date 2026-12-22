@@ -2,9 +2,8 @@ import type { Locale } from '@/i18n/routing';
 
 /**
  * Search-result copy (<title> / meta description only). Visible page text is unchanged and lives in messages/*.json.
- * Wording follows the site's own business description: an Egyptian furniture supplier and exporter that coordinates
- * production through a manufacturing network in Egypt. It does not claim an own factory, certifications, capacity,
- * prices or export statistics. pageMetadata() adds the brand (first on home pages, last on other pages).
+ * Wording follows the owner-confirmed business description (2026-12): an Egyptian furniture manufacturer and exporter
+ * with its own workshops. It does not claim a workshop count, certifications, capacity, prices or export statistics. pageMetadata() adds the brand (first on home pages, last on other pages).
  */
 export const seoCopy: Record<Locale, {
   home: { title: string; description: string };
@@ -13,8 +12,8 @@ export const seoCopy: Record<Locale, {
 }> = {
   en: {
     home: {
-      title: 'Egyptian Furniture Supplier & Exporter',
-      description: 'AL NASR FURNITURE supplies Egyptian bedroom sets, kids’ rooms, sofas and dining furniture wholesale to importers, distributors and showrooms.',
+      title: 'Egyptian Furniture Manufacturer & Exporter',
+      description: 'AL NASR FURNITURE manufactures Egyptian bedroom sets, kids’ rooms, sofas and dining furniture wholesale for importers, distributors and showrooms.',
     },
     collections: {
       title: 'Wholesale Furniture Collections',
@@ -27,8 +26,8 @@ export const seoCopy: Record<Locale, {
   },
   ar: {
     home: {
-      title: 'مورد ومصدّر الأثاث المصري بالجملة',
-      description: 'النصر للأثاث: توريد وتصدير أثاث مصري بالجملة للمستوردين وتجار الأثاث والمعارض، من غرف النوم والأطفال إلى الكنب وغرف السفرة.',
+      title: 'مصنّع ومصدّر الأثاث المصري بالجملة',
+      description: 'النصر للأثاث: تصنيع وتصدير أثاث مصري بالجملة للمستوردين وتجار الأثاث والمعارض، من غرف النوم والأطفال إلى الكنب وغرف السفرة.',
     },
     collections: {
       title: 'مجموعات الأثاث المصري بالجملة',

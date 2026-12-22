@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n/routing';
+import { isLocale, type Locale } from '@/i18n/routing';
 
 /** Locale-prefixed internal path. `path` has no leading slash; query allowed. */
 export const href = (lang: Locale, path = '') => `/${lang}${path ? `/${path}` : ''}`;
@@ -28,7 +28,7 @@ const SEGMENT_TO_PAGE: Record<string, PageKey> = {
 /** Derive the page kind from a pathname that may start with a locale segment. */
 export function pageKeyFromPath(pathname: string): PageKey {
   const parts = pathname.split('/').filter(Boolean);
-  if (parts[0] === 'en' || parts[0] === 'ar') parts.shift();
+  if (isLocale(parts[0])) parts.shift();
   const [p0, p1, p2, p3] = parts;
   if (!p0) return 'home';
   if (p0 === 'collections') return !p1 ? 'collections' : !p2 ? 'category' : !p3 ? 'detail' : 'notFound';
@@ -39,7 +39,7 @@ export function pageKeyFromPath(pathname: string): PageKey {
 /** Path of the same page in the other language (keeps page identity when switching). */
 export function switchLocalePath(pathname: string, target: Locale): string {
   const parts = pathname.split('/').filter(Boolean);
-  if (parts[0] === 'en' || parts[0] === 'ar') parts.shift();
+  if (isLocale(parts[0])) parts.shift();
   return `/${target}${parts.length ? `/${parts.join('/')}` : ''}`;
 }
 

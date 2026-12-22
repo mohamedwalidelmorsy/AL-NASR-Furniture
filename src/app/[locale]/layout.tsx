@@ -9,6 +9,7 @@ import { getPageCtx } from '@/lib/page-ctx';
 import { siteConfig } from '@/lib/site-config';
 import { activeProducts, archivedProducts, categoryById, mergedProducts } from '@/lib/catalog';
 import { href as buildHref } from '@/lib/links';
+import { modelNumber } from '@/lib/model-number';
 import { ToastProvider } from '@/components/toast-provider';
 import { InquiryProvider } from '@/features/inquiry/inquiry-provider';
 import { ProductWaProvider } from '@/components/product-wa';
@@ -29,7 +30,13 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 // is a 404 before pages run generateMetadata with an unknown locale (which threw → 500).
 export const dynamicParams = false;
 
-export const metadata: Metadata = { metadataBase: new URL(siteConfig.siteUrl) };
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
+  icons: {
+    icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+};
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -40,8 +47,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const rtl = dirOf(locale) === 'rtl';
   const ctx = getPageCtx(locale);
   const validIds = activeProducts().filter((p) => categoryById(p.categoryId)).map((p) => p.id);
-  const merged = mergedProducts().map((p) => ({ from: p.id, to: p.mergedInto as string, fromCode: p.code }));
-  const archived = archivedProducts().map((p) => ({ id: p.id, code: p.code, name: p.name, href: buildHref(locale, `collections/${p.categoryId}/${p.slug}`) }));
+  const merged = mergedProducts().map((p) => ({ from: p.id, to: p.mergedInto as string, fromCode: modelNumber(p) }));
+  const archived = archivedProducts().map((p) => ({ id: p.id, code: modelNumber(p), name: p.name, href: buildHref(locale, `collections/${p.categoryId}/${p.slug}`) }));
 
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${manrope.variable} ${plexAr.variable}`}>

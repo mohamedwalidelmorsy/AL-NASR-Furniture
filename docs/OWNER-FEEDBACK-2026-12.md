@@ -3,7 +3,7 @@
 Source: the consolidated requirements list dated 2026-12-22 plus the 43-note visual review, and the owner's answers on the last pages.
 Branch: `feat/owner-feedback-45`, based on `main` at `e67bfc8` (the version in production on 2026-12-22).
 
-Statuses: **DONE** (implemented and verified on the branch), **ALREADY DONE**, **PARTIAL**, **BLOCKED** (missing asset, source file, data or approval), **OWNER** (needs a business decision). Nothing here is in production until the branch is merged and deployed.
+Statuses: **DONE** (implemented and verified on the branch), **ALREADY DONE**, **PARTIAL**, **BLOCKED** (missing asset, source file, data or approval), **OWNER** (needs a business decision). Released to production on 2026-12-22 (PR 9, commit `efa231c`, Worker version `63ccec6b`): live smoke test 53/53, next catalog sync green. Rollback target: version `411d2dd3`, then revert the merge commit.
 
 ## Website (1–26)
 
@@ -58,5 +58,6 @@ No editable source files were supplied, so none of these files was changed. Deta
 
 ## Acceptance checks still open
 
+- Cloudflare injects its cookieless Web Analytics beacon for browser requests (plain `curl` does not see it); the privacy notice must mention it.
 - Page source still contains `PV-` model codes until the printed catalogue is mapped (item 13).
 - Real-phone check on iPhone and Android, Lighthouse on the deployed build, and a real e-mail delivery test (item 1).

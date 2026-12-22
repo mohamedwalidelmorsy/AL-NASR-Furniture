@@ -18,6 +18,9 @@ import { emptyRfqForm, rfqFormSchema, INQUIRY_TYPES, PAYMENT_TERMS, type RfqForm
 import { availablePrefs, buildRfqPayload, effectivePref, resolveItems } from '@/features/rfq/payload';
 import { RfqSubmitError, submitRfq, type RfqFailure } from '@/features/rfq/client';
 import { fmt } from '@/lib/messages';
+import { composeRequestText, mailtoHref } from '@/features/rfq/compose';
+import { CompanyDetails } from '@/components/company-details';
+import { Downloads } from '@/components/downloads';
 import type { ProductCard } from '@/lib/product-cards';
 import type { Locale } from '@/i18n/routing';
 
@@ -62,6 +65,11 @@ export function ContactView({ products }: { products: ProductCard[] }) {
   const [retryAfterSec, setRetryAfterSec] = useState<number | null>(null);
   const [reference, setReference] = useState<string | null>(null);
   const [askClear, setAskClear] = useState(false);
+  /** Compose mode: the message built for the buyer to send themselves. Never a "received" state. */
+  const [prepared, setPrepared] = useState<{ body: string; waHref: string; mailHref: string; truncated: boolean } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const channelRef = useRef<'whatsapp' | 'email'>('whatsapp');
+  const readyRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
@@ -147,7 +155,8 @@ export function ContactView({ products }: { products: ProductCard[] }) {
   const payTermSelect = optSel('payTerm', t.form.payTerms, t.form.noPref);
 
   const busy = submit === 'submitting';
-  // Online submission switched off (NEXT_PUBLIC_RFQ_ENABLED=false): nothing is sent, contact links are offered instead.
+  // Online submission switched off (NEXT_PUBLIC_RFQ_ENABLED=false): the site sends nothing; the form prepares a
+  // WhatsApp / e-mail message that the buyer sends from their own app.
   const rfqOff = !siteConfig.rfqEnabled;
   const isSuccess = submit === 'success';
   const notSuccess = !isSuccess;
@@ -164,13 +173,29 @@ export function ContactView({ products }: { products: ProductCard[] }) {
   const messageReqLabel = hasInq ? t.form.optional : t.form.required;
   const messagePh = ({ custom: t.form.messagePhCustom, project: t.form.messagePhProject, shipping: t.form.messagePhShipping } as Record<string, string>)[f.inquiryType] || (hasInq ? t.form.messagePhItems : t.form.messagePhGeneral);
   const submitLabel = busy ? t.form.submitting : submit === 'error' ? t.form.retry : t.form.submit;
-  const submitBg = busy || rfqOff ? '#8A7D70' : '#584838';
-  const submitCursor = busy ? 'progress' : rfqOff ? 'not-allowed' : 'pointer';
+  const submitBg = busy ? '#8A7D70' : '#584838';
+  const submitCursor = busy ? 'progress' : 'pointer';
   const hasReference = !!reference;
 
+  const prepare = (values: RfqFormValues) => {
+    const payload = buildRfqPayload(values, resolveItems(inq.validItems), lang, window.location.href);
+    const body = composeRequestText(payload, t, lang, products);
+    const mail = quoteEmail ? mailtoHref(quoteEmail, fmt(t.form.compose.subject, { name: values.name.trim() }), body, t.form.compose.paste) : null;
+    const waHref = waLink(siteConfig.whatsappNumber, body);
+    setPrepared({ body, waHref, mailHref: mail?.href ?? '', truncated: !!mail?.truncated });
+    setCopied(false);
+    if (channelRef.current === 'email' && mail) window.location.href = mail.href;
+    else if (waHref) window.open(waHref, '_blank', 'noopener,noreferrer');
+    setTimeout(() => readyRef.current?.focus(), 0);
+  };
+  const copyPrepared = async () => {
+    try { await navigator.clipboard.writeText(prepared?.body ?? ''); setCopied(true); } catch { /* the text stays selectable */ }
+  };
+
   const send = async (values: RfqFormValues) => {
-    if (busy || rfqOff) return; // never send while online submission is off
+    if (busy) return;
     if (values.website) return; // honeypot: likely a bot — do not send, do not fake success
+    if (rfqOff) { prepare(values); return; } // never POST while online submission is off
     const items = resolveItems(inq.validItems);
     const payload = buildRfqPayload(values, items, lang, window.location.href);
     setSubmit('submitting'); setSubmitErr(null); setRetryAfterSec(null);
@@ -199,7 +224,7 @@ export function ContactView({ products }: { products: ProductCard[] }) {
           <h2 style={{ margin: "0", fontSize: "20px", fontWeight: "600" }}>{ci.phoneWa}</h2>
           <p style={{ margin: "0", fontSize: "15px", color: "#625C54" }}>{t.contact.waBody}</p>
           {(waReady) && (<><A href={waGeneral} target="_blank" rel="noopener noreferrer" style={{ marginTop: "8px", display: "inline-flex", alignItems: "center", height: "48px", padding: "0 20px", borderRadius: "6px", background: "#584838", color: "#fff", fontSize: "15px", fontWeight: "600", textDecoration: "none" }} className="sh3">{t.contact.waBtn}</A></>)}
-          {(waNotReady) && (<><p style={{ margin: "8px 0 0", padding: "10px 14px", border: "1px dashed #D8D2C9", borderRadius: "6px", fontSize: "14px", color: "#625C54" }}>{t.contact.waPending} · <span dir="ltr">PENDING</span></p></>)}
+          {(waNotReady) && (<><p style={{ margin: "8px 0 0", padding: "10px 14px", border: "1px dashed #D8D2C9", borderRadius: "6px", fontSize: "14px", color: "#625C54" }}>{t.contact.waMissing} · <span dir="ltr">PENDING</span></p></>)}
           {(phones.length > 0) && (<>
             <ul data-testid="contact-phones" style={{ listStyle: "none", margin: "4px 0 0", padding: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
               {phones.map((ph, __i) => (<li key={ph.num} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 14px" }}>
@@ -211,12 +236,17 @@ export function ContactView({ products }: { products: ProductCard[] }) {
         </div>
         <div style={{ padding: "28px", border: "1px solid #D8D2C9", borderRadius: "10px", background: "#fff", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
           <h2 style={{ margin: "0", fontSize: "20px", fontWeight: "600" }}>{t.contact.emailTitle}</h2>
-          {(emailNotReady && !exportEmail) && (<><p style={{ margin: "0", padding: "10px 14px", border: "1px dashed #D8D2C9", borderRadius: "6px", fontSize: "14px", color: "#625C54" }}>{t.contact.emailPending} · <span dir="ltr">PENDING</span></p></>)}
+          {(emailNotReady && !exportEmail) && (<><p style={{ margin: "0", padding: "10px 14px", border: "1px dashed #D8D2C9", borderRadius: "6px", fontSize: "14px", color: "#625C54" }}>{t.contact.emailMissing} · <span dir="ltr">PENDING</span></p></>)}
           <dl data-testid="contact-emails" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
             {(emailReady) && (<><div><dt style={{ fontSize: "13px", color: "#625C54" }}>{ci.general}</dt><dd style={{ margin: "2px 0 0" }}><A href={emailHref} dir="ltr" style={{ fontSize: "16px", fontWeight: "600" }}>{email}</A></dd></div></>)}
             {(!!exportEmail) && (<><div><dt style={{ fontSize: "13px", color: "#625C54" }}>{ci.export}</dt><dd style={{ margin: "2px 0 0" }}><A href={exportEmailHref} dir="ltr" style={{ fontSize: "16px", fontWeight: "600" }}>{exportEmail}</A></dd></div></>)}
             <div><dt style={{ fontSize: "13px", color: "#625C54" }}>{ci.website}</dt><dd style={{ margin: "2px 0 0", fontSize: "16px", fontWeight: "600" }}><span dir="ltr">{siteConfig.website}</span></dd></div>
           </dl>
+        </div>
+        <div style={{ padding: "28px", border: "1px solid #D8D2C9", borderRadius: "10px", background: "#fff", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
+          <h2 style={{ margin: "0", fontSize: "20px", fontWeight: "600" }}>{t.company.address}</h2>
+          <CompanyDetails t={t} lang={lang} />
+          <Downloads t={t} lang={lang} />
         </div>
       </div>
 
@@ -243,17 +273,30 @@ export function ContactView({ products }: { products: ProductCard[] }) {
             </div>
           </>)}
 
-          {(notSuccess) && (<>
+          {(prepared) && (
+            <div ref={readyRef} tabIndex={-1} role="status" data-testid="rfq-ready" style={{ padding: "clamp(20px,3vw,32px)", border: "1px solid #584838", borderRadius: "10px", background: "#fff", display: "flex", flexDirection: "column", gap: "16px", outline: "none" }}>
+              <h3 style={{ margin: "0", fontSize: "22px", fontWeight: "600" }}>{t.form.compose.readyTitle}</h3>
+              <p style={{ margin: "0" }}>{t.form.compose.readyBody}</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                {prepared.waHref ? <A href={prepared.waHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 20px", borderRadius: "6px", background: "#584838", color: "#fff", fontWeight: "600", textDecoration: "none" }}>{t.form.compose.openWhatsapp}</A> : null}
+                {prepared.mailHref ? <A href={prepared.mailHref} style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 20px", borderRadius: "6px", border: "1px solid #584838", color: "#584838", fontWeight: "600", textDecoration: "none" }}>{t.form.compose.openEmail}</A> : null}
+                <button type="button" onClick={copyPrepared} style={{ minHeight: "48px", padding: "0 20px", borderRadius: "6px", border: "1px solid #D8D2C9", background: "transparent", fontWeight: "600", cursor: "pointer" }}>{copied ? t.form.compose.copied : t.form.compose.copy}</button>
+              </div>
+              {prepared.truncated ? <p style={{ margin: "0", fontSize: "14px", color: "#625C54" }}>{t.form.compose.paste}</p> : null}
+              <label htmlFor="f-prepared" style={{ fontSize: "14px", fontWeight: "600" }}>{t.form.compose.messageLabel}</label>
+              <textarea id="f-prepared" readOnly rows={10} value={prepared.body} dir="auto" style={{ width: "100%", padding: "12px 14px", border: "1px solid #D8D2C9", borderRadius: "8px", background: "#FAF9F6", fontSize: "15px" }} />
+              <button type="button" onClick={() => setPrepared(null)} style={{ alignSelf: "flex-start", minHeight: "44px", padding: "0", border: "0", background: "transparent", color: "#584838", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>{t.form.compose.edit}</button>
+            </div>
+          )}
+
+          {(notSuccess && !prepared) && (<>
             <form data-testid="rfq-form" noValidate onSubmit={onSubmit} aria-busy={busy} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              {(rfqOff) && (<>
-                <div role="status" data-testid="rfq-disabled" style={{ padding: "20px 24px", border: "1px solid #584838", borderRadius: "8px", background: "#F3EFE8", display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <p style={{ margin: "0", fontWeight: "600" }}>{t.form.disabledTitle}</p>
-                  <p id="rfq-off-note" style={{ margin: "0", fontSize: "15px" }}>{t.form.disabledBody}</p>
-                  {(waReady) && (<><A href={waGeneral} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", fontWeight: "600" }}>{t.contact.waBtn}</A></>)}
-                  {phones.map((ph) => (<A key={ph.num} href={ph.tel} style={{ alignSelf: "flex-start", fontWeight: "600" }}>{t.contact.callBtn} <span dir="ltr">{ph.text}</span></A>))}
-                  {(!!quoteEmail) && (<><A href={quoteEmailHref} style={{ alignSelf: "flex-start", fontWeight: "600" }}>{exportEmail ? ci.export : t.form.emailSales} <span dir="ltr">({quoteEmail})</span></A></>)}
+              {(rfqOff) && (
+                <div data-testid="rfq-compose-note" style={{ padding: "20px 24px", border: "1px solid #584838", borderRadius: "8px", background: "#F3EFE8", display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <p style={{ margin: "0", fontWeight: "600" }}>{t.form.compose.title}</p>
+                  <p style={{ margin: "0", fontSize: "15px" }}>{t.form.compose.body}</p>
                 </div>
-              </>)}
+              )}
               {(hasErrors) && (<>
                 <div ref={summaryRef} tabIndex={-1} role="alert" style={{ padding: "20px 24px", border: "1px solid #B42318", borderRadius: "8px", background: "#FDF3F2", outline: "none" }}>
                   <p style={{ margin: "0 0 10px", fontWeight: "600", color: "#B42318" }}>{t.form.summaryTitle}</p>
@@ -352,7 +395,7 @@ export function ContactView({ products }: { products: ProductCard[] }) {
               <div>
                 <label style={{ display: "flex", alignItems: "flex-start", gap: "12px", fontSize: "15px", cursor: "pointer" }}>
                   <input id="f-consent" type="checkbox" checked={fields.consent.value} onChange={fields.consent.onChange} aria-invalid={fields.consent.inv} aria-describedby={fields.consent.desc} style={{ accentColor: "#584838", width: "20px", height: "20px", margin: "2px 0 0", flex: "none" }} />
-                  <span>{t.form.consent} <A href={links.privacy}>{t.form.privacy}</A> <span style={{ color: "#625C54", fontSize: "13px" }}>{t.form.privacyPending}</span></span>
+                  <span>{t.form.consent} <A href={links.privacy}>{t.form.privacy}</A></span>
                 </label>
                 {(fields.consent.has) && (<><p id="f-consent-err" style={{ margin: "6px 0 0", fontSize: "14px", color: "#B42318" }}>{fields.consent.err}</p></>)}
               </div>
@@ -367,7 +410,12 @@ export function ContactView({ products }: { products: ProductCard[] }) {
               </>)}
 
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px" }}>
-                <button type="submit" disabled={busy || rfqOff} aria-describedby={rfqOff ? 'rfq-off-note' : undefined} style={{ height: "52px", padding: "0 28px", borderRadius: "6px", border: "0", background: submitBg, color: "#fff", fontSize: "15px", fontWeight: "600", cursor: submitCursor, transition: "background .2s" }}>{submitLabel}</button>
+                {rfqOff ? (<>
+                  {waReady ? <button type="submit" onClick={() => { channelRef.current = 'whatsapp'; }} style={{ minHeight: "52px", padding: "0 28px", borderRadius: "6px", border: "0", background: "#584838", color: "#fff", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>{t.form.compose.whatsapp}</button> : null}
+                  {quoteEmail ? <button type="submit" onClick={() => { channelRef.current = 'email'; }} style={{ minHeight: "52px", padding: "0 28px", borderRadius: "6px", border: "1px solid #584838", background: "transparent", color: "#584838", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>{t.form.compose.email}</button> : null}
+                </>) : (
+  <button type="submit" disabled={busy} style={{ height: "52px", padding: "0 28px", borderRadius: "6px", border: "0", background: submitBg, color: "#fff", fontSize: "15px", fontWeight: "600", cursor: submitCursor, transition: "background .2s" }}>{submitLabel}</button>
+                )}
                 <p style={{ margin: "0", fontSize: "13px", color: "#625C54" }}>{t.form.notOrder}</p>
               </div>
             </form>

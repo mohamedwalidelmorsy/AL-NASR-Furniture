@@ -19,30 +19,26 @@
     "menu": "Menu",
     "close": "Close menu",
     "lang": "Language",
-    "primary": "Main navigation"
+    "primary": "Main navigation",
+    "langMenu": "Choose language"
   },
   "sample": "Sample",
   "illustrative": "Illustrative design",
   "illustrativeAlt": "illustrative catalog design (AI-generated image)",
   "wa": {
     "general": "Hello AL NASR FURNITURE, I have a wholesale furniture inquiry.",
-    "product": "Hello AL NASR FURNITURE, I would like to ask about {name} (Ref. {code}). {url}"
+    "product": "Hello AL NASR FURNITURE, I would like to ask about {name} (Model No. {code}). {url}"
   },
   "ph": {
-    "hero": "Hero photograph — approved furniture image",
-    "category": "Category cover — 4:3",
-    "collection": "Collection photo — 3:4",
-    "gallery": "Gallery image",
-    "about": "Approved company / product photograph",
-    "overview": "Set overview"
+    "gallery": "Gallery image"
   },
   "hero": {
-    "eyebrow": "Egyptian furniture manufacturing & export solutions",
-    "title": "Egyptian furniture, produced and exported for wholesale buyers.",
-    "body": "AL NASR FURNITURE supplies Egyptian furniture to importers, wholesalers, distributors and retail showrooms — coordinating design, production, quality checks, packaging and export through the manufacturing network we work with in Egypt.",
+    "eyebrow": "Egyptian furniture manufacturer & exporter",
+    "title": "Egyptian furniture, manufactured and exported for wholesale buyers.",
+    "body": "AL NASR FURNITURE manufactures furniture in its own workshops in Kotama, Tanta, and supplies importers, wholesalers, distributors and retail showrooms — from design and production through quality checks, packaging and export.",
     "cta1": "Explore Collections",
     "cta2": "Request a Quote",
-    "note": "B2B supply only, with an initial focus on GCC markets. Every order is quoted individually.",
+    "note": "We work with businesses only. Every order is quoted individually.",
     "imageAlt": "Cream upholstered sofa and armchair with a walnut and marble coffee table in a sunlit living room — illustrative design"
   },
   "featured": {
@@ -53,17 +49,17 @@
   },
   "intro": {
     "eyebrow": "About AL NASR",
-    "title": "One commercial partner from design to shipment.",
-    "body": "We combine a range of designs, attention to detail and coordinated production to serve importers and furniture traders. Buyers deal with AL NASR FURNITURE as a single point of contact, while we coordinate manufacturing, quality checks, packaging and export with our partners in Egypt.",
+    "title": "One manufacturer from design to shipment.",
+    "body": "With over 20 years of experience in the furniture industry, we manufacture in our own workshops and prepare every order for export. Importers and furniture traders deal with one company for design, production, quality checks, packaging and shipment.",
     "link": "About AL NASR"
   },
   "why": {
     "eyebrow": "What we offer",
-    "title": "Manufacturing, export and quality — coordinated in one place",
+    "title": "Manufacturing, export and quality — in one place",
     "items": [
       {
         "title": "Manufacturing & supply",
-        "body": "Bedroom sets, kids' bedrooms, dressing rooms, corner sofas, living room sofa sets, china cabinets and dining rooms in modern and classic designs — with made-to-order designs, sizes and finishes subject to production feasibility.",
+        "body": "Our workshops produce bedroom sets, kids' bedrooms, dressing rooms, corner sofas, living room sofa sets, china cabinets and dining room sets in modern and classic designs — with made-to-order designs, sizes and finishes subject to production feasibility.",
         "link": "Custom manufacturing",
         "to": "custom-manufacturing"
       },
@@ -95,7 +91,7 @@
       },
       {
         "title": "Production & quality control",
-        "body": "Products are made with our manufacturing partner and reviewed against the agreed specifications."
+        "body": "Products are made in our workshops and reviewed against the agreed specifications."
       },
       {
         "title": "Packing & shipment",
@@ -112,21 +108,20 @@
     "link": "Custom manufacturing & projects"
   },
   "cta": {
-    "title": "Looking for a furniture supplier in Egypt?",
+    "title": "Looking for a furniture manufacturer in Egypt?",
     "body": "Send us the products you need. We will review your request and prepare a quotation — or talk to our sales team directly on WhatsApp.",
     "rfq": "Request a Quote",
     "wa": "WhatsApp Sales"
   },
   "footer": {
-    "tagline": "Egyptian furniture manufacturing & export solutions for international B2B buyers.",
+    "tagline": "Egyptian furniture manufacturer & exporter for international B2B buyers.",
     "explore": "Explore",
     "guides": "Buyer guides",
     "company": "Company",
     "contact": "Contact",
-    "pending": "Pending confirmation",
+    "soon": "Available soon",
     "privacy": "Privacy notice",
-    "legal": "AL NASR FURNITURE is the commercial brand of Al Nasr for Import & Export (مؤسسة النصر للاستيراد والتصدير). Registration details will be published once confirmed.",
-    "wordmark": "Provisional text wordmark — final logo pending.",
+    "legal": "AL NASR FURNITURE is the commercial brand of Al Nasr Establishment for Import and Export.",
     "rights": "AL NASR FURNITURE"
   },
   "contactInfo": {
@@ -156,7 +151,8 @@
     "allCats": "All categories",
     "count2": "{n} collections",
     "countMany": "{n} collections",
-    "results1": "1 result for “{q}”"
+    "results1": "1 result for “{q}”",
+    "total": "{n} designs in total. Some designs appear in more than one category."
   },
   "category": {
     "filter": "Style",
@@ -173,11 +169,10 @@
   },
   "card": {
     "view": "View details",
-    "ref": "Internal ref."
+    "ref": "Model No."
   },
   "detail": {
     "sampleNotice": "Illustrative design — this catalog image is AI-generated. Text inside the image (set contents, materials, dimensions) has not been verified; final specifications are confirmed during quotation.",
-    "piecesPending": "Set contents to be confirmed",
     "category": "Category",
     "pieces": "Included pieces",
     "piece": "Piece",
@@ -250,7 +245,9 @@
         "one": "display cabinet set",
         "other": "display cabinet sets"
       }
-    }
+    },
+    "materialsGeneral": "We work with red beech, plywood, solid wood, MDF and HDF. The materials and finish of each piece are confirmed in your quotation.",
+    "samples": "Samples are available by prior arrangement."
   },
   "inquiry": {
     "title": "Inquiry List",
@@ -289,7 +286,7 @@
     "updated": "Inquiry quantity updated",
     "removed": "Removed from inquiry list",
     "undo": "Undo",
-    "waPending": "WhatsApp number is pending configuration.",
+    "waMissing": "WhatsApp is not available yet.",
     "cleared": "Inquiry list cleared"
   },
   "contact": {
@@ -299,9 +296,9 @@
     "waBody": "Opens a direct conversation with sales. No form required.",
     "waBtn": "Chat with Sales on WhatsApp",
     "callBtn": "Call sales:",
-    "waPending": "WhatsApp number pending",
+    "waMissing": "WhatsApp is not available yet",
     "emailTitle": "Email",
-    "emailPending": "Business email pending",
+    "emailMissing": "Business email is not available yet",
     "rfqTitle": "Request a Quotation",
     "rfqBody": "Send us the details of the products you need. We will review your request and prepare a quotation for exporting furniture from Egypt.",
     "includesTitle": "Depending on the deal, a quotation may cover",
@@ -376,6 +373,18 @@
       {
         "v": "CIF",
         "l": "CIF — Cost, Insurance and Freight"
+      },
+      {
+        "v": "FCA",
+        "l": "FCA — Free Carrier"
+      },
+      {
+        "v": "CPT",
+        "l": "CPT — Carriage Paid To"
+      },
+      {
+        "v": "CIP",
+        "l": "CIP — Carriage and Insurance Paid To"
       }
     ],
     "payTerms": [
@@ -433,7 +442,6 @@
     ],
     "consent": "I agree that AL NASR FURNITURE may use these details to respond to my inquiry.",
     "privacy": "Privacy notice",
-    "privacyPending": "(text pending legal review)",
     "submit": "Send quote request",
     "submitting": "Sending request…",
     "selectedTitle": "Selected collections",
@@ -462,8 +470,6 @@
     "unavailableTitle": "Requests temporarily unavailable",
     "unavailable": "Online quote requests are temporarily unavailable because of a technical issue, so this request has not been sent. Your details and selections are kept in this browser. Please try again in a few minutes, or contact sales directly.",
     "emailSales": "Email the sales team",
-    "disabledTitle": "Online quote requests are not open yet",
-    "disabledBody": "This form cannot be sent online for now. Please send your request to our sales team directly using the contact option below. Your product selections are kept in this browser.",
     "minutes": {
       "one": "1 minute",
       "two": "{n} minutes",
@@ -477,16 +483,34 @@
     "clearQ": "Clear your inquiry list now that the request has been received?",
     "clear": "Clear inquiry list",
     "keep": "Keep list",
-    "newReq": "Send another request"
+    "newReq": "Send another request",
+    "compose": {
+      "title": "Send your request by WhatsApp or email",
+      "body": "Fill in the form, then choose how to send it. Your request opens ready-written in WhatsApp or your email app, and you press send there. This website does not send or store it.",
+      "whatsapp": "Send via WhatsApp",
+      "email": "Send by email",
+      "readyTitle": "Your message is ready",
+      "readyBody": "It has not been sent yet. Open WhatsApp or your email app and press send. If nothing opens, copy the message and send it yourself.",
+      "openWhatsapp": "Open WhatsApp",
+      "openEmail": "Open email app",
+      "copy": "Copy message",
+      "copied": "Message copied",
+      "paste": "The request is long: copy it here and paste it into the email.",
+      "messageLabel": "Message text",
+      "edit": "Edit request",
+      "subject": "Quote request — {name}",
+      "intro": "Hello AL NASR FURNITURE, I would like a quotation.",
+      "items": "Selected designs"
+    }
   },
   "about": {
     "eyebrow": "About us",
     "title": "About AL NASR FURNITURE",
-    "lead": "Egyptian furniture manufacturing & export solutions for importers, furniture traders and project buyers.",
+    "lead": "Egyptian furniture manufacturer and exporter for importers, furniture traders and project buyers.",
     "whoTitle": "Who we are",
     "whoBody": [
-      "AL NASR FURNITURE is the commercial brand of Al Nasr for Import & Export (مؤسسة النصر للاستيراد والتصدير), an Egyptian business focused on supplying and exporting Egyptian furniture to international markets. We combine coordinated manufacturing, a variety of designs and attention to detail to meet the needs of importers, furniture traders and buyers in different markets.",
-      "Through the manufacturing and showroom network we work with in Egypt, we offer a complete range of home furniture — bedroom sets, kids' bedrooms, dressing rooms, corner sofas, living room sofa sets, china cabinets and dining rooms — in modern and classic designs, with designs, sizes and finishes that can be produced to customer requirements.",
+      "AL NASR FURNITURE is the commercial brand of Al Nasr Establishment for Import and Export, an Egyptian furniture manufacturer and exporter with over 20 years of experience in the industry. We serve importers, furniture traders and buyers in international markets.",
+      "Our own workshops produce a complete range of home furniture — bedroom sets, kids' bedrooms, dressing rooms, corner sofas, living room sofa sets, china cabinets and dining room sets — in modern and classic designs, with designs, sizes and finishes that can be produced to customer requirements.",
       "We follow each order from design and specifications, through production, finishing and quality review, to packaging and export preparation — so every stage is coordinated to the requirements of the order and the target market."
     ],
     "productsTitle": "Our products",
@@ -507,21 +531,28 @@
     ],
     "visionTitle": "Our vision",
     "visionBody": "To become a trusted partner in manufacturing and exporting Egyptian furniture, and to expand the presence of our products in global markets through quality, design variety and long-term business relationships.",
-    "partnersTitle": "Our manufacturing & export network",
-    "partnersBody": "Production, finishing and showroom presentation are carried out through the manufacturing and showroom network we work with in Egypt, while AL NASR FURNITURE manages the commercial relationship with buyers. Partner names and facility imagery will be published only once their use is authorized.",
     "ctaTitle": "Let's work together",
     "ctaBody": "Whether you are a furniture importer, wholesaler, retailer or project developer, we are ready to discuss your requirements and offer furniture solutions suited to your market.",
     "cta1": "Explore Collections",
-    "cta2": "Talk to Sales"
+    "cta2": "Talk to Sales",
+    "factoryTitle": "Our workshops in Kotama, Tanta",
+    "factoryBody": "We manufacture in our own workshops, which cover:",
+    "factoryItems": [
+      "Joinery",
+      "Finishing",
+      "Upholstery",
+      "Painting",
+      "Packing"
+    ]
   },
   "sourcing": {
     "eyebrow": "Sourcing & Export",
     "title": "How export orders are handled",
-    "lead": "From the first inquiry to shipment — how a wholesale furniture order is specified, produced, checked, packed and shipped with our partners in Egypt.",
+    "lead": "From the first inquiry to shipment — how a wholesale furniture order is specified, manufactured, checked, packed and shipped from Egypt.",
     "coordTitle": "Export coordination",
     "coordBody": [
-      "Our export service is built for importers, wholesalers, retailers and project furnishing companies who want one accountable contact in Egypt.",
-      "We coordinate packaging, export documents and international shipping arrangements with our partners according to the destination and the contract terms — so buyers do not have to manage each supplier separately."
+      "Our export service is built for importers, wholesalers, retailers and project furnishing companies who want one accountable manufacturer in Egypt.",
+      "We handle packaging, export documents and international shipping arrangements according to the destination and the contract terms, so buyers deal with one company from order to shipment."
     ],
     "processTitle": "The export process in 10 steps",
     "steps": [
@@ -543,7 +574,7 @@
       },
       {
         "title": "Production",
-        "body": "Products are manufactured and prepared to the agreed specifications, in coordination with the manufacturer."
+        "body": "Products are manufactured in our workshops and prepared to the agreed specifications."
       },
       {
         "title": "Quality control (QC)",
@@ -593,7 +624,7 @@
     "guides": [
       {
         "title": "Shipping & payment guide",
-        "body": "Payment terms, delivery terms, Egyptian export ports, containers, CBM and transit time.",
+        "body": "Payment terms, delivery terms, Egyptian export ports, shipment options, CBM and transit time.",
         "to": "shipping-payment"
       },
       {
@@ -610,11 +641,19 @@
       },
       {
         "q": "Which delivery and payment terms are available?",
-        "a": "We work with EXW, FOB, CFR and CIF delivery terms. Payment methods: T/T or L/C."
+        "a": "We work with FOB, CFR and CIF (sea), FCA, CPT and CIP (any mode of transport) and EXW. The port or place of loading is agreed for each order. Payment methods: T/T or L/C."
       },
       {
         "q": "What details help us prepare a quotation?",
         "a": "Collection references, quantities per collection, destination country and port, any specification or finish changes, your preferred delivery term and your preferred contact method."
+      },
+      {
+        "q": "Is there a minimum order quantity?",
+        "a": "There is no fixed minimum order quantity. Samples are available by prior arrangement."
+      },
+      {
+        "q": "Which materials do you work with?",
+        "a": "Red beech, plywood, solid wood, MDF and HDF. The materials and finish of each piece are confirmed in the quotation."
       },
       {
         "q": "Are prices, lead times or transit times published?",
@@ -632,7 +671,7 @@
       "Payment methods",
       "Delivery terms",
       "Export ports",
-      "Containers",
+      "Shipment options",
       "CBM",
       "Transit time"
     ],
@@ -700,12 +739,42 @@
         "cost": "Seller pays sea freight and insurance.",
         "risk": "When the goods are on board the vessel at the port of shipment.",
         "insurance": "Seller provides minimum cover (Institute Cargo Clauses C) unless broader cover is agreed separately."
+      },
+      {
+        "code": "FCA",
+        "name": "Free Carrier",
+        "mode": "Any transport mode",
+        "seller": "Clears the goods for export and hands them to the carrier nominated by the buyer at the named place.",
+        "buyer": "Contracts and pays the main carriage, and handles import clearance and duties.",
+        "cost": "Buyer pays the main carriage.",
+        "risk": "When the goods are handed to the buyer's carrier at the named place.",
+        "insurance": "No obligation on either party; the buyer arranges cover if desired."
+      },
+      {
+        "code": "CPT",
+        "name": "Carriage Paid To",
+        "mode": "Any transport mode",
+        "seller": "Clears the goods for export and arranges and pays carriage to the named destination.",
+        "buyer": "Import clearance and duties, and destination charges not included in the carriage contract.",
+        "cost": "Seller pays carriage to the named destination.",
+        "risk": "When the goods are handed to the first carrier — before the main journey.",
+        "insurance": "Not included; the seller has no obligation to insure. Buyer cover is recommended."
+      },
+      {
+        "code": "CIP",
+        "name": "Carriage and Insurance Paid To",
+        "mode": "Any transport mode",
+        "seller": "As CPT, plus obtaining cargo insurance to the named destination.",
+        "buyer": "Import clearance and duties, and destination charges not included in the carriage contract.",
+        "cost": "Seller pays carriage and insurance.",
+        "risk": "When the goods are handed to the first carrier.",
+        "insurance": "Seller provides all-risks cover (Institute Cargo Clauses A) unless otherwise agreed."
       }
     ],
     "incoNotes": [
-      "FOB, CFR and CIF are rules for sea and inland waterway transport.",
+      "FOB, CFR and CIF are rules for sea and inland waterway transport only. EXW, FCA, CPT and CIP apply to any mode of transport, including containers and air freight.",
       "For containerised cargo handed over at a terminal before loading on board, FCA or another rule may be more appropriate depending on the actual delivery arrangements; this is discussed case by case.",
-      "Under CFR and CIF the seller pays freight to destination, but risk passes to the buyer at the port of shipment."
+      "Under CFR, CIF, CPT and CIP the seller pays carriage to destination, but risk passes to the buyer before the main journey."
     ],
     "portsTitle": "Egyptian export ports",
     "portsIntro": "Shipments can be arranged from suitable Egyptian ports, depending on the destination, shipping line availability and cost.",
@@ -728,32 +797,38 @@
       }
     ],
     "portsNote": "The final port of shipment depends on the nature of the order, where the goods are prepared, the available shipping line and the transport cost. These are possible departure ports — not a guarantee that every route is available at all times.",
-    "contTitle": "Container types & loading capacity",
-    "contIntro": "The container type is chosen according to shipment volume, furniture dimensions, packaging and how products are arranged inside, to make the best use of loading space.",
+    "contTitle": "Shipment options",
+    "contIntro": "Full container load (FCL), shared container (LCL) or air freight for individual pieces. The option is chosen according to shipment volume, furniture dimensions, packaging and destination.",
     "containers": [
       {
         "name": "20 FT Standard",
-        "alt": "",
-        "range": "28–33",
+        "alt": "FCL",
         "body": "Suited to small and medium shipments, depending on furniture volume and packing method."
       },
       {
         "name": "40 FT Standard",
-        "alt": "",
-        "range": "56–60",
+        "alt": "FCL",
         "body": "Suited to larger shipments, taking product dimensions and loading requirements into account."
       },
       {
         "name": "40 FT High Cube",
-        "alt": "",
-        "range": "68–76",
+        "alt": "FCL",
         "body": "Greater internal height than the standard 40 FT, giving extra flexibility when loading furniture and packing materials."
+      },
+      {
+        "name": "Shared container",
+        "alt": "LCL",
+        "body": "For smaller volumes that do not fill a container; space is shared with other shipments."
+      },
+      {
+        "name": "Air freight",
+        "alt": "AIR",
+        "body": "For individual pieces, when speed matters more than cost."
       }
     ],
-    "contUnit": "CBM · approx. loading volume",
     "contNoteTitle": "Actual loading capacity",
     "contNote": [
-      "These figures are indicative planning estimates, not guaranteed capacity. Usable furniture volume is lower than a container's geometric internal volume, and varies with item dimensions, packaging, knock-down (KD) versus assembled products, weight limits, and the loading and stowage method.",
+      "Usable loading volume is lower than a container's internal volume, and depends on item dimensions, packaging, knock-down versus assembled products, weight limits and the stowage method. It is estimated for each order.",
       "The most suitable container for each shipment is determined from the order details, product dimensions and packing method."
     ],
     "cbmTitle": "Calculating shipment volume (CBM)",
@@ -770,7 +845,7 @@
       "How products are arranged in the container",
       "Space needed to protect products in transit"
     ],
-    "cbmNote": "Total CBM must use actual packed dimensions multiplied by quantities. A total below a container's rated range does not by itself guarantee that the goods will physically fit.",
+    "cbmNote": "Total CBM must use actual packed dimensions multiplied by quantities. A volume calculation alone does not guarantee that the goods will physically fit.",
     "transitTitle": "Transit time",
     "transitBody": "Sea transit time varies with the destination country and port, the shipping line, the number of transshipment stops, sailing schedules and port operating conditions.",
     "transitFactors": [
@@ -816,8 +891,8 @@
       "Bedrooms",
       "Dressing rooms",
       "Kids' bedrooms",
-      "Living rooms",
-      "Dining rooms",
+      "Living room sofa sets",
+      "Dining room sets",
       "Hotel furniture",
       "Residential furniture",
       "Real-estate project furniture",
@@ -826,7 +901,7 @@
     ],
     "assessTitle": "How each project is assessed",
     "assessBody": "Quantities, production duration, customization, contract and shipping terms are determined separately for every project.",
-    "focusNote": "Our core business remains wholesale supply to furniture importers, wholesalers, distributors and showrooms; project requests are evaluated individually.",
+    "focusNote": "Our core business remains wholesale manufacturing and supply to furniture importers, wholesalers, distributors and showrooms; project requests are evaluated individually.",
     "ctaTitle": "Have a project or custom design in mind?",
     "ctaBody": "Tell us about the project, quantities and specifications. We will review feasibility and come back to you with next steps.",
     "cta": "Discuss Your Project",
@@ -834,8 +909,34 @@
   },
   "privacy": {
     "title": "Privacy notice",
-    "body": "The privacy notice for this website is pending legal review and will be published here before personal information is collected in production.",
-    "status": "Status: PENDING legal review"
+    "intro": "This notice explains what happens to information on this website, operated by Al Nasr Establishment for Import and Export (AL NASR FURNITURE).",
+    "collectCompose": {
+      "title": "The quote request form",
+      "body": "The form asks for your name, company, buyer type, destination country, email, phone, preferred contact method, trade preferences, message and selected designs. The website does not send these details to our servers or store them there: it prepares a message that you send yourself through WhatsApp or your email app. We receive it only when you press send."
+    },
+    "collectOnline": {
+      "title": "The quote request form",
+      "body": "The form asks for your name, company, buyer type, destination country, email, phone, preferred contact method, trade preferences, message and selected designs. When you submit it, these details are sent to our sales email through our email delivery provider."
+    },
+    "sections": [
+      {
+        "title": "Why we use it and who sees it",
+        "body": "We use what you send us to answer your inquiry, prepare a quotation and follow up on it. It is read by our sales team. We do not sell it."
+      },
+      {
+        "title": "Stored in your browser",
+        "body": "Your inquiry list and an unfinished form are saved in your own browser so you can return to them. You can remove them by clearing the list or your browser data. A language cookie remembers whether you chose English or Arabic."
+      },
+      {
+        "title": "Service providers",
+        "body": "The website is hosted on Cloudflare, which processes technical data such as your IP address to deliver and protect it. WhatsApp and email providers handle your messages under their own terms. The website does not currently use advertising or analytics cookies."
+      },
+      {
+        "title": "Access and deletion",
+        "body": "To ask what we hold from your messages, or to have it corrected or deleted, write to us at the address below."
+      }
+    ],
+    "contactLabel": "Email us"
   },
   "notFound": {
     "title": "Page not found",
@@ -844,7 +945,7 @@
     "browse": "Browse collections"
   },
   "meta": {
-    "home": "Egyptian Furniture Manufacturing & Export Solutions",
+    "home": "Egyptian Furniture Manufacturer & Exporter",
     "collections": "Collections",
     "about": "About Us",
     "sourcing": "Sourcing & Export",
@@ -856,7 +957,7 @@
     "notFound": "Page not found"
   },
   "dimensions": {
-    "title": "Standard dimensions & customization",
+    "title": "Dimensions & customization",
     "referenceLabel": "Standard reference dimensions",
     "unitNote": "All sizes in centimetres.",
     "notThisProduct": "Category reference sizes — not the confirmed dimensions of the design shown.",
@@ -882,8 +983,8 @@
       "dressingTable": "Dressing table",
       "dressingTableValue": "Available on request"
     },
-    "customization": "These are standard reference sizes, not fixed ones. Every size can be adjusted to your requirements, subject to production feasibility. Wardrobe depth and other unspecified dimensions are confirmed in your quotation. The pieces included in each design and the final specifications are confirmed in your quotation.",
-    "kidsCustomization": "Standard sizes can be changed to suit your requirements and what production allows. Included pieces and final specifications are confirmed in your quotation.",
+    "customization": "Sizes can be adjusted to your requirements, subject to production feasibility. The included pieces, dimensions and final specifications of this design are confirmed in your quotation.",
+    "kidsCustomization": "Sizes can be adjusted to your requirements, subject to production feasibility. The included pieces, dimensions and final specifications of this design are confirmed in your quotation.",
     "madeToMeasureTitle": "Made to measure",
     "madeToMeasureBody": "Dressing rooms are planned around your space. Layout, dimensions, finishes and accessories are defined with you and confirmed in the quotation, subject to production feasibility.",
     "cta": "Request a quotation"
@@ -894,5 +995,16 @@
     "browse": "Browse {cat}",
     "rfq": "Request a Quote",
     "note": "Reference: {code}"
+  },
+  "company": {
+    "hq": "Head office",
+    "factory": "Workshops",
+    "map": "View on Google Maps",
+    "commercial": "Commercial registration",
+    "exporters": "Exporters register",
+    "address": "Address"
+  },
+  "downloads": {
+    "title": "Downloads"
   }
 }

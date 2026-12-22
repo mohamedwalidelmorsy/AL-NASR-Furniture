@@ -1,24 +1,25 @@
 import { Fragment } from 'react';
 import { A } from '@/components/ui/A';
 import type { PageCtx } from '@/lib/page-ctx';
+import { siteConfig } from '@/lib/site-config';
 import { LangSwitch } from '@/components/lang-switch';
+import { Logo } from '@/components/layout/Logo';
+import { CompanyDetails } from '@/components/company-details';
+import { Downloads } from '@/components/downloads';
 
 export function Footer({ ctx }: { ctx: PageCtx }) {
   const { t, links, navItems, footerGuides, email, emailHref, emailReady, waGeneral, waNum, waReady, phones, exportEmail, exportEmailHref, exportEmailReady, website, year } = ctx;
   const ci = t.contactInfo;
   const dt = { color: "#CFC8BD", fontSize: "13px" };
-  const pending = <span style={{ color: "#CFC8BD" }}>{t.footer.pending}</span>;
+  const pending = <span style={{ color: "#CFC8BD" }}>{t.footer.soon}</span>;
   return (
     <>
 <footer style={{ background: "#252525", color: "#E9E4DC" }}>
   <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,40px) 32px", boxSizing: "content-box" }}>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,200px),1fr))", gap: "40px 32px", paddingBottom: "48px", borderBottom: "1px solid #4A4540" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "20px", gridColumn: "span 1" }}>
-        <div dir="ltr" style={{ display: "flex", flexDirection: "column", gap: "6px", lineHeight: "1", fontFamily: "var(--font-manrope),sans-serif", alignSelf: "flex-start" }}>
-          <span data-keep-ls="" style={{ fontSize: "22px", fontWeight: "700", letterSpacing: ".22em", color: "#FAF9F6" }}>AL NASR</span>
-          <span data-keep-ls="" style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: ".56em", color: "#A58B64" }}>FURNITURE</span>
-        </div>
-        <p lang="ar" dir="rtl" style={{ margin: "0", fontFamily: "var(--font-plex-ar),sans-serif", fontSize: "16px", color: "#FAF9F6", alignSelf: "flex-start" }}>النصر للأثاث</p>
+        <div style={{ alignSelf: "flex-start" }}><Logo lang={ctx.lang} tone="light" large /></div>
+        <p lang="ar" dir="rtl" style={{ margin: "0", fontFamily: "var(--font-plex-ar),sans-serif", fontSize: "16px", color: "#FAF9F6", alignSelf: "flex-start" }}>{siteConfig.brand.ar}</p>
         <p style={{ margin: "0", fontSize: "14px", color: "#CFC8BD", maxWidth: "36ch" }}>{t.footer.tagline}</p>
       </div>
       <nav aria-label={t.footer.explore}>
@@ -52,13 +53,15 @@ export function Footer({ ctx }: { ctx: PageCtx }) {
         <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px", color: "#CFC8BD" }}>
           <A href={links.privacy} style={{ color: "#E9E4DC", fontSize: "15px" }} className="shh">{t.footer.privacy}</A>
           <p style={{ margin: "0" }}>{t.footer.legal}</p>
+          {ctx.lang === 'en' ? <p lang="ar" dir="rtl" style={{ margin: "0", alignSelf: "flex-start", fontFamily: "var(--font-plex-ar),sans-serif" }}>{siteConfig.legalEntity.ar}</p> : <p lang="en" dir="ltr" style={{ margin: "0", alignSelf: "flex-start" }}>{siteConfig.legalEntity.en}</p>}
+          <CompanyDetails t={t} lang={ctx.lang} tone="light" />
+          <Downloads t={t} lang={ctx.lang} tone="light" />
           <LangSwitch label={t.switchTo} style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", height: "40px", padding: "0 14px", border: "1px solid #4A4540", borderRadius: "6px", color: "#FAF9F6", textDecoration: "none", fontWeight: "600" }} className="shi" />
         </div>
       </div>
     </div>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "12px", paddingTop: "24px", fontSize: "13px", color: "#CFC8BD" }}>
       <span>© {year} {t.footer.rights}</span>
-      <span>{t.footer.wordmark}</span>
     </div>
   </div>
 </footer>

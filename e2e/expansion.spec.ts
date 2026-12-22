@@ -64,21 +64,16 @@ test.describe('catalog expansion', () => {
     expect(fit).toBe('contain');
   });
 
-  test('standard dimensions block: wardrobe 250 wide × 230 high, no depth (EN + AR); kids standard; dressing made-to-measure', async ({ page }) => {
-    await gotoReady(page, BEDROOM);
+  test('dimensions block offers customization without category reference sizes (EN + AR)', async ({ page }) => {
     const block = page.locator('[data-testid="dimensions-block"]');
-    await expect(block).toContainText('250 cm wide × 230 cm high');
-    await expect(block).toContainText('160 cm');
-    await expect(block).toContainText('120–150 cm');
-    await expect(block).not.toContainText(/\bdepth: ?\d|× ?\d+ ?cm deep/i);
-    await expect(block).toContainText('Wardrobe depth and other unspecified dimensions are confirmed in your quotation');
-    await gotoReady(page, '/ar/collections/bedrooms/two-tone-panel-bedroom-set');
-    await expect(page.locator('[data-testid="dimensions-block"]')).toContainText('عرض 250 سم × ارتفاع 230 سم');
-    await gotoReady(page, KIDS);
-    await expect(page.locator('[data-testid="dimensions-block"]')).toContainText('2 beds, 120 cm each');
+    for (const url of [BEDROOM, '/ar/collections/bedrooms/two-tone-panel-bedroom-set', KIDS]) {
+      await gotoReady(page, url);
+      await expect(block).toBeVisible();
+      await expect(block).not.toContainText(/\d+ ?(cm|سم)/);
+      await expect(page.locator('main').getByText(/Set contents to be confirmed|مكونات الطقم قيد التأكيد/)).toHaveCount(0);
+    }
     await gotoReady(page, DRESSING);
-    await expect(page.locator('[data-testid="dimensions-block"]')).toContainText('Made to measure');
-    await expect(page.locator('[data-testid="dimensions-block"]')).not.toContainText(/\d+ cm/);
+    await expect(block).toContainText('Made to measure');
   });
 
   test('Kids Room 3 cover is the clean render, not the specification infographic', async ({ page }) => {

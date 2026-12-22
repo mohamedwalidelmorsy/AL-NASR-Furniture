@@ -53,7 +53,12 @@ test.describe('navigation & metadata', () => {
   test('paths outside any locale answer 404, never 5xx', async ({ request }) => {
     // Browsers request /favicon.ico and /apple-touch-icon.png on their own, and bots probe paths like /wp-login.php.
     // The proxy skips dotted paths, so these reach the [locale] segment with an unknown "locale".
-    for (const path of ['/favicon.ico', '/apple-touch-icon.png', '/wp-login.php', '/not-a-locale.txt/about']) {
+    for (const path of ['/favicon.ico', '/apple-touch-icon.png', '/icon-192.png']) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()['content-type'], path).toMatch(/^image\//);
+    }
+    for (const path of ['/missing-icon.ico', '/wp-login.php', '/not-a-locale.txt/about']) {
       const res = await request.get(path, { maxRedirects: 0 });
       expect(res.status(), path).toBe(404);
     }

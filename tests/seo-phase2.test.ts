@@ -33,7 +33,7 @@ describe('pageMetadata (indexing ON build)', () => {
     expect(ar.alternates?.canonical).toBe(`${SITE}/ar/collections/bedrooms`);
     expect(ar.alternates?.languages).toEqual({ en: `${SITE}/en/collections/bedrooms`, ar: `${SITE}/ar/collections/bedrooms`, 'x-default': `${SITE}/en/collections/bedrooms` });
     const og = ar.openGraph as { images: { url: string }[]; locale: string };
-    expect(og.images[0].url).toBe(`${SITE}/og/alnasr-furniture-1200x630.jpg`);
+    expect(og.images[0].url).toBe(`${SITE}/og/alnasr-furniture-brand-1200x630.jpg`);
     expect(og.locale).toBe('ar_EG');
     expect(ar.robots).toMatchObject({ index: true, follow: true });
     const util = pageMetadata({ locale: 'en', path: 'inquiry', title: 'x', noindex: true });
@@ -85,7 +85,8 @@ describe('sitemap.xml', () => {
     expect(urls.every((u) => u.startsWith(`${SITE}/en`) || u.startsWith(`${SITE}/ar`))).toBe(true);
     expect(urls.some((u) => /workers\.dev|localhost|\/api\/|\/inquiry/.test(u))).toBe(false);
     for (const p of [...archivedProducts(), ...mergedProducts()]) expect(urls.some((u) => u.endsWith(`/${p.slug}`) && !activeProducts().some((a) => a.slug === p.slug))).toBe(false);
-    expect(urls.length).toBe(2 * (8 + categories.length + activeProducts().length));
+    expect(urls.length).toBe(2 * (7 + categories.length + activeProducts().length));
+    expect(urls.some((u) => u.endsWith('/privacy'))).toBe(false); // noindex until the owner approves the wording
     for (const e of sm) {
       const l = e.alternates!.languages as Record<string, string>;
       expect(Object.keys(l).sort()).toEqual(['ar', 'en', 'x-default']);
@@ -105,10 +106,14 @@ describe('structured data', () => {
     expect(d).toMatchObject({ '@type': 'Product', sku: 'PV-BR-01', url: `${SITE}/en/collections/bedrooms/x`, image: [`${SITE}/a.webp`] });
     for (const k of ['offers', 'aggregateRating', 'review', 'price', 'availability', 'gtin']) expect(d).not.toHaveProperty(k);
   });
-  it('Organization emits no unverified address, logo, rating or certification', async () => {
+  it('Organization carries only owner-supplied identity: legal name, head office, monogram — no ratings or certifications', async () => {
     const { organizationJsonLd } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE }, () => import('@/lib/seo'));
     const o = organizationJsonLd();
-    for (const k of ['address', 'logo', 'aggregateRating', 'award', 'hasCredential', 'numberOfEmployees', 'foundingDate']) expect(o).not.toHaveProperty(k);
+    expect(o).toMatchObject({
+      legalName: 'Al Nasr Establishment for Import and Export', logo: `${SITE}/icon-192.png`,
+      address: { streetAddress: '4 Ahmed Abu Mansour St, Kafr Essam', addressLocality: 'Tanta', addressCountry: 'EG' },
+    });
+    for (const k of ['aggregateRating', 'award', 'hasCredential', 'numberOfEmployees', 'foundingDate', 'taxID']) expect(o).not.toHaveProperty(k);
   });
   it('BreadcrumbList gives the last crumb the page URL', async () => {
     const { breadcrumbJsonLd } = await withEnv({ NEXT_PUBLIC_SITE_URL: SITE }, () => import('@/lib/seo'));

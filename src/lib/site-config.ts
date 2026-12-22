@@ -8,11 +8,20 @@ const phones = digitList(process.env.NEXT_PUBLIC_PHONE_NUMBERS);
 
 export const siteConfig = {
   brand: { en: 'AL NASR FURNITURE', ar: 'النصر للأثاث' },
+  tagline: { en: 'Crafted in Egypt. Made to Last.', ar: 'صُنع في مصر ليدوم.' },
   legalEntity: {
-    en: 'Al Nasr for Import & Export',
+    en: 'Al Nasr Establishment for Import and Export',
     ar: 'مؤسسة النصر للاستيراد والتصدير',
-    registration: null as string | null, // commercial registration / tax numbers: PENDING
   },
+  /** Company register numbers (owner-supplied, 2026-12). The tax card number is deliberately absent: two owner
+   * documents disagree on it, so it is not published until the owner confirms it. */
+  registration: { commercial: '26679', exporters: '600007174' },
+  addresses: {
+    hq: { en: '4 Ahmed Abu Mansour St, Kafr Essam, Tanta, Gharbia, Egypt', ar: '4 شارع أحمد أبو منصور، كفر عصام، طنطا، الغربية، مصر' },
+    workshops: { en: 'Kotama, Tanta, Gharbia, Egypt', ar: 'كتامة، طنطا، الغربية، مصر' },
+  },
+  /** A plain outbound link (no embedded map, so no third-party script or cookie on our pages). */
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('4 Ahmed Abu Mansour St, Kafr Essam, Tanta, Gharbia, Egypt'),
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   /** Primary WhatsApp number (floating button, product and page CTAs); defaults to the first phone number. */
   whatsappNumber: digits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || phones[0] || null,

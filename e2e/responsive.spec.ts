@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalScroll, gotoReady, PRODUCT } from './helpers';
+import { expectNoHorizontalScroll, gotoReady, PRODUCT, switchLanguage } from './helpers';
 
 const PAGES = ['', '/collections', '/collections/bedrooms', '/collections/bedrooms/soft-arc-bedroom-set', '/about', '/sourcing-export', '/shipping-payment', '/custom-manufacturing', '/contact', '/inquiry', '/privacy'];
 
@@ -31,14 +31,42 @@ test.describe('responsive layout', () => {
     await expect(page.locator('#mobile-menu')).toBeHidden(); // menu closes on navigation
   });
 
-  test('mobile: language switch lives in the menu and in the footer', async ({ page, isMobile }) => {
+  test('mobile: the language selector sits in the top bar, outside the menu, and keeps the page', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile project only');
     await gotoReady(page, '/en/about');
-    await page.getByRole('button', { name: 'Menu' }).click();
-    await page.locator('#mobile-menu [data-testid="lang-switch"]').click();
+    const trigger = page.locator('header [data-testid="lang-menu"]');
+    await expect(trigger).toBeVisible();
+    const box = (await trigger.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.5);
+    await trigger.click();
+    await expect(page.locator('#lang-list')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#lang-list')).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await switchLanguage(page);
     await expect(page).toHaveURL(/\/ar\/about$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('#lang-list')).toBeHidden(); // closes on navigation
   });
+
+  for (const width of [320, 375, 390, 430, 768, 1024, 1140, 1440]) {
+    test(`header fits at ${width}px in both languages, with items on the inquiry list`, async ({ page, isMobile }) => {
+      test.skip(isMobile, 'sets its own viewport');
+      await page.addInitScript(() => localStorage.setItem('alnasr.inquiry.v1', JSON.stringify([{ id: 'pv-br-01', qty: 2, note: '' }])));
+      await page.setViewportSize({ width, height: 800 });
+      for (const lang of ['en', 'ar']) {
+        await gotoReady(page, `/${lang}`);
+        await expectNoHorizontalScroll(page);
+        const boxes = await page.locator('header a:visible, header button:visible').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
+        for (const [i, x] of boxes.entries()) {
+          expect(x.l, `${lang} control ${i} left edge`).toBeGreaterThanOrEqual(-0.5);
+          expect(x.r, `${lang} control ${i} right edge`).toBeLessThanOrEqual(width + 0.5);
+          expect(x.b, `${lang} control ${i} stays in the bar`).toBeLessThanOrEqual(82);
+          for (const y of boxes.slice(i + 1)) expect(x.r <= y.l + 0.5 || y.r <= x.l + 0.5, `${lang}: header controls overlap`).toBe(true);
+        }
+      }
+    });
+  }
 
   test('desktop: full navigation and Request a Quote CTA are visible; no hamburger', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop project only');

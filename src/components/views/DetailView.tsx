@@ -34,8 +34,8 @@ export interface DetailProduct {
   catHref: string;
   imgAlt: string;
   images: { full: string; card?: string; width: number; height: number; label?: string }[];
-  /** Approved reference dimensions / made-to-measure copy for this product's category (null = none). */
-  dimensions?: DimensionsView | null;
+  /** Customization / made-to-measure note for this product's category (null = none). No reference sizes. */
+  dimensions?: Pick<DimensionsView, 'title' | 'customization' | 'ctaLabel'> | null;
   pieces: { name: string; qty: number; dims: number[] | null }[];
   materials: string;
   colors?: string;
@@ -109,9 +109,7 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
       setTouchX(null);
       if (Math.abs(dx) > 40 && n > 1) go((dx < 0) !== rtl ? 1 : -1);
     },
-    pieces: product.pieces.length
-      ? product.pieces.map((p) => ({ name: p.name, qty: '× ' + p.qty, dims: p.dims ? p.dims.join(' × ') + ' ' + t.detail.cm : t.detail.onRequest, color: p.dims ? '#252525' : '#625C54' }))
-      : [{ name: t.detail.piecesPending, qty: '—', dims: t.detail.onRequest, color: '#625C54' }],
+    pieces: product.pieces.map((p) => ({ name: p.name, qty: '× ' + p.qty, dims: p.dims ? p.dims.join(' × ') + ' ' + t.detail.cm : t.detail.onRequest, color: p.dims ? '#252525' : '#625C54' })),
     hasMaterials: !!product.materials, materials: product.materials,
     hasColors: !!product.colors, colors: product.colors ?? '',
     qtyLabel: t.detail.quantity + ' (' + unitLabel(t.detail, product.unitKind ?? 'bedroom-set') + ')', qty: detailQty,
@@ -212,7 +210,7 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
 
   <section aria-labelledby="spec-title" style={{ padding: "0 0 clamp(56px,8vw,96px)" }}>
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(20px,4vw,40px)", boxSizing: "content-box", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))", gap: "40px clamp(32px,5vw,72px)" }}>
-      <div>
+      {(d.pieces.length > 0) && (<div>
         <h2 id="spec-title" style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.pieces}</h2>
         <div role="table" aria-labelledby="spec-title" style={{ borderTop: "1px solid #252525" }}>
           <div role="row" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) 56px minmax(0,1.5fr)", gap: "12px", padding: "12px 0", borderBottom: "1px solid #D8D2C9", fontSize: "13px", fontWeight: "600", color: "#625C54" }}>
@@ -226,13 +224,14 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
             </div>
           </Fragment>))}
         </div>
-      </div>
-      {(d.hasMaterials) && (<>
-        <div>
-          <h2 style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.materials}</h2>
-          <p style={{ margin: "0", paddingTop: "14px", borderTop: "1px solid #252525", fontSize: "15px" }}>{d.materials}</p>
+      </div>)}
+      <div data-testid="materials-block">
+        <h2 style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.materials}</h2>
+        <div style={{ paddingTop: "14px", borderTop: "1px solid #252525", fontSize: "15px", display: "flex", flexDirection: "column", gap: "8px", maxWidth: "62ch" }}>
+          <p style={{ margin: "0" }}>{d.hasMaterials ? d.materials : t.detail.materialsGeneral}</p>
+          <p style={{ margin: "0", color: "#625C54" }}>{t.detail.samples}</p>
         </div>
-      </>)}
+      </div>
       {(d.hasColors) && (<>
         <div data-testid="colors-block">
           <h2 style={{ margin: "0 0 20px", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{t.detail.colors}</h2>
@@ -248,16 +247,9 @@ export function DetailView({ product, related, crumbs: rawCrumbs }: { product: D
       <div style={{ padding: "clamp(24px,3vw,36px)", border: "1px solid #D8D2C9", borderRadius: "10px", background: "#fff", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))", gap: "24px clamp(32px,5vw,72px)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           <h2 id="dim-title" style={{ margin: "0", fontSize: "clamp(22px,2.4vw,26px)", lineHeight: "1.3", fontWeight: "600" }}>{product.dimensions.title}</h2>
-          {(product.dimensions.intro) && (<p style={{ margin: "0", fontSize: "15px", color: "#4F4943" }}>{product.dimensions.intro}</p>)}
-          {(product.dimensions.rows.length > 0) && (<>
-            <dl style={{ margin: "0", borderTop: "1px solid #252525" }}>
-              {product.dimensions.rows.map((r, __i) => (<div key={__i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.6fr)", gap: "12px", padding: "12px 0", borderBottom: "1px solid #D8D2C9", fontSize: "15px" }}><dt style={{ fontWeight: "500" }}>{r.label}</dt><dd style={{ margin: "0" }}><bdi>{r.value}</bdi></dd></div>))}
-            </dl>
-            <p style={{ margin: "0", fontSize: "13px", color: "#625C54" }}>{t.dimensions.unitNote} {product.dimensions.reference}</p>
-          </>)}
+          <p style={{ margin: "0", fontSize: "15px", color: "#4F4943", textWrap: "pretty", maxWidth: "62ch" }}>{product.dimensions.customization}</p>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-          <p style={{ margin: "0", fontSize: "16px", textWrap: "pretty" }}>{product.dimensions.customization}</p>
           <A href={links.contact} style={{ display: "inline-flex", alignItems: "center", height: "48px", padding: "0 24px", borderRadius: "6px", border: "1px solid #584838", color: "#584838", fontSize: "15px", fontWeight: "600", textDecoration: "none" }} className="sh4">{product.dimensions.ctaLabel}</A>
         </div>
       </div>

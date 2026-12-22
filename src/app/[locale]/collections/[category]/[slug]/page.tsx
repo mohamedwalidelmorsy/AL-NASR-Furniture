@@ -9,6 +9,7 @@ import { buildDimensions } from '@/lib/dimensions';
 import { allMessages } from '@/lib/messages';
 import { locales, type Locale } from '@/i18n/routing';
 import { href } from '@/lib/links';
+import { modelNumber } from '@/lib/model-number';
 import { getPageCtx } from '@/lib/page-ctx';
 import { toProductCard } from '@/lib/product-cards';
 import { breadcrumbJsonLd, pageMetadata, productJsonLd } from '@/lib/seo';
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const cover = galleryFor(p, locale)[0];
   const name = loc(p.name, locale);
-  const image = cover ? { path: cover.full, width: cover.width, height: cover.height, alt: `${name} (${p.code})` } : undefined;
-  return pageMetadata({ locale, path: `collections/${category}/${slug}`, title: `${name} (${p.code})`, description: loc(p.description, locale), noindex: p.status === 'archived', image });
+  const image = cover ? { path: cover.full, width: cover.width, height: cover.height, alt: `${name} (${modelNumber(p)})` } : undefined;
+  return pageMetadata({ locale, path: `collections/${category}/${slug}`, title: `${name} (${modelNumber(p)})`, description: loc(p.description, locale), noindex: p.status === 'archived', image });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -38,7 +39,7 @@ export default async function ProductPage({ params }: Props) {
   const { t, links } = getPageCtx(locale);
   const catHref = href(locale, `collections/${cat.slug}`);
   if (p.status === 'archived') {
-    return <ArchivedProductView ctx={getPageCtx(locale)} code={p.code} catName={loc(cat.name, locale)} catHref={catHref} />;
+    return <ArchivedProductView ctx={getPageCtx(locale)} code={modelNumber(p)} catName={loc(cat.name, locale)} catHref={catHref} />;
   }
   const crumbs = [
     { label: t.crumbs.home, href: links.home },
@@ -47,11 +48,12 @@ export default async function ProductPage({ params }: Props) {
     { label: loc(p.name, locale) },
   ];
   const product: DetailProduct = {
-    id: p.id, name: loc(p.name, locale), code: p.code, desc: loc(p.description, locale),
+    id: p.id, name: loc(p.name, locale), code: modelNumber(p), desc: loc(p.description, locale),
     style: p.style ? loc(styles[p.style], locale) : t.illustrative, unit: p.unit, unitKind: unitKindOf(p),
     catName: loc(cat.name, locale), catHref, imgAlt: `${loc(p.name, locale)} — ${t.illustrativeAlt}`,
     images: galleryFor(p, locale).map((i) => ({ full: i.full, card: i.card, width: i.width, height: i.height, label: i.alt ? loc(i.alt, locale) : undefined })),
-    dimensions: (() => { const dp = dimensionProfileOf(p); return dp ? buildDimensions(dp, allMessages[locale]) : null; })(),
+    // Category reference sizes are deliberately not shown: only the customization note reaches the page.
+    dimensions: (() => { const dp = dimensionProfileOf(p); if (!dp) return null; const v = buildDimensions(dp, allMessages[locale]); return { title: v.title, customization: v.customization, ctaLabel: v.ctaLabel }; })(),
     pieces: p.pieces.map((x) => ({ name: loc(x.name, locale), qty: x.qty, dims: x.dims })),
     materials: loc(p.materials, locale),
     colors: loc(p.colors, locale),
@@ -61,7 +63,7 @@ export default async function ProductPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd(crumbs, href(locale, `collections/${cat.slug}/${p.slug}`))} />
       <JsonLd
         data={productJsonLd({
-          name: product.name, description: product.desc, code: p.code, path: href(locale, `collections/${cat.slug}/${p.slug}`),
+          name: product.name, description: product.desc, code: modelNumber(p), path: href(locale, `collections/${cat.slug}/${p.slug}`),
           images: product.images.map((i) => i.full), category: product.catName, material: product.materials || undefined,
         })}
       />

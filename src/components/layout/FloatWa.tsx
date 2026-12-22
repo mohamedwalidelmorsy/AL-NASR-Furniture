@@ -19,7 +19,7 @@ export function FloatWa() {
   const waNotReady = !waReady;
   const floatWaHref = productWa.href || waLink(siteConfig.whatsappNumber, t.wa.general);
   // The accessible name must contain the visible text "WhatsApp" (WCAG 2.5.3), also in Arabic.
-  const waPendingAria = 'WhatsApp — ' + t.toast.waPending;
+  const waPendingAria = 'WhatsApp — ' + t.toast.waMissing;
   void lang;
   if (page === 'contact' || page === 'inquiry') return null;
   return (

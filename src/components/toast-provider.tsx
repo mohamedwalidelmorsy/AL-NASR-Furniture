@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-export type ToastKey = 'added' | 'updated' | 'removed' | 'waPending' | 'cleared';
+export type ToastKey = 'added' | 'updated' | 'removed' | 'waMissing' | 'cleared';
 export interface ToastState { key: ToastKey; undo?: boolean; link?: boolean }
 
 interface ToastApi {

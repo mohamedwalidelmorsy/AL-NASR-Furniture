@@ -11,7 +11,7 @@ describe('official contact information (2026-11-26)', () => {
   it('production build carries the approved numbers and e-mails', () => {
     const p = envFile('cloudflare/production/build.env');
     expect(p.NEXT_PUBLIC_WHATSAPP_NUMBER).toBe('201070051752');
-    expect(p.NEXT_PUBLIC_PHONE_NUMBERS).toBe('201070051752,201201883456');
+    expect(p.NEXT_PUBLIC_PHONE_NUMBERS).toBe('201070051752');
     expect(p.NEXT_PUBLIC_GENERAL_EMAIL).toBe('contact@alnasrfurniture.com');
     expect(p.NEXT_PUBLIC_EXPORT_EMAIL).toBe('export@alnasrfurniture.com');
     expect(p.NEXT_PUBLIC_SALES_EMAIL).toBeUndefined();

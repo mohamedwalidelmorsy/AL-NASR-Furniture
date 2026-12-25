@@ -76,8 +76,11 @@ Records changed by the sync carry `sync: { by: 'catalog-sheet', createdAt?, upda
 4. Drive listing must complete (no partial listings); duplicate code folders, duplicate codes, cross-product images → row errors.
 5. Quiet periods: sheet edited < 120 s ago by a human → skip run; images created/modified < 10 min ago → row deferred.
 6. Validation gate + lint + typecheck + full Vitest suite before any commit.
-7. **Deploy guard**: a scheduled/sync run deploys only if the diff between the live Worker tag and `HEAD` touches
-   catalog paths only. Code changes on `main` need `mode=release` (reviewed by the developer).
+7. **Deploy guard**: production sync reads the live Worker's `workers/tag` (normally a bare short SHA,
+   also accepts `git-<sha>`). The 7–40 hex digits must identify a single Git object, a commit reachable
+   from `HEAD` through any parent. Keep `fetch-depth: 0`. Missing, ambiguous or unrelated commits block
+   sync. The message is never a fallback. Catalog changes can deploy automatically. Site code changes
+   on `main` need `mode=release` (reviewed by the developer).
 8. Smoke test after deploy (all sitemap pages, route cache HIT, every product URL, redirects, archived pages);
    failure → `wrangler rollback` to the previous version. A failing commit is retried at most 3 times by the schedule.
 

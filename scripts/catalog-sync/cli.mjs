@@ -332,13 +332,29 @@ async function setup() {
   return 0;
 }
 
+// Worker tags are object IDs, not Git refs or arbitrary revision expressions.
+function resolveLiveCommit(tag, head, git) {
+  const match = typeof tag === 'string' && /^(?:git-)?([0-9a-fA-F]{7,40})$/.exec(tag);
+  if (!match) return null;
+  // --disambiguate only lists objects. Require exactly one match, even if a ref
+  // named after the short SHA exists or multiple objects share the prefix.
+  const sha = git('rev-parse', `--disambiguate=${match[1].toLowerCase()}`);
+  if (!/^[0-9a-f]{40}$/.test(sha) || git('cat-file', '-t', sha) !== 'commit') return null;
+  try {
+    git('merge-base', '--is-ancestor', sha, head);
+    return sha;
+  } catch (error) {
+    if (error.status === 1) return null;
+    throw error;
+  }
+}
+
 async function deployGuard() {
   const { liveVersion } = await import('./lib/cloudflare.mjs');
   const live = await liveVersion({ accountId: required('CLOUDFLARE_ACCOUNT_ID'), token: required('CLOUDFLARE_API_TOKEN'), script: args.worker });
   const git = (...a) => execFileSync('git', a, { encoding: 'utf8', cwd: root }).trim();
   const head = git('rev-parse', 'HEAD');
-  let liveSha = null;
-  try { if (live.tag) liveSha = git('rev-parse', '--verify', `${live.tag}^{commit}`); } catch { liveSha = null; }
+  const liveSha = resolveLiveCommit(live.tag, head, git);
   const CATALOG = [/^src\/data\/catalog\//, /^public\/images\/catalog\//, /^data\/catalog-sync\//];
   // cloudflare/catalog-cron is the separate cron-trigger Worker; it is not part of the site build.
   const NON_SITE = [/^docs\//, /\.md$/, /^tests\//, /^e2e\//, /^\.github\//, /^scripts\//, /^AL-NASR-.*\.html$/, /^\.claude\//, /^data\/catalog-sync\//, /^cloudflare\/catalog-cron\//];

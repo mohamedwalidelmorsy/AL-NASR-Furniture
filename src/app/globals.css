@@ -40,7 +40,6 @@ input[type="number"] { -moz-appearance: textfield; }
 
 /* Responsive chrome — the prototype switched on window.innerWidth in JS; the same breakpoints are pure CSS here (no hydration flash). */
 :root { --header-h: 80px; }
-@media (min-width: 1024px) { :root { --header-h: 96px; } }
 .ctn-full, .ctn-notmobile { display: none; }
 .ctn-compact { display: contents; }
 @media (min-width: 640px) { .ctn-notmobile { display: contents; } }
